@@ -7,7 +7,7 @@ export const Web = () => {
     {
       id: "01",
       link: "https://dluongta.github.io/",
-      linkName: "General Intoduce Page",
+      linkName: "General Introduce Page",
     },
     {
       id: "02",
