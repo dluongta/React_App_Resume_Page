@@ -131,16 +131,11 @@ export const Web = () => {
     },
     {
       id: "26",
-      link: "https://dluongta.github.io/image-framer-studio.html",
-      linkName: "Image Framer Studio",
-    },
-    {
-      id: "27",
       link: "https://dluongta.github.io/web_preview.html",
       linkName: "Web Preview",
     },
     {
-      id: "28",
+      id: "27",
       link: "https://dluongta.github.io/fruit_slash.html",
       linkName: "Fruit Slash",
     }
