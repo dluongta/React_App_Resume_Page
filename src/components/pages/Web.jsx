@@ -86,56 +86,51 @@ export const Web = () => {
     },
     {
       id: "17",
-      link: "https://react-app-bank-code.vercel.app/",
-      linkName: "Confirm Payment",
-    },
-    {
-      id: "18",
       link: "https://github.com/luen2003/mysql-api",
       linkName: "NodeJS MySQL API",
     },
     {
-      id: "19",
+      id: "18",
       link: "https://github.com/luen2003/php-mysql-api",
       linkName: "PHP MySQL API",
     },
     {
-      id: "20",
+      id: "19",
       link: "https://dluongta.github.io/flipbook3d.html",
       linkName: "3D Flip Book",
     },
     {
-      id: "21",
+      id: "20",
       link: "https://dluongta.github.io/text_image.html",
       linkName: "Text Image",
     },
     {
-      id: "22",
+      id: "21",
       link: "https://dluongta.github.io/voice_recording.html",
       linkName: "Voice Recording",
     },
     {
-      id: "23",
+      id: "22",
       link: "https://dluongta.github.io/video_recording.html",
       linkName: "Video Recording",
     },
     {
-      id: "24",
+      id: "23",
       link: "https://dluongta.github.io/spin_wheel.html",
       linkName: "Spin Wheel",
     },
     {
-      id: "25",
+      id: "24",
       link: "https://dluongta.github.io/vn-telex-input.html",
       linkName: "VN Telex Input",
     },
     {
-      id: "26",
+      id: "25",
       link: "https://dluongta.github.io/web_preview.html",
       linkName: "Web Preview",
     },
     {
-      id: "27",
+      id: "26",
       link: "https://dluongta.github.io/fruit_slash.html",
       linkName: "Fruit Slash",
     }
