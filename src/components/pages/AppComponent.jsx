@@ -170,13 +170,25 @@ export const AppComponent = () => {
       linkName: "Fruit Slash",
     }
   ];
+
+  const handleMouseEnter = (e) => {
+    e.currentTarget.classList.remove("leaving");
+  };
+
+  const handleMouseLeave = (e) => {
+    e.currentTarget.classList.add("leaving");
+  };
+
   return (
     <>
       <section className="portfolio">
         <div className="cards-wrapper">
           {data.map((value) => {
             return (
-              <div key={value.id} className="basic-card card">
+              <div key={value.id}
+                className="basic-card card"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}>
                 <div className="card-content">
                   <h1>{value.linkName}</h1>
                 </div>

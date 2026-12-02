@@ -19,14 +19,26 @@ export const Android = () => {
       link: "https://github.com/luen2003/WeatherApp/releases/download/v1.0.0/app-release.apk",
       linkName: "Weather App",
     }
-  ]
+  ];
+
+  const handleMouseEnter = (e) => {
+    e.currentTarget.classList.remove("leaving");
+  };
+
+  const handleMouseLeave = (e) => {
+    e.currentTarget.classList.add("leaving");
+  };
+
   return (
     <>
       <section className='blog'>
         <div className="cards-wrapper">
           {data.map((value) => {
             return (
-              <div key={value.id} className="basic-card card">
+              <div key={value.id}
+                className="basic-card card"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}>
                 <div className="card-content">
                   <h1>{value.linkName}</h1>
                 </div>
