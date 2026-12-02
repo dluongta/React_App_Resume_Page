@@ -1361,6 +1361,10 @@ footer .socialIcon {
   margin-left: 0px !important;
 }
 
+span.copyRight {
+  margin-right: 8px;
+}
+
 @media (max-width: 768px) {
   .legal {
     flex-direction: row;
