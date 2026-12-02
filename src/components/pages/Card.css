@@ -253,12 +253,11 @@
     content: "";
     position: absolute;
     top: -50%;
-    left: -120px;
-    width: 90px;
+    left: -180px;
+    width: 150px;
     height: 200%;
     z-index: 1;
     pointer-events: none;
-
     background: linear-gradient(
         90deg,
         rgba(255, 255, 255, 0) 0%,
@@ -266,20 +265,18 @@
         rgba(255, 255, 255, 0.65) 80%,
         rgba(255, 255, 255, 0.95) 100%
     );
-
     filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
     transform: skewX(-25deg);
     opacity: 0;
 }
 
-/* HOVER: TRÁI -> PHẢI */
 .basic-card:hover::before {
     animation: shine-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes shine-right {
     0% {
-        left: -120px;
+        left: -180px;
         opacity: 0;
     }
     15% {
@@ -289,7 +286,7 @@
         opacity: 1;
     }
     100% {
-        left: calc(100% + 120px);
+        left: calc(100% + 180px);
         opacity: 0;
     }
 }
@@ -307,7 +304,7 @@
 
 @keyframes shine-left {
     0% {
-        left: calc(100% + 120px);
+        left: calc(100% + 180px);
         opacity: 0;
     }
     15% {
@@ -317,7 +314,7 @@
         opacity: 1;
     }
     100% {
-        left: -120px;
+        left: -180px;
         opacity: 0;
     }
 }
