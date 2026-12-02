@@ -6,208 +6,6 @@
 }
 
 .basic-card {
-    width: 320px;
-    padding: 20px;
-    border-radius: 16px;
-    background: #0084ff;
-    color: #fff;
-    transition: transform 0.35s ease;
-    transform: scale(1);
-}
-
-.basic-card:hover {
-    transform: scale(1.05);
-}
-
-.card-content h1 {
-    margin-bottom: 16px;
-    font-size: 24px;
-    color: inherit;
-}
-
-.link {
-    color: inherit;
-    text-decoration: none;
-    word-break: break-word;
-}
-
-.link:hover {
-    color: inherit;
-    text-decoration: none;
-}
-
-.basic-card {
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (max-width: 768px) {
-    .basic-card:hover {
-        transform: scale(1.05);
-    }
-}
-
-
-.cards-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px;
-}
-
-.basic-card {
-    position: relative;
-    width: 320px;
-    padding: 20px;
-    border-radius: 16px;
-
-    background: #0084ff;
-    color: #fff;
-
-    overflow: hidden;
-    isolation: isolate;
-
-    transform: scale(1);
-
-    transition:
-        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.basic-card:hover {
-    transform: scale(1.05);
-}
-
-.card-content h1 {
-    margin-bottom: 16px;
-    font-size: 24px;
-    color: inherit;
-}
-
-.link {
-    position: relative;
-    z-index: 2;
-    display: inline-block;
-
-    color: inherit;
-    text-decoration: none;
-    word-break: break-word;
-}
-
-.link:hover {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* CARD CONTENT */
-.basic-card .card-content {
-    position: relative;
-    z-index: 2;
-}
-
-/* VỆT SÁNG XANH DƯƠNG NHẠT */
-.basic-card::before {
-    content: "";
-    position: absolute;
-
-    top: -50%;
-    left: -120px;
-
-    width: 90px;
-    height: 200%;
-
-    z-index: 1;
-    pointer-events: none;
-
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(190, 235, 255, 0.08) 20%,
-        rgba(190, 235, 255, 0.4) 40%,
-        #b9eaff 50%,
-        rgba(190, 235, 255, 0.4) 60%,
-        rgba(190, 235, 255, 0.08) 80%,
-        transparent 100%
-    );
-
-    filter:
-        drop-shadow(0 0 5px rgba(150, 220, 255, 0.9))
-        drop-shadow(0 0 12px rgba(100, 195, 255, 0.6));
-
-    transform: skewX(-25deg);
-    opacity: 0;
-}
-
-/* HOVER: TRÁI -> PHẢI */
-.basic-card:hover::before {
-    animation: shine-right 0.85s ease-in-out forwards;
-}
-
-@keyframes shine-right {
-    0% {
-        left: -120px;
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 1;
-    }
-
-    100% {
-        left: calc(100% + 120px);
-        opacity: 0;
-    }
-}
-
-/* RỜI CHUỘT: PHẢI -> TRÁI */
-.basic-card.leaving::before {
-    animation: shine-left 0.85s ease-in-out forwards;
-}
-
-@keyframes shine-left {
-    0% {
-        left: calc(100% + 120px);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 1;
-    }
-
-    100% {
-        left: -120px;
-        opacity: 0;
-    }
-}
-
-@media (max-width: 768px) {
-    .basic-card:hover {
-        transform: scale(1.05);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .basic-card,
-    .basic-card::before {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-.cards-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 24px;
-}
-
-.basic-card {
     position: relative;
     width: 320px;
     padding: 20px;
@@ -254,7 +52,7 @@
     position: absolute;
     top: -50%;
     left: -180px;
-    width: 150px;
+    width: 180px;
     height: 200%;
     z-index: 1;
     pointer-events: none;
@@ -271,7 +69,7 @@
 }
 
 .basic-card:hover::before {
-    animation: shine-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: shine-right 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes shine-right {
@@ -299,7 +97,7 @@
         rgba(255, 255, 255, 0.65) 80%,
         rgba(255, 255, 255, 0.95) 100%
     );
-    animation: shine-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: shine-left 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes shine-left {
