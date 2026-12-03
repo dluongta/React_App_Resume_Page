@@ -21,28 +21,28 @@ export const Web = () => {
     },
     {
       id: "04",
-      link: "https://dluongta.github.io/qr-scanner.html",
-      linkName: "QRCode Scanner",
-    },
-    {
-      id: "05",
-      link: "https://dluongta.github.io/qr-generator.html",
-      linkName: "QRCode Generator",
-    },
-    {
-      id: "06",
       link: "https://react-app-videocall.onrender.com/",
       linkName: "Voice Or Video Call Using WebRTC",
     },
     {
-      id: "07",
+      id: "05",
       link: "https://react-app-google-login-page.vercel.app/",
       linkName: "React App Google Login Page",
     },
     {
-      id: "08",
+      id: "06",
       link: "https://dluongta.github.io/pdf-excel-generator.html",
       linkName: "PDF And Excel Generator",
+    },
+    {
+      id: "07",
+      link: "https://dluongta.github.io/qr-scanner.html",
+      linkName: "QRCode Scanner",
+    },
+    {
+      id: "08",
+      link: "https://dluongta.github.io/qr-generator.html",
+      linkName: "QRCode Generator",
     },
     {
       id: "09",
