@@ -26,13 +26,13 @@ export const Web = () => {
     },
     {
       id: "05",
-      link: "https://react-app-videocall.onrender.com/",
-      linkName: "Voice Or Video Call Using WebRTC",
+      link: "https://dluongta.github.io/qr-generator.html",
+      linkName: "QRCode Generator",
     },
     {
       id: "06",
-      link: "https://dluongta.github.io/qr-generator.html",
-      linkName: "QRCode Generator",
+      link: "https://react-app-videocall.onrender.com/",
+      linkName: "Voice Or Video Call Using WebRTC",
     },
     {
       id: "07",

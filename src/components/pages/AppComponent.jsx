@@ -36,14 +36,15 @@ export const AppComponent = () => {
     },
     {
       id: "07",
-      link: "https://react-app-videocall.onrender.com/",
-      linkName: "Voice Or Video Call Using WebRTC",
-    },
-    {
-      id: "08",
       link: "https://dluongta.github.io/qr-generator.html",
       linkName: "QRCode Generator",
     },
+    {
+      id: "08",
+      link: "https://react-app-videocall.onrender.com/",
+      linkName: "Voice Or Video Call Using WebRTC",
+    },
+
     {
       id: "09",
       link: "https://react-app-google-login-page.vercel.app/",
