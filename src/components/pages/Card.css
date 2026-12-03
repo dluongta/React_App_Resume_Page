@@ -51,7 +51,7 @@
     content: "";
     position: absolute;
     top: -50%;
-    left: -180px;
+    left: -280px;
     width: 180px;
     height: 200%;
     z-index: 1;
@@ -74,18 +74,12 @@
 
 @keyframes shine-right {
     0% {
-        left: -180px;
-        opacity: 0;
-    }
-    15% {
-        opacity: 1;
-    }
-    85% {
+        left: -280px;
         opacity: 1;
     }
     100% {
-        left: calc(100% + 180px);
-        opacity: 0;
+        left: calc(100% + 280px);
+        opacity: 1;
     }
 }
 
@@ -102,18 +96,12 @@
 
 @keyframes shine-left {
     0% {
-        left: calc(100% + 180px);
-        opacity: 0;
-    }
-    15% {
-        opacity: 1;
-    }
-    85% {
+        left: calc(100% + 280px);
         opacity: 1;
     }
     100% {
-        left: -180px;
-        opacity: 0;
+        left: -280px;
+        opacity: 1;
     }
 }
 
