@@ -71,66 +71,51 @@ export const Web = () => {
     },
     {
       id: "14",
-      link: "https://github.com/luen2003/ASPNET_API",
-      linkName: "ASPNET API",
-    },
-    {
-      id: "15",
       link: "https://dluongta.github.io/image_editor/index.html",
       linkName: "Image Editor",
     },
     {
-      id: "16",
+      id: "15",
       link: "https://dluongta.github.io/upload_avatar.html",
       linkName: "Upload Avatar",
     },
     {
-      id: "17",
-      link: "https://github.com/luen2003/mysql-api",
-      linkName: "NodeJS MySQL API",
-    },
-    {
-      id: "18",
-      link: "https://github.com/luen2003/php-mysql-api",
-      linkName: "PHP MySQL API",
-    },
-    {
-      id: "19",
+      id: "16",
       link: "https://dluongta.github.io/flipbook3d.html",
       linkName: "3D Flip Book",
     },
     {
-      id: "20",
+      id: "17",
       link: "https://dluongta.github.io/text_image.html",
       linkName: "Text Image",
     },
     {
-      id: "21",
+      id: "18",
       link: "https://dluongta.github.io/voice_recording.html",
       linkName: "Voice Recording",
     },
     {
-      id: "22",
+      id: "19",
       link: "https://dluongta.github.io/video_recording.html",
       linkName: "Video Recording",
     },
     {
-      id: "23",
+      id: "20",
       link: "https://dluongta.github.io/spin_wheel.html",
       linkName: "Spin Wheel",
     },
     {
-      id: "24",
+      id: "21",
       link: "https://dluongta.github.io/vn-telex-input.html",
       linkName: "VN Telex Input",
     },
     {
-      id: "25",
+      id: "22",
       link: "https://dluongta.github.io/web_preview.html",
       linkName: "Web Preview",
     },
     {
-      id: "26",
+      id: "23",
       link: "https://dluongta.github.io/fruit_slash.html",
       linkName: "Fruit Slash",
     }
