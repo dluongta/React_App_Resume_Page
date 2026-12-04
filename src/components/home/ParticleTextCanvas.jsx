@@ -60,11 +60,14 @@ export default function ParticleTextCanvas() {
     const rainString = "DINHLUONGTA ";
     const rainColors = ["#9370db", "#ff69b4", "#ffa600", "#00aeef"];
     const rainUpdateInterval = 60;
+    const dropsPerColumn = 2;
 
     let logicalW = Math.max(1, rootEl.clientWidth || window.innerWidth);
     let logicalH = Math.max(1, rootEl.clientHeight || window.innerHeight);
     let scaleX = 1;
     let scaleY = 1;
+    let currentRainColumns = 0;
+    let hasInitialized = false;
 
     const off = document.createElement("canvas");
     const offCtx = off.getContext("2d", { willReadFrequently: true });
@@ -136,6 +139,32 @@ export default function ParticleTextCanvas() {
         p = new Particle(x, y);
       }
       return p;
+    }
+
+    function syncRainDrops(nextColumns) {
+      if (currentRainColumns === 0 || rainDropsRef.current.length === 0) {
+        const totalDrops = nextColumns * dropsPerColumn;
+        rainDropsRef.current = Array.from({ length: totalDrops }, (_, index) => ({
+          x: index % nextColumns,
+          y: Math.floor(Math.random() * -60),
+          color: rainColors[Math.floor(Math.random() * rainColors.length)],
+        }));
+      } else if (nextColumns > currentRainColumns) {
+        for (let col = currentRainColumns; col < nextColumns; col++) {
+          for (let d = 0; d < dropsPerColumn; d++) {
+            rainDropsRef.current.push({
+              x: col,
+              y: Math.floor(Math.random() * -60),
+              color: rainColors[Math.floor(Math.random() * rainColors.length)],
+            });
+          }
+        }
+      } else if (nextColumns < currentRainColumns) {
+        rainDropsRef.current = rainDropsRef.current.filter(
+          (drop) => drop.x < nextColumns
+        );
+      }
+      currentRainColumns = nextColumns;
     }
 
     function buildTargetsForText(text) {
@@ -416,24 +445,50 @@ export default function ParticleTextCanvas() {
 
     const syncCanvasSize = (rebuild) => {
       const rect = rootEl.getBoundingClientRect();
-      logicalW = Math.max(1, Math.round(rect.width || window.innerWidth));
-      logicalH = Math.max(1, Math.round(rect.height || window.innerHeight));
+      const nextW = Math.max(1, Math.round(rect.width || window.innerWidth));
+      const nextH = Math.max(1, Math.round(rect.height || window.innerHeight));
 
       const rawDPR = window.devicePixelRatio || 1;
       const targetDPR = Math.min(Math.max(rawDPR, 1), 2);
       const maxPixels = 3840 * 2160;
-      const currentPixels = logicalW * logicalH * targetDPR * targetDPR;
+      const currentPixels = nextW * nextH * targetDPR * targetDPR;
       const pixelCapScale =
         currentPixels > maxPixels ? Math.sqrt(maxPixels / currentPixels) : 1;
       const effectiveDPR = Math.min(
         targetDPR * pixelCapScale,
-        8192 / logicalW,
-        8192 / logicalH
+        8192 / nextW,
+        8192 / nextH
       );
 
-      const backingW = Math.max(1, Math.round(logicalW * effectiveDPR));
-      const backingH = Math.max(1, Math.round(logicalH * effectiveDPR));
+      const backingW = Math.max(1, Math.round(nextW * effectiveDPR));
+      const backingH = Math.max(1, Math.round(nextH * effectiveDPR));
 
+      if (
+        hasInitialized &&
+        nextW === logicalW &&
+        nextH === logicalH &&
+        backingW === canvas.width &&
+        backingH === canvas.height
+      ) {
+        return;
+      }
+
+      const prevW = logicalW;
+      const prevH = logicalH;
+      const prevBackingW = rainCanvas.width;
+      const prevBackingH = rainCanvas.height;
+
+      let rainSnapshot = null;
+      if (hasInitialized && prevBackingW > 0 && prevBackingH > 0) {
+        rainSnapshot = document.createElement("canvas");
+        rainSnapshot.width = prevBackingW;
+        rainSnapshot.height = prevBackingH;
+        const snapCtx = rainSnapshot.getContext("2d");
+        snapCtx.drawImage(rainCanvas, 0, 0);
+      }
+
+      logicalW = nextW;
+      logicalH = nextH;
       scaleX = backingW / logicalW;
       scaleY = backingH / logicalH;
 
@@ -449,24 +504,39 @@ export default function ParticleTextCanvas() {
       rainCanvas.style.height = `${logicalH}px`;
       rainCtx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
 
-      const rainColumns = Math.floor(logicalW / rainFontSize) + 1;
-      const dropsPerColumn = 2;
-      const totalDrops = rainColumns * dropsPerColumn;
+      if (rainSnapshot) {
+        rainCtx.save();
+        rainCtx.globalCompositeOperation = "source-over";
+        rainCtx.drawImage(
+          rainSnapshot,
+          0,
+          0,
+          prevBackingW,
+          prevBackingH,
+          0,
+          0,
+          prevW,
+          prevH
+        );
+        rainCtx.restore();
+      }
 
-      rainDropsRef.current = Array.from({ length: totalDrops }, (_, index) => {
-        const col = index % rainColumns;
-        return {
-          x: col,
-          y: Math.floor(Math.random() * -60),
-          color: rainColors[Math.floor(Math.random() * rainColors.length)],
-        };
-      });
+      const rainColumns = Math.floor(logicalW / rainFontSize) + 1;
+      syncRainDrops(rainColumns);
 
       particlesRef.current.forEach((p) => {
         p.size = getParticleSize();
       });
 
-      if (rebuild) {
+      const isMobileBarResize =
+        hasInitialized &&
+        logicalW < 768 &&
+        prevW === logicalW &&
+        Math.abs(logicalH - prevH) < 160;
+
+      hasInitialized = true;
+
+      if (rebuild && !isMobileBarResize) {
         clearTimeout(resizeTimeoutRef.current);
         resizeTimeoutRef.current = setTimeout(() => {
           buildSequence(false);
@@ -484,9 +554,6 @@ export default function ParticleTextCanvas() {
       resizeObserver.observe(rootEl);
     }
     window.addEventListener("resize", handleResize);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", handleResize);
-    }
 
     syncCanvasSize(false);
     startSequence();
@@ -497,9 +564,6 @@ export default function ParticleTextCanvas() {
     return () => {
       resizeObserver?.disconnect();
       window.removeEventListener("resize", handleResize);
-      if (window.visualViewport) {
-        window.visualViewport.removeEventListener("resize", handleResize);
-      }
       cancelAnimationFrame(rafRef.current);
       clearTimeout(timeoutRef.current);
       clearTimeout(resizeTimeoutRef.current);
