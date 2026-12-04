@@ -4,7 +4,7 @@
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   margin-top: 160px;
-  margin-bottom: -30px;
+  margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
