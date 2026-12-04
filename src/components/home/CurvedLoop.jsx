@@ -1,6 +1,8 @@
-
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './CurvedLoop.css';
+
+const VIEWBOX_HEIGHT = 280;
+const BLEED = 180;
 
 const CurvedLoop = ({
   marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
@@ -12,21 +14,56 @@ const CurvedLoop = ({
     [marqueeText]
   );
 
+  const svgRef = useRef(null);
   const measureRef = useRef(null);
   const textPathRef = useRef(null);
   const offsetRef = useRef(0);
 
   const [spacing, setSpacing] = useState(0);
+  const [viewBoxWidth, setViewBoxWidth] = useState(1440);
 
   const uid = useId().replace(/:/g, '');
   const pathId = `curve-${uid}`;
 
-  const pathD = 'M-100,220 Q720,20 1540,220';
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
 
-  // Đo chiều dài chính xác của một chu kỳ chữ.
+    const updateViewBox = () => {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const nextWidth = Math.max(
+          600,
+          Math.round((rect.width / rect.height) * VIEWBOX_HEIGHT)
+        );
+        setViewBoxWidth((prev) =>
+          Math.abs(prev - nextWidth) > 2 ? nextWidth : prev
+        );
+      }
+    };
+
+    updateViewBox();
+
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updateViewBox);
+      resizeObserver.observe(svg);
+    }
+    window.addEventListener('resize', updateViewBox);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', updateViewBox);
+    };
+  }, []);
+
+  const pathD = useMemo(
+    () => `M${-BLEED},215 Q${viewBoxWidth / 2},15 ${viewBoxWidth + BLEED},215`,
+    [viewBoxWidth]
+  );
+
   useEffect(() => {
     const element = measureRef.current;
-
     if (!element) return;
 
     let resizeObserver;
@@ -39,7 +76,6 @@ const CurvedLoop = ({
         if (!measureRef.current) return;
 
         const length = measureRef.current.getComputedTextLength();
-
         if (length > 0 && Number.isFinite(length)) {
           setSpacing((previous) =>
             Math.abs(previous - length) > 0.1 ? length : previous
@@ -68,33 +104,26 @@ const CurvedLoop = ({
     };
   }, [cleanText]);
 
-  // Lặp đủ chu kỳ để không xuất hiện khoảng trống trên đường cong.
   const repeatCount = useMemo(() => {
     if (!spacing) return 2;
-
-    // Đường cong dài khoảng 1.6 lần chiều rộng viewBox.
-    // Dự phòng thêm nhiều chu kỳ cho đoạn chữ nằm ngoài khung nhìn.
-    return Math.max(12, Math.ceil(2400 / spacing) + 8);
-  }, [spacing]);
+    const estimatedPathLength = (viewBoxWidth + BLEED * 2) * 1.3;
+    return Math.max(8, Math.ceil(estimatedPathLength / spacing) + 4);
+  }, [spacing, viewBoxWidth]);
 
   const totalText = useMemo(
     () => cleanText.repeat(repeatCount),
     [cleanText, repeatCount]
   );
 
-  // Animation liên tục, không phụ thuộc tốc độ khung hình.
   useEffect(() => {
     const textPath = textPathRef.current;
-
     if (!textPath || spacing <= 0) return;
 
     let rafId = 0;
     let previousTime = null;
 
-    // Giữ offset trong [-spacing, 0), tránh reset gây nhảy hình.
     let offset = -spacing;
     offsetRef.current = offset;
-
     textPath.setAttribute('startOffset', `${offset}px`);
 
     const animate = (time) => {
@@ -104,17 +133,13 @@ const CurvedLoop = ({
         return;
       }
 
-      // Giới hạn delta để tránh nhảy xa khi tab bị ẩn hoặc máy lag.
       const delta = Math.min(time - previousTime, 32);
       previousTime = time;
 
       const isMobile = window.matchMedia('(max-width: 768px)').matches;
       const currentSpeed = isMobile ? mobileSpeed : speed;
 
-      // speed được tính theo pixel mỗi frame ở mốc 60 FPS.
       const movement = currentSpeed * (delta / (1000 / 60));
-
-      // Modulo giữ lại phần dư, không làm mất pixel khi lặp.
       offset = -spacing + ((offset + movement + spacing) % spacing);
 
       offsetRef.current = offset;
@@ -138,15 +163,15 @@ const CurvedLoop = ({
       aria-hidden="true"
     >
       <svg
+        ref={svgRef}
         className="curved-loop-svg"
-        viewBox="0 0 1440 260"
-        preserveAspectRatio="xMidYMid meet"
+        viewBox={`0 0 ${viewBoxWidth} ${VIEWBOX_HEIGHT}`}
+        preserveAspectRatio="xMidYMid slice"
       >
         <defs>
           <path id={pathId} d={pathD} fill="none" />
         </defs>
 
-        {/* Đo chính xác một chu kỳ chữ */}
         <text
           ref={measureRef}
           className="curved-loop-measure"
@@ -157,13 +182,8 @@ const CurvedLoop = ({
 
         {spacing > 0 && (
           <>
-            {/* Dải cong màu cam */}
-            <use
-              href={`#${pathId}`}
-              className="curved-loop-band"
-            />
+            <use href={`#${pathId}`} className="curved-loop-band" />
 
-            {/* Chữ chạy liên tục */}
             <text className="curved-loop-text">
               <textPath
                 ref={textPathRef}
