@@ -77,7 +77,7 @@
 }
 
 .hero-marquee-item:hover .hero-marquee-image {
-  transform: scale(1.18);
+  transform: scale(1.12);
 }
 
 @media (max-width: 768px) {
