@@ -1,6 +1,5 @@
-import React from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
-
 import './Hero.css';
 import heroImage1 from '../../assets/logo-2.png';
 import heroImage2 from '../../assets/logo-3.png';
@@ -31,65 +30,250 @@ const Hero = ({
   image11Alt = 'Hero Image',
   image12Src = heroImage3,
   image12Alt = 'Hero Image',
-  heading1 = 'Discover the Latest Technology Devices',
-  content1 = 'Explore our wide range of cutting-edge technology devices including computers, phones, tablets, and more. Stay ahead with the latest innovations in the tech world.',
-  action1 = 'Shop Now',
-  action2 = 'Secondary action',
+  speed = 120,
+  mobileSpeed = 85,
 }) => {
+  const containerRef = useRef(null);
+  const track1Ref = useRef(null);
+  const track2Ref = useRef(null);
+  const paused1Ref = useRef(false);
+  const paused2Ref = useRef(false);
+
+  const [layout, setLayout] = useState({
+    repeatCount: 2,
+    itemWidth: 180,
+    itemHeight: 120,
+    gap: 24,
+  });
+
+  const row1Images = useMemo(
+    () => [
+      { src: image1Src, alt: image1Alt },
+      { src: image2Src, alt: image2Alt },
+      { src: image3Src, alt: image3Alt },
+      { src: image4Src, alt: image4Alt },
+      { src: image5Src, alt: image5Alt },
+      { src: image6Src, alt: image6Alt },
+    ],
+    [
+      image1Src,
+      image1Alt,
+      image2Src,
+      image2Alt,
+      image3Src,
+      image3Alt,
+      image4Src,
+      image4Alt,
+      image5Src,
+      image5Alt,
+      image6Src,
+      image6Alt,
+    ]
+  );
+
+  const row2Images = useMemo(
+    () => [
+      { src: image7Src, alt: image7Alt },
+      { src: image8Src, alt: image8Alt },
+      { src: image9Src, alt: image9Alt },
+      { src: image10Src, alt: image10Alt },
+      { src: image11Src, alt: image11Alt },
+      { src: image12Src, alt: image12Alt },
+    ],
+    [
+      image7Src,
+      image7Alt,
+      image8Src,
+      image8Alt,
+      image9Src,
+      image9Alt,
+      image10Src,
+      image10Alt,
+      image11Src,
+      image11Alt,
+      image12Src,
+      image12Alt,
+    ]
+  );
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const updateLayout = () => {
+      const visibleWidth = Math.max(
+        container.getBoundingClientRect().width,
+        window.innerWidth
+      );
+      const isMobile = window.innerWidth <= 768;
+      const itemWidth = isMobile ? 140 : 180;
+      const itemHeight = isMobile ? 96 : 120;
+      const gap = isMobile ? 16 : 24;
+      const baseSetWidth = row1Images.length * (itemWidth + gap);
+      const repeatCount = Math.max(2, Math.ceil(visibleWidth / baseSetWidth) + 1);
+
+      setLayout((prev) =>
+        prev.repeatCount === repeatCount &&
+        prev.itemWidth === itemWidth &&
+        prev.itemHeight === itemHeight &&
+        prev.gap === gap
+          ? prev
+          : { repeatCount, itemWidth, itemHeight, gap }
+      );
+    };
+
+    updateLayout();
+
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updateLayout);
+      resizeObserver.observe(container);
+    }
+    window.addEventListener('resize', updateLayout);
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', updateLayout);
+    };
+  }, [row1Images.length]);
+
+  const trackRow1 = useMemo(
+    () => Array.from({ length: layout.repeatCount * 2 }, () => row1Images).flat(),
+    [row1Images, layout.repeatCount]
+  );
+
+  const trackRow2 = useMemo(
+    () => Array.from({ length: layout.repeatCount * 2 }, () => row2Images).flat(),
+    [row2Images, layout.repeatCount]
+  );
+
+  const itemStep = layout.itemWidth + layout.gap;
+  const loopWidth1 = layout.repeatCount * row1Images.length * itemStep;
+  const loopWidth2 = layout.repeatCount * row2Images.length * itemStep;
+
+  useEffect(() => {
+    const track1 = track1Ref.current;
+    const track2 = track2Ref.current;
+
+    if (!track1 || !track2 || loopWidth1 <= 0 || loopWidth2 <= 0) return;
+
+    let rafId = 0;
+    let lastTime = null;
+    let offset1 = 0;
+    let offset2 = -loopWidth2;
+
+    track1.style.transform = `translate3d(${offset1}px, 0, 0)`;
+    track2.style.transform = `translate3d(${offset2}px, 0, 0)`;
+
+    const animate = (time) => {
+      if (lastTime === null) {
+        lastTime = time;
+        rafId = requestAnimationFrame(animate);
+        return;
+      }
+
+      const delta = Math.min(time - lastTime, 32) / 1000;
+      lastTime = time;
+
+      const currentSpeed = window.innerWidth <= 768 ? mobileSpeed : speed;
+
+      if (!paused1Ref.current) {
+        offset1 -= currentSpeed * delta;
+        while (offset1 <= -loopWidth1) {
+          offset1 += loopWidth1;
+        }
+        track1.style.transform = `translate3d(${offset1}px, 0, 0)`;
+      }
+
+      if (!paused2Ref.current) {
+        offset2 += currentSpeed * delta;
+        while (offset2 >= 0) {
+          offset2 -= loopWidth2;
+        }
+        track2.style.transform = `translate3d(${offset2}px, 0, 0)`;
+      }
+
+      rafId = requestAnimationFrame(animate);
+    };
+
+    rafId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+    };
+  }, [loopWidth1, loopWidth2, speed, mobileSpeed]);
+
+  const itemStyle = {
+    width: `${layout.itemWidth}px`,
+    minWidth: `${layout.itemWidth}px`,
+    maxWidth: `${layout.itemWidth}px`,
+    height: `${layout.itemHeight}px`,
+    marginRight: `${layout.gap}px`,
+  };
+
   return (
-    <div className="hero-header78">
+    <div ref={containerRef} className="hero-header78">
       <div className="hero-content2">
-        <div className="hero-row-container1 thq-animated-group-container-horizontal thq-mask-image-horizontal">
-          <div className="thq-animated-group-horizontal">
-            <img alt={image1Alt} src={image1Src} className="hero-placeholder-image10 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image2Alt} src={image2Src} className="hero-placeholder-image11 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image3Alt} src={image3Src} className="hero-placeholder-image12 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image4Alt} src={image4Src} className="hero-placeholder-image13 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image5Alt} src={image5Src} className="hero-placeholder-image14 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image6Alt} src={image6Src} className="hero-placeholder-image15 thq-img-scale thq-img-ratio-1-1" />
-          </div>
-          <div className="thq-animated-group-horizontal">
-            <img alt={image1Alt} src={image1Src} className="hero-placeholder-image16 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image2Alt} src={image2Src} className="hero-placeholder-image17 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image3Alt} src={image3Src} className="hero-placeholder-image18 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image4Alt} src={image4Src} className="hero-placeholder-image19 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image5Alt} src={image5Src} className="hero-placeholder-image20 thq-img-scale thq-img-ratio-1-1" />
-            <img alt="Hero Image" src={heroImage1} className="hero-placeholder-image21 thq-img-scale thq-img-ratio-1-1" />
-          </div>
-        </div>
-        <div className="hero-row-container2 thq-animated-group-container-horizontal thq-mask-image-horizontal">
-          <div className="thq-animated-group-horizontal-reverse">
-            <img alt={image7Alt} src={image7Src} className="hero-placeholder-image22 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image8Alt} src={image8Src} className="hero-placeholder-image23 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image9Alt} src={image9Src} className="hero-placeholder-image24 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image10Alt} src={image10Src} className="hero-placeholder-image25 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image11Alt} src={image11Src} className="hero-placeholder-image26 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image12Alt} src={image12Src} className="hero-placeholder-image27 thq-img-scale thq-img-ratio-1-1" />
-          </div>
-          <div className="thq-animated-group-horizontal-reverse">
-            <img alt={image7Alt} src={image7Src} className="hero-placeholder-image28 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image8Alt} src={image8Src} className="hero-placeholder-image29 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image9Alt} src={image9Src} className="hero-placeholder-image30 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image10Alt} src={image10Src} className="hero-placeholder-image31 thq-img-scale thq-img-ratio-1-1" />
-            <img alt={image11Alt} src={image11Src} className="hero-placeholder-image32 thq-img-scale thq-img-ratio-1-1" />
-            <img alt="Hero Image" src={heroImage2} className="hero-placeholder-image33 thq-img-scale thq-img-ratio-1-1" />
+        <div
+          className="hero-row-container1 hero-mask-horizontal"
+          onMouseEnter={() => {
+            paused1Ref.current = true;
+          }}
+          onMouseLeave={() => {
+            paused1Ref.current = false;
+          }}
+        >
+          <div
+            ref={track1Ref}
+            className="hero-marquee-track"
+            style={{ width: `${loopWidth1 * 2}px`, maxWidth: 'none' }}
+          >
+            {trackRow1.map((img, index) => (
+              <div
+                key={`r1-${index}`}
+                className="hero-marquee-item"
+                style={itemStyle}
+              >
+                <img
+                  alt={img.alt}
+                  src={img.src}
+                  className="hero-marquee-image"
+                  draggable="false"
+                />
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <div>
-        <div className="hero-container2">
-          <style>
-            {`
-              @keyframes scroll-x {
-                from { transform: translateX(0); }
-                to { transform: translateX(calc(-100% - 16px)); }
-              }
-              @keyframes scroll-y {
-                from { transform: translateY(0); }
-                to { transform: translateY(calc(-100% - 16px)); }
-              }
-            `}
-          </style>
+
+        <div
+          className="hero-row-container2 hero-mask-horizontal"
+          onMouseEnter={() => {
+            paused2Ref.current = true;
+          }}
+          onMouseLeave={() => {
+            paused2Ref.current = false;
+          }}
+        >
+          <div
+            ref={track2Ref}
+            className="hero-marquee-track"
+            style={{ width: `${loopWidth2 * 2}px`, maxWidth: 'none' }}
+          >
+            {trackRow2.map((img, index) => (
+              <div
+                key={`r2-${index}`}
+                className="hero-marquee-item"
+                style={itemStyle}
+              >
+                <img
+                  alt={img.alt}
+                  src={img.src}
+                  className="hero-marquee-image"
+                  draggable="false"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
@@ -125,6 +309,8 @@ Hero.propTypes = {
   content1: PropTypes.string,
   action1: PropTypes.string,
   action2: PropTypes.string,
+  speed: PropTypes.number,
+  mobileSpeed: PropTypes.number,
 };
 
 export default Hero;

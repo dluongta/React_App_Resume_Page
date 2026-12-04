@@ -1149,7 +1149,7 @@ const GALAXY_STYLES = `
 // ============================================================================
 // 5. MAIN REACT COMPONENT (SpiralGalaxy)
 // ============================================================================
-export default function SpiralGalaxy({ height = '680px', margin = '1.5rem 0', className = '' }) {
+export default function SpiralGalaxy({ height = '100dvh', margin = '1.5rem 0', className = '' }) {
     const rootRef = useRef(null);
     const canvasRef = useRef(null);
     const engineRef = useRef(null);
