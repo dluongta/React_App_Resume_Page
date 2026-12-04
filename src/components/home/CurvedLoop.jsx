@@ -7,7 +7,7 @@ const BLEED = 180;
 const CurvedLoop = ({
   marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
   speed = 1.8,
-  mobileSpeed = 3.8,
+  mobileSpeed = 2.4,
 }) => {
   const cleanText = useMemo(
     () => marqueeText.replace(/\s+$/, '') + '\u00A0',
@@ -93,16 +93,15 @@ const CurvedLoop = ({
     if (typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(measureText);
       resizeObserver.observe(element);
-    } else {
-      window.addEventListener('resize', measureText);
     }
+    window.addEventListener('resize', measureText);
 
     return () => {
       cancelAnimationFrame(frameId);
       resizeObserver?.disconnect();
       window.removeEventListener('resize', measureText);
     };
-  }, [cleanText]);
+  }, [cleanText, viewBoxWidth]);
 
   const repeatCount = useMemo(() => {
     if (!spacing) return 2;
