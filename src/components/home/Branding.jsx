@@ -15,6 +15,7 @@ import bgIntroVideo from '../../assets/introVideo.mp4';
 import CurvedLoop from './CurvedLoop';
 import Globe3D from './Globe3D';
 import SpiralGalaxy from './SpiralGalaxy';
+import HorizontalLoop from './HorizontalLoop';
 
 export const Branding = ({ className }) => {
   const data = [
@@ -130,6 +131,7 @@ export const Branding = ({ className }) => {
           mobileSpeed={4.3}
         />
       </div>
+     <HorizontalLoop />
       <Globe3D />
       <GalaxyAnimation
         text="DINH LUONG TA"

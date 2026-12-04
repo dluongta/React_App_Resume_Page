@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './CurvedLoop.css';
 
 const VIEWBOX_HEIGHT = 280;
-const BLEED = 180;
+const DISTANCE = 180;
 
 const CurvedLoop = ({
   marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
@@ -58,7 +58,7 @@ const CurvedLoop = ({
   }, []);
 
   const pathD = useMemo(
-    () => `M${-BLEED},215 Q${viewBoxWidth / 2},15 ${viewBoxWidth + BLEED},215`,
+    () => `M${-DISTANCE},215 Q${viewBoxWidth / 2},15 ${viewBoxWidth + DISTANCE},215`,
     [viewBoxWidth]
   );
 
@@ -105,7 +105,7 @@ const CurvedLoop = ({
 
   const repeatCount = useMemo(() => {
     if (!spacing) return 2;
-    const estimatedPathLength = (viewBoxWidth + BLEED * 2) * 1.3;
+    const estimatedPathLength = (viewBoxWidth + DISTANCE * 2) * 1.3;
     return Math.max(8, Math.ceil(estimatedPathLength / spacing) + 4);
   }, [spacing, viewBoxWidth]);
 
