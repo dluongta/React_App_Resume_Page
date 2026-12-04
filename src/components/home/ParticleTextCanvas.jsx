@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./ParticleTextCanvas.module.css";
 
 export default function ParticleTextCanvas() {
+  const rootRef = useRef(null);
   const canvasRef = useRef(null);
   const rainCanvasRef = useRef(null);
   const particlesRef = useRef([]);
@@ -19,33 +20,60 @@ export default function ParticleTextCanvas() {
   const [accentLabel, setAccentLabel] = useState("BẬT");
 
   useEffect(() => {
+    const rootEl = rootRef.current;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d", { alpha: true });
-
     const rainCanvas = rainCanvasRef.current;
+    if (!rootEl || !canvas || !rainCanvas) return undefined;
+
+    const ctx = canvas.getContext("2d", { alpha: true });
     const rainCtx = rainCanvas.getContext("2d", { alpha: true });
 
     const formDuration = 1400;
     const holdDuration = 1200;
 
-    const textsUnaccented = ['3', '2', '1', 'CHUC', 'MUNG', 'SINH', 'NHAT', '09/01/2003', 'DINH LUONG TA', 'DLUONGTA'];
-    const textsAccented = ['3', '2', '1', 'CHÚC', 'MỪNG', 'SINH', 'NHẬT', '09/01/2003', 'ĐÌNH LƯƠNG TẠ', 'DLUONGTA'];
+    const textsUnaccented = [
+      "3",
+      "2",
+      "1",
+      "CHUC",
+      "MUNG",
+      "SINH",
+      "NHAT",
+      "09/01/2003",
+      "DINH LUONG TA",
+      "DLUONGTA",
+    ];
+    const textsAccented = [
+      "3",
+      "2",
+      "1",
+      "CHÚC",
+      "MỪNG",
+      "SINH",
+      "NHẬT",
+      "09/01/2003",
+      "ĐÌNH LƯƠNG TẠ",
+      "DLUONGTA",
+    ];
 
     const rainFontSize = 18;
     const rainString = "DINHLUONGTA ";
-    const rainColors = ['#9370db', '#ff69b4', '#ffa600', '#00aeef'];
+    const rainColors = ["#9370db", "#ff69b4", "#ffa600", "#00aeef"];
     const rainUpdateInterval = 60;
 
-    let DPR = window.devicePixelRatio || 1;
+    let logicalW = Math.max(1, rootEl.clientWidth || window.innerWidth);
+    let logicalH = Math.max(1, rootEl.clientHeight || window.innerHeight);
+    let scaleX = 1;
+    let scaleY = 1;
 
     const off = document.createElement("canvas");
-    const offCtx = off.getContext("2d");
+    const offCtx = off.getContext("2d", { willReadFrequently: true });
 
     const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
     const lerp = (a, b, t) => a + (b - a) * t;
 
-    const getParticleSize = () =>
-      window.innerWidth < 768 ? 2.3 : 2.0;
+    const getParticleSize = () => (logicalW < 768 ? 2.3 : 2.0);
+
     class Particle {
       constructor(x = 0, y = 0) {
         this.init(x, y);
@@ -60,6 +88,7 @@ export default function ParticleTextCanvas() {
         this.phase = 2;
         this.startX = x;
         this.startY = y;
+        this.startTime = 0;
         this.duration = formDuration;
         this.alpha = 1;
         this.startAlpha = 1;
@@ -110,7 +139,7 @@ export default function ParticleTextCanvas() {
     }
 
     function buildTargetsForText(text) {
-      const isMobile = window.innerWidth < 768;
+      const isMobile = logicalW < 768;
 
       const offW = 1600;
       const offH = 600;
@@ -119,24 +148,18 @@ export default function ParticleTextCanvas() {
       offCtx.clearRect(0, 0, offW, offH);
 
       let fontSize;
-
       if (text.length <= 3) {
         fontSize = 300;
-
       } else if (isMobile && text.length >= 12) {
-
         fontSize = 145;
-
       } else if (isMobile && text.length >= 8) {
-
         fontSize = 155;
-
       } else {
         fontSize = 130;
       }
 
       offCtx.font = `bold ${fontSize}px "Segoe UI", "Roboto", Arial`;
-      let textWidth = offCtx.measureText(text).width;
+      const textWidth = offCtx.measureText(text).width;
 
       if (textWidth > offW - 60) {
         fontSize = Math.floor(fontSize * ((offW - 60) / textWidth));
@@ -151,24 +174,23 @@ export default function ParticleTextCanvas() {
       const img = offCtx.getImageData(0, 0, offW, offH);
       const data = img.data;
       const targets = [];
-      let sampleGap = 4;
 
+      let sampleGap = 4;
       if (isMobile) {
         sampleGap = 5;
       }
       if (isMobile && text.length >= 8) {
         sampleGap = 8;
       }
-
       if (isMobile && text.length >= 12) {
         sampleGap = 11;
       }
-      const actualCanvasWidth = canvas.width / DPR;
-      const actualCanvasHeight = canvas.height / DPR;
-      const screenPadding = isMobile ? 20 : 80;
-      const maxAllowedWidth = actualCanvasWidth - screenPadding;
 
-      let minX = offW, maxX = 0;
+      const screenPadding = isMobile ? 20 : 80;
+      const maxAllowedWidth = Math.max(80, logicalW - screenPadding);
+
+      let minX = offW;
+      let maxX = 0;
       for (let y = 0; y < offH; y += sampleGap) {
         for (let x = 0; x < offW; x += sampleGap) {
           if (data[(y * offW + x) * 4 + 3] > 120) {
@@ -183,14 +205,7 @@ export default function ParticleTextCanvas() {
       if (drawnWidth > 0 && drawnWidth > maxAllowedWidth) {
         scale = maxAllowedWidth / drawnWidth;
       }
-      if (isMobile) {
-        if (text.length >= 12) {
-          scale *= 1.0;
 
-        } else if (text.length >= 8) {
-          scale *= 1.0;
-        }
-      }
       for (let y = 0; y < offH; y += sampleGap) {
         for (let x = 0; x < offW; x += sampleGap) {
           const idx = (y * offW + x) * 4;
@@ -198,9 +213,8 @@ export default function ParticleTextCanvas() {
           if (alpha > 120) {
             const offsetX = (x - offW / 2) * scale;
             const offsetY = (y - offH / 2) * scale;
-
-            const tx = (actualCanvasWidth / 2) + offsetX;
-            const ty = (actualCanvasHeight / 2) + offsetY;
+            const tx = logicalW / 2 + offsetX;
+            const ty = logicalH / 2 + offsetY;
             targets.push({ x: tx, y: ty });
           }
         }
@@ -208,17 +222,19 @@ export default function ParticleTextCanvas() {
       return targets;
     }
 
-    function buildSequence() {
+    function buildSequence(resetIndex = false) {
       const arr = useAccentRef.current ? textsAccented : textsUnaccented;
-      sequenceRef.current = arr.map(t => buildTargetsForText(t));
-      seqIndexRef.current = 0;
+      sequenceRef.current = arr.map((t) => buildTargetsForText(t));
+      if (resetIndex || seqIndexRef.current >= sequenceRef.current.length) {
+        seqIndexRef.current = 0;
+      }
     }
 
     function initParticles(count) {
       particlesRef.current = [];
       for (let i = 0; i < count; i++) {
-        const px = Math.random() * (canvas.width / DPR);
-        const py = Math.random() * (canvas.height / DPR);
+        const px = Math.random() * logicalW;
+        const py = Math.random() * logicalH;
         const p = createOrReuseParticle(px, py);
         p.phase = 2;
         particlesRef.current.push(p);
@@ -226,46 +242,59 @@ export default function ParticleTextCanvas() {
     }
 
     function assignToTargets(targets, now) {
+      if (!targets || !targets.length) return;
       const particles = particlesRef.current;
-      const isMobile = window.innerWidth < 768;
+      const isMobile = logicalW < 768;
 
       if (particles.length < targets.length) {
         const need = targets.length - particles.length;
         for (let i = 0; i < need; i++) {
-          const px = Math.random() * (canvas.width / DPR);
-          const py = Math.random() * (canvas.height / DPR);
+          const px = Math.random() * logicalW;
+          const py = Math.random() * logicalH;
           const p = createOrReuseParticle(px, py);
           p.alpha = 0;
           particles.push(p);
         }
       }
 
-      const cx = (canvas.width / DPR) / 2;
-      const cy = (canvas.height / DPR) / 2;
+      const cx = logicalW / 2;
+      const cy = logicalH / 2;
 
-      particles.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy));
-      targets.sort((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy));
+      particles.sort(
+        (a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)
+      );
+      targets.sort(
+        (a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)
+      );
 
       for (let i = 0; i < targets.length; i++) {
         const t = targets[i];
         const p = particles[i];
-
         const angle = Math.random() * Math.PI * 2;
         const radius = isMobile ? Math.random() * 0.5 : Math.random() * 1.2;
 
-        p.to(t.x + Math.cos(angle) * radius, t.y + Math.sin(angle) * radius, now, formDuration + Math.random() * 200, 1);
+        p.to(
+          t.x + Math.cos(angle) * radius,
+          t.y + Math.sin(angle) * radius,
+          now,
+          formDuration + Math.random() * 200,
+          1
+        );
       }
-
-      const surplusTargetAlpha = 0;
 
       for (let i = targets.length; i < particles.length; i++) {
         const t = targets[i % targets.length];
         const p = particles[i];
-
         const angle = Math.random() * Math.PI * 2;
         const radius = 2 + Math.random() * 5;
 
-        p.to(t.x + Math.cos(angle) * radius, t.y + Math.sin(angle) * radius, now, formDuration + Math.random() * 200, surplusTargetAlpha);
+        p.to(
+          t.x + Math.cos(angle) * radius,
+          t.y + Math.sin(angle) * radius,
+          now,
+          formDuration + Math.random() * 200,
+          0
+        );
       }
     }
 
@@ -278,23 +307,25 @@ export default function ParticleTextCanvas() {
       assignToTargets(targets, now);
 
       clearTimeout(timeoutRef.current);
-
       timeoutRef.current = setTimeout(() => {
-        seqIndexRef.current++;
-        if (seqIndexRef.current >= sequence.length) {
-          seqIndexRef.current = 0;
-        }
+        seqIndexRef.current = (seqIndexRef.current + 1) % sequence.length;
         runNextStage();
       }, formDuration + holdDuration);
     }
 
-    function drawRain(logicalW, logicalH, now) {
+    function drawRain(now) {
       if (now - lastRainDrawTimeRef.current < rainUpdateInterval) return;
       lastRainDrawTimeRef.current = now;
 
-      rainCtx.fillStyle = 'rgba(7, 5, 10, 0.05)';
-      rainCtx.fillRect(0, 0, logicalW, logicalH);
+      rainCtx.save();
+      rainCtx.setTransform(1, 0, 0, 1, 0, 0);
+      rainCtx.globalCompositeOperation = "destination-out";
+      rainCtx.fillStyle = "rgba(0, 0, 0, 0.075)";
+      rainCtx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
+      rainCtx.restore();
 
+      rainCtx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+      rainCtx.globalCompositeOperation = "source-over";
       rainCtx.font = `bold ${rainFontSize}px monospace`;
       rainCtx.textAlign = "center";
 
@@ -308,7 +339,6 @@ export default function ParticleTextCanvas() {
 
           rainCtx.fillStyle = drop.color;
           rainCtx.shadowColor = drop.color;
-
           rainCtx.fillText(text, drop.x * rainFontSize, drop.y * rainFontSize);
           rainCtx.shadowBlur = 0;
         }
@@ -323,13 +353,13 @@ export default function ParticleTextCanvas() {
     }
 
     function render(now) {
-      const logicalW = window.innerWidth;
-      const logicalH = window.innerHeight;
       const isMobile = logicalW < 768;
 
-      drawRain(logicalW, logicalH, now);
+      drawRain(now);
 
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
 
       const particles = particlesRef.current;
 
@@ -340,15 +370,18 @@ export default function ParticleTextCanvas() {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
+      const auraAlpha = isMobile ? 0.4 : 0.5;
+      const auraMultiplier = isMobile ? 2.2 : 2.6;
+      const coreAlpha = isMobile ? 0.9 : 0.6;
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         if (p.alpha <= 0.05) continue;
 
-        const auraAlpha = isMobile ? 0.4 : 0.5;
         ctx.globalAlpha = p.alpha * auraAlpha;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * (isMobile ? 2.2 : 2.6), 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size * auraMultiplier, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -356,7 +389,7 @@ export default function ParticleTextCanvas() {
         const p = particles[i];
         if (p.alpha <= 0.05) continue;
 
-        ctx.globalAlpha = p.alpha * (isMobile ? 0.9 : 0.6);
+        ctx.globalAlpha = p.alpha * coreAlpha;
         ctx.fillStyle = "#fff";
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * 0.75, 0, Math.PI * 2);
@@ -368,8 +401,8 @@ export default function ParticleTextCanvas() {
     }
 
     const startSequence = () => {
-      buildSequence();
-      const maxCount = Math.max(...sequenceRef.current.map(a => a.length));
+      buildSequence(true);
+      const maxCount = Math.max(...sequenceRef.current.map((a) => a.length));
 
       if (particlesRef.current.length > 0) {
         particlePoolRef.current.push(...particlesRef.current);
@@ -381,57 +414,92 @@ export default function ParticleTextCanvas() {
       runNextStage();
     };
 
-    const handleResize = () => {
-      DPR = window.devicePixelRatio || 1;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+    const syncCanvasSize = (rebuild) => {
+      const rect = rootEl.getBoundingClientRect();
+      logicalW = Math.max(1, Math.round(rect.width || window.innerWidth));
+      logicalH = Math.max(1, Math.round(rect.height || window.innerHeight));
 
-      canvas.width = Math.floor(w * DPR);
-      canvas.height = Math.floor(h * DPR);
-      canvas.style.width = w + 'px';
-      canvas.style.height = h + 'px';
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const rawDPR = window.devicePixelRatio || 1;
+      const targetDPR = Math.min(Math.max(rawDPR, 1), 2);
+      const maxPixels = 3840 * 2160;
+      const currentPixels = logicalW * logicalH * targetDPR * targetDPR;
+      const pixelCapScale =
+        currentPixels > maxPixels ? Math.sqrt(maxPixels / currentPixels) : 1;
+      const effectiveDPR = Math.min(
+        targetDPR * pixelCapScale,
+        8192 / logicalW,
+        8192 / logicalH
+      );
 
-      rainCanvas.width = Math.floor(w * DPR);
-      rainCanvas.height = Math.floor(h * DPR);
-      rainCanvas.style.width = w + 'px';
-      rainCanvas.style.height = h + 'px';
-      rainCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const backingW = Math.max(1, Math.round(logicalW * effectiveDPR));
+      const backingH = Math.max(1, Math.round(logicalH * effectiveDPR));
 
-      const rainColumns = Math.floor(w / rainFontSize) + 1;
+      scaleX = backingW / logicalW;
+      scaleY = backingH / logicalH;
+
+      canvas.width = backingW;
+      canvas.height = backingH;
+      canvas.style.width = `${logicalW}px`;
+      canvas.style.height = `${logicalH}px`;
+      ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+
+      rainCanvas.width = backingW;
+      rainCanvas.height = backingH;
+      rainCanvas.style.width = `${logicalW}px`;
+      rainCanvas.style.height = `${logicalH}px`;
+      rainCtx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+
+      const rainColumns = Math.floor(logicalW / rainFontSize) + 1;
       const dropsPerColumn = 2;
       const totalDrops = rainColumns * dropsPerColumn;
 
-      rainDropsRef.current = Array.from({ length: totalDrops }).map((_, index) => {
+      rainDropsRef.current = Array.from({ length: totalDrops }, (_, index) => {
         const col = index % rainColumns;
         return {
           x: col,
           y: Math.floor(Math.random() * -60),
-          color: rainColors[Math.floor(Math.random() * rainColors.length)]
+          color: rainColors[Math.floor(Math.random() * rainColors.length)],
         };
       });
 
-      particlesRef.current.forEach(p => p.size = getParticleSize());
+      particlesRef.current.forEach((p) => {
+        p.size = getParticleSize();
+      });
 
-      clearTimeout(resizeTimeoutRef.current);
-      resizeTimeoutRef.current = setTimeout(() => {
-        buildSequence();
-        const now = performance.now();
-        const targets = sequenceRef.current[seqIndexRef.current];
-        if (targets) assignToTargets(targets, now);
-      }, 150);
+      if (rebuild) {
+        clearTimeout(resizeTimeoutRef.current);
+        resizeTimeoutRef.current = setTimeout(() => {
+          buildSequence(false);
+          const targets = sequenceRef.current[seqIndexRef.current];
+          if (targets) assignToTargets(targets, performance.now());
+        }, 120);
+      }
     };
 
-    window.addEventListener("resize", handleResize);
-    handleResize();
+    const handleResize = () => syncCanvasSize(true);
 
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== "undefined") {
+      resizeObserver = new ResizeObserver(handleResize);
+      resizeObserver.observe(rootEl);
+    }
+    window.addEventListener("resize", handleResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", handleResize);
+    }
+
+    syncCanvasSize(false);
     startSequence();
     rafRef.current = requestAnimationFrame(render);
 
     canvasRef.current.__startSequence = startSequence;
 
     return () => {
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", handleResize);
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener("resize", handleResize);
+      }
       cancelAnimationFrame(rafRef.current);
       clearTimeout(timeoutRef.current);
       clearTimeout(resizeTimeoutRef.current);
@@ -452,7 +520,7 @@ export default function ParticleTextCanvas() {
   };
 
   return (
-    <div className={styles.root}>
+    <div ref={rootRef} className={styles.root}>
       <div className={styles.overlay}>
         <div className={styles.overlayContent}>
           <div className={styles.title}>DLUONGTA PARTICLE TEXT</div>

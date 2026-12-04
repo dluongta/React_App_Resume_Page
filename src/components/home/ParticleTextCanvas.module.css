@@ -1,7 +1,8 @@
 .root {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(circle at 20% 20%, #111022 0%, #0d0b1a 35%, #07050a 100%);
   font-family: "Segoe UI", "Roboto", Arial, sans-serif;
@@ -59,7 +60,8 @@
 
 .small {
   font-size: 16px;
-  opacity: 0.85;
+  color: #e0dbdb;
+  opacity: 1;
 }
 
 .controls {
@@ -92,9 +94,4 @@
   color: #e0dbdb;
   font-size: 14px;
   pointer-events: none;
-}
-
-.small {
-  color: #e0dbdb;
-  opacity: 1;
 }
