@@ -112,7 +112,3 @@
   margin-left: 0 !important;
   box-sizing: border-box !important;
 }
-
-.hero-marquee-item:hover .hero-marquee-image {
-  transform: scale(1.18) !important;
-}
