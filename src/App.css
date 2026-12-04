@@ -2207,7 +2207,7 @@ body:has(.galaxy-page) .container {
   margin-bottom: 38px !important;
 }
 
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 768px) {
   .galaxy-container-wrapper {
     width: 80% !important;
     max-width: 80% !important;
@@ -4151,7 +4151,6 @@ body::-webkit-scrollbar {
     isolation: isolate;
     width: 100%;
     height: 100vh;
-    height: 100dvh;
     margin-top: 20px;
     margin-bottom: 36px;
     border-radius: 0;

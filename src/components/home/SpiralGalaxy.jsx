@@ -446,8 +446,9 @@ const GALAXY_STYLES = `
 
     @media (max-width: 768px) {
         .galaxy-root {
-        margin-top: 25px;
-        margin-bottom: 45px;
+            height: 68vh!important;
+            margin-top: 25px;
+            margin-bottom: 45px;
         }
     }
 
@@ -1149,7 +1150,7 @@ const GALAXY_STYLES = `
 // ============================================================================
 // 5. MAIN REACT COMPONENT (SpiralGalaxy)
 // ============================================================================
-export default function SpiralGalaxy({ height = '100dvh', margin = '1.5rem 0', className = '' }) {
+export default function SpiralGalaxy({ height = '100vh', margin = '1.5rem 0', className = '' }) {
     const rootRef = useRef(null);
     const canvasRef = useRef(null);
     const engineRef = useRef(null);

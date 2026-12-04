@@ -896,7 +896,6 @@ export default function Globe3D() {
           position: relative;
           width: 100%;
           height: 100vh;
-          height: 100dvh;
           background-color: #040711;
           color: #f0f6fc;
           overflow: hidden;
@@ -904,9 +903,15 @@ export default function Globe3D() {
           user-select: none;
           -webkit-user-select: none;
           -webkit-tap-highlight-color: transparent;
-          /* Cho phép cuộn trang tự nhiên như các phần tử bình thường */
           touch-action: pan-y pan-x;
         }
+
+        @media (max-width: 768px) {
+          .globe-root {
+            height: 68vh!important;
+          }
+        }
+          
         .globe-root * {
           box-sizing: border-box;
         }

@@ -906,7 +906,6 @@ const GalaxyAnimation = ({
           .galaxy-container {
             width: 100%;
             height: 100vh;
-            height: 100dvh;
             position: relative;
             background-color: #000;
             margin: 0;
@@ -919,7 +918,7 @@ const GalaxyAnimation = ({
           
           @media (max-width: 768px) {
             .galaxy-container {
-              height: 100vh;
+              height: 68vh!important;
             }
             .galaxy-container {
               padding-bottom: 0px;
