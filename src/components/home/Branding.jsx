@@ -131,7 +131,6 @@ export const Branding = ({ className }) => {
           mobileSpeed={4.3}
         />
       </div>
-     <HorizontalLoop />
       <Globe3D />
       <GalaxyAnimation
         text="DINH LUONG TA"
@@ -142,6 +141,7 @@ export const Branding = ({ className }) => {
       <CustomVideoPlayer src={bgIntroVideo} captionSrc={caption_logo_1} />
       <CustomVideoPlayer src={bgLogoVideo} captionSrc={caption_logo} />
       <CustomMusicPlayer src={bgMusic} title="Remix Background Music" artist="DLUONGTA" useImage={true} cover={hexagonImg} />
+      <HorizontalLoop />
       <Hero />
     </>
   );
