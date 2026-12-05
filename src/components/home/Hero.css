@@ -31,11 +31,6 @@
   box-sizing: border-box;
 }
 
-.hero-mask-horizontal {
-  mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
-}
-
 .hero-marquee-track {
   display: flex !important;
   flex-direction: row !important;

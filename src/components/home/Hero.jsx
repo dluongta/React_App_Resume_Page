@@ -215,7 +215,7 @@ const Hero = ({
     <div ref={containerRef} className="hero-header78">
       <div className="hero-content2">
         <div
-          className="hero-row-container1 hero-mask-horizontal"
+          className="hero-row-container1"
           onMouseEnter={() => {
             paused1Ref.current = true;
           }}
@@ -246,7 +246,7 @@ const Hero = ({
         </div>
 
         <div
-          className="hero-row-container2 hero-mask-horizontal"
+          className="hero-row-container2"
           onMouseEnter={() => {
             paused2Ref.current = true;
           }}
