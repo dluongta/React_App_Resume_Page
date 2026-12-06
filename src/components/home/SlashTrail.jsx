@@ -3,12 +3,15 @@ import React, { useEffect, useRef } from 'react';
 const SlashTrail = ({
   color = '#ff083a',
   coreColor = '#ffffff',
-  maxWidth = 18,
+  maxWidth = 20,
   lifetime = 240,
 }) => {
   const canvasRef = useRef(null);
+  const isMobile = typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768);
 
   useEffect(() => {
+    if (isMobile) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -167,6 +170,7 @@ const SlashTrail = ({
     };
   }, [color, coreColor, maxWidth, lifetime]);
 
+  if (isMobile) return null;
   return (
     <canvas
       ref={canvasRef}

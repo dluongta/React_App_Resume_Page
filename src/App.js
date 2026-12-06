@@ -43,7 +43,7 @@ const AppContent = () => {
 
   return (
     <>
-      <SlashTrail color="#ff083a" maxWidth={18} lifetime={240} />
+      <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
       <Header />
 
