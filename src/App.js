@@ -16,7 +16,7 @@ import { AppComponent } from './components/pages/AppComponent';
 import { Android } from './components/pages/Android';
 import ScrollToTopButton from './components/home/ScrollToTopButton';
 import CustomScrollbar from './components/home/CustomScrollbar';
-// import { Resume } from './components/pages/Resume';
+import SlashTrail from './components/home/SlashTrail';
 
 const AppContent = () => {
   const location = useLocation();
@@ -43,6 +43,7 @@ const AppContent = () => {
 
   return (
     <>
+      <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
       <Header />
 
@@ -51,7 +52,6 @@ const AppContent = () => {
         <Route path="/web" exact component={Web} />
         <Route path="/app" exact component={AppComponent} />
         <Route path="/android" exact component={Android} />
-        {/* <Route path="/resume" exact component={Resume} /> */}
       </Switch>
 
       <Footer />
