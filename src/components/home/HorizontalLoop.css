@@ -12,7 +12,7 @@
   overflow: hidden;
 
   margin-top: 90px;
-  margin-bottom: -60px;
+  margin-bottom: -80px;
   padding: 0;
   box-sizing: border-box;
 
@@ -88,8 +88,8 @@
   .horizontal-loop-jacket {
     height: 160px;
     min-height: 160px;
-    margin-top: 55px;
-    margin-bottom: -55px;
+    margin-top: 50px;
+    margin-bottom: -60px;
   }
 
   .horizontal-loop-band {
