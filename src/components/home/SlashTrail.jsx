@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 const SlashTrail = ({
   color = '#ff083a',
   coreColor = '#ffffff',
-  maxWidth = 20,
+  maxWidth = 18,
   lifetime = 240,
 }) => {
   const canvasRef = useRef(null);
