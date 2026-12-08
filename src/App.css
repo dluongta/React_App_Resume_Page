@@ -3114,7 +3114,7 @@ body.sub-root,
     background: linear-gradient(180deg,
         #ff6a00,
         #ff007f,
-        #9d00ff);
+        #a42cff);
     border: 2px solid #2c2c2c;
     border-radius: 10px;
   }
@@ -3175,7 +3175,7 @@ body::-webkit-scrollbar {
     linear-gradient(180deg,
       #ff6a00 0%,
       #ff007f 35%,
-      #9d00ff 68%);
+      #a42cff 68%);
   border:
     2px solid #2c2c2c;
   border-radius: 10px;
@@ -3189,7 +3189,7 @@ body::-webkit-scrollbar {
     linear-gradient(180deg,
       #ff6a00 0%,
       #ff007f 35%,
-      #9d00ff 68%);
+      #a42cff 68%);
 }
 
 .progress-slider,
@@ -3213,13 +3213,13 @@ body::-webkit-scrollbar {
 .progress-slider::-webkit-slider-thumb,
 .volume-slider::-webkit-slider-thumb {
   background: radial-gradient(circle, #ffffff 45%, transparent 50%),
-    linear-gradient(135deg, #ff6a00, #ff007f, #9d00ff) !important;
+    linear-gradient(135deg, #ff6a00, #ff007f, #a42cff) !important;
 }
 
 .progress-slider::-moz-range-thumb,
 .volume-slider::-moz-range-thumb {
   background: radial-gradient(circle, #ffffff 45%, transparent 50%),
-    linear-gradient(135deg, #ff6a00, #ff007f, #9d00ff) !important;
+    linear-gradient(135deg, #ff6a00, #ff007f, #a42cff) !important;
 }
 
 ::-webkit-scrollbar {
@@ -3233,13 +3233,13 @@ body::-webkit-scrollbar {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #ff6a00, #ff007f, #9d00ff);
+  background: linear-gradient(to bottom, #ff6a00, #ff007f, #a42cff);
   border-radius: 10px;
   border: 2px solid #f1f1f1;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #ff6a00, #ff007f, #9d00ff);
+  background: linear-gradient(to bottom, #ff6a00, #ff007f, #a42cff);
 }
 
 #custom-scrollbar {
@@ -3253,12 +3253,12 @@ body::-webkit-scrollbar {
 #custom-scrollbar-thumb {
   width: 100%;
   border-radius: 10px;
-  background: linear-gradient(to bottom, #ff6a00, #ff0055, #7c3aed) !important;
+  background: linear-gradient(to bottom, #ff6a00, #ff0055, #a42cff) !important;
   cursor: pointer;
 }
 
 .custom-scrollbar-dragging #custom-scrollbar-thumb {
-  background: linear-gradient(to bottom, #ff8000, #ff1a6b, #8b5cf6) !important;
+  background: linear-gradient(to bottom, #ff8000, #ff1a6b, #a42cff) !important;
 }
 
 .branding .container {
@@ -3284,32 +3284,6 @@ body::-webkit-scrollbar {
 .settings-content::-webkit-scrollbar-track {
   background: #3a3a3a;
   border-radius: 8px;
-}
-
-.progress-slider::-webkit-slider-thumb,
-.volume-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  background: radial-gradient(circle, #ffffff 45%, transparent 50%),
-    linear-gradient(135deg, #ff6a00 15%, #ff007f 40%, #9d00ff 65%, #0077ff 85%) !important;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
-}
-
-.progress-slider::-moz-range-thumb,
-.volume-slider::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  background: radial-gradient(circle, #ffffff 45%, transparent 50%),
-    linear-gradient(135deg, #ff6a00 15%, #ff007f 40%, #9d00ff 65%, #0077ff 85%) !important;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
 }
 
 .container.flex {
