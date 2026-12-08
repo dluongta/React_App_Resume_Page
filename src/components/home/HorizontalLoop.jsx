@@ -41,7 +41,6 @@ const HorizontalLoop = ({
         if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
         if (textNode.length < cleanText.length + 1) return;
 
-        // Đo chính xác khoảng cách từ ký tự đầu bản 1 đến ký tự đầu bản 2
         const r1 = document.createRange();
         r1.setStart(textNode, 0);
         r1.setEnd(textNode, 1);

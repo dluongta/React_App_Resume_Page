@@ -57,7 +57,6 @@ const GalaxyAnimation = ({
         const pr = 60;
         ctxCache.globalCompositeOperation = "lighter";
 
-        // 1. Vầng hào quang (Glow) tỏa rộng màu cam chói lóa
         const glow = ctxCache.createRadialGradient(
           center, center, 0,
           center, center, pr * 4.5
@@ -72,7 +71,6 @@ const GalaxyAnimation = ({
         ctxCache.arc(center, center, pr * 4.5, 0, Math.PI * 2);
         ctxCache.fill();
 
-        // 2. Lõi mặt trời (Core) đặt chính giữa tâm
         const sun = ctxCache.createRadialGradient(
           center, center, 0,
           center, center, pr
