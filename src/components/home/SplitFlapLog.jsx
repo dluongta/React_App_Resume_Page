@@ -2,40 +2,56 @@ import React, { useState, useEffect } from 'react';
 import './SplitFlapLog.css';
 
 const Flap = ({ char, isStatic = false }) => {
-    const [prevChar, setPrevChar] = useState(char);
-    const [isFlipping, setIsFlipping] = useState(false);
+    const [flapState, setFlapState] = useState({
+        current: char,
+        previous: char,
+        flipId: 0,
+        isFlipping: false,
+    });
 
-    useEffect(() => {
-        if (char !== prevChar && !isStatic) {
-            setIsFlipping(true);
+    if (char !== flapState.current) {
+        setFlapState({
+            current: char,
+            previous: isStatic ? char : flapState.current,
+            flipId: isStatic ? flapState.flipId : flapState.flipId + 1,
+            isFlipping: !isStatic,
+        });
+    }
 
-            const timer = setTimeout(() => {
-                setPrevChar(char);
-                setIsFlipping(false);
-            }, 450);
+    const handleAnimationEnd = (finishedFlipId) => {
+        setFlapState((prev) => {
+            if (prev.flipId !== finishedFlipId) return prev;
+            return {
+                ...prev,
+                previous: prev.current,
+                isFlipping: false,
+            };
+        });
+    };
 
-            return () => clearTimeout(timer);
-        }
-    }, [char, prevChar, isStatic]);
+    const { current, previous, flipId, isFlipping } = flapState;
 
     return (
         <div className={`split-flap ${isStatic ? 'static-text' : ''}`}>
-
             <div className="half top">
-                <span>{isFlipping ? char : prevChar}</span>
+                <span>{current}</span>
             </div>
 
             <div className="half bottom">
-                <span>{prevChar}</span>
+                <span>{isFlipping ? previous : current}</span>
             </div>
 
             {isFlipping && (
                 <>
-                    <div className="half top flap-top">
-                        <span>{prevChar}</span>
+                    <div key={`top-${flipId}`} className="half top flap-top">
+                        <span>{previous}</span>
                     </div>
-                    <div className="half bottom flap-bottom">
-                        <span>{char}</span>
+                    <div
+                        key={`bottom-${flipId}`}
+                        className="half bottom flap-bottom"
+                        onAnimationEnd={() => handleAnimationEnd(flipId)}
+                    >
+                        <span>{current}</span>
                     </div>
                 </>
             )}
@@ -49,7 +65,7 @@ export default function SplitFlapLog({ className = "" }) {
 
     useEffect(() => {
         const interval = setInterval(() => {
-            setCounters(prev => prev.map(c => c + 1));
+            setCounters((prev) => prev.map((c) => c + 1));
         }, 500);
 
         return () => clearInterval(interval);
@@ -63,7 +79,6 @@ export default function SplitFlapLog({ className = "" }) {
 
                     return (
                         <div className="row" key={`row-${rowIndex}`}>
-
                             <div className="word-group">
                                 {word.split('').map((char, i) => (
                                     <Flap key={`word-${rowIndex}-${i}`} char={char} isStatic={true} />
@@ -75,7 +90,6 @@ export default function SplitFlapLog({ className = "" }) {
                                     <Flap key={`num-${rowIndex}-${i}`} char={char} />
                                 ))}
                             </div>
-
                         </div>
                     );
                 })}
