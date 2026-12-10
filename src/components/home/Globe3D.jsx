@@ -967,7 +967,7 @@ export default function Globe3D() {
         }
         .globe-progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #0ea5e9, #a855f7);
+          background: #0ea5e9;
           border-radius: 999px;
           transition: width 0.2s ease-out;
           box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
@@ -1087,7 +1087,7 @@ export default function Globe3D() {
           padding: 5px 8px;
           border-radius: 7px;
           border: none;
-          background: linear-gradient(to right, #0ea5e9, #6366f1);
+          background: #0ea5e9;
           color: #ffffff;
           font-size: 11px;
           font-weight: 500;
