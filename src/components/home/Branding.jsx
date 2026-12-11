@@ -17,17 +17,17 @@ import Globe3D from './Globe3D';
 import HorizontalLoop from './HorizontalLoop';
 
 const BRANDING_SPARKLES = [
-  { type: 'star', left: '6%',  size: 16, duration: 1.6, floatDuration: 4.2, delay: 0.1 },
-  { type: 'dot',  left: '14%', size: 5,  duration: 1.4, floatDuration: 3.6, delay: 0.5 },
-  { type: 'star', left: '24%', size: 14, duration: 1.9, floatDuration: 4.8, delay: 1.1 },
-  { type: 'dot',  left: '33%', size: 6,  duration: 1.7, floatDuration: 3.9, delay: 0.3 },
-  { type: 'star', left: '44%', size: 15, duration: 1.5, floatDuration: 4.5, delay: 1.4 },
-  { type: 'dot',  left: '53%', size: 4,  duration: 1.3, floatDuration: 3.5, delay: 0.8 },
-  { type: 'star', left: '62%', size: 16, duration: 1.8, floatDuration: 4.6, delay: 0.2 },
-  { type: 'dot',  left: '71%', size: 5,  duration: 1.6, floatDuration: 4.0, delay: 1.2 },
-  { type: 'star', left: '80%', size: 14, duration: 1.7, floatDuration: 4.4, delay: 0.6 },
-  { type: 'dot',  left: '88%', size: 6,  duration: 1.5, floatDuration: 3.8, delay: 1.5 },
-  { type: 'star', left: '94%', size: 15, duration: 1.9, floatDuration: 4.7, delay: 0.9 },
+  { type: 'star', left: '6%', size: 16, duration: 1.6, floatDuration: 4.2, phase: 0.00 },
+  { type: 'dot', left: '14%', size: 5, duration: 1.4, floatDuration: 3.6, phase: 0.55 },
+  { type: 'star', left: '24%', size: 14, duration: 1.9, floatDuration: 4.8, phase: 0.18 },
+  { type: 'dot', left: '33%', size: 6, duration: 1.7, floatDuration: 3.9, phase: 0.73 },
+  { type: 'star', left: '44%', size: 15, duration: 1.5, floatDuration: 4.5, phase: 0.36 },
+  { type: 'dot', left: '53%', size: 4, duration: 1.3, floatDuration: 3.5, phase: 0.91 },
+  { type: 'star', left: '62%', size: 16, duration: 1.8, floatDuration: 4.6, phase: 0.09 },
+  { type: 'dot', left: '71%', size: 5, duration: 1.6, floatDuration: 4.0, phase: 0.64 },
+  { type: 'star', left: '80%', size: 14, duration: 1.7, floatDuration: 4.4, phase: 0.27 },
+  { type: 'dot', left: '88%', size: 6, duration: 1.5, floatDuration: 3.8, phase: 0.82 },
+  { type: 'star', left: '94%', size: 15, duration: 1.9, floatDuration: 4.7, phase: 0.45 },
 ];
 
 export const Branding = ({ className }) => {
@@ -85,7 +85,7 @@ export const Branding = ({ className }) => {
               style={{
                 left: item.left,
                 '--float-duration': `${item.floatDuration}s`,
-                '--delay': `${item.delay}s`,
+                '--phase': item.phase,
               }}
             >
               <span
@@ -93,7 +93,7 @@ export const Branding = ({ className }) => {
                 style={{
                   '--size': `${item.size}px`,
                   '--duration': `${item.duration}s`,
-                  '--delay': `${item.delay}s`,
+                  '--delay': `${(item.phase * -item.duration).toFixed(2)}s`,
                 }}
               />
             </span>
