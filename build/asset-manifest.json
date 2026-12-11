@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/static/css/main.cd7c53af.css",
-    "main.js": "/static/js/main.4b5bc2da.js",
+    "main.js": "/static/js/main.5e320a21.js",
     "static/media/logo-3.png": "/static/media/logo-3.6a2d9dbe0001188cc9d7.png",
     "static/media/introVideo.mp4": "/static/media/introVideo.0a20fd20741a599a1d2c.mp4",
     "static/media/hexagon-main.png": "/static/media/hexagon-main.b33144f2b313d17bae7c.png",
     "static/media/remix_background_music.mp3": "/static/media/remix_background_music.2d2bb7fe356c31811991.mp3",
     "static/media/logo.mp4": "/static/media/logo.f923146d5296c8707ab6.mp4",
-    "static/media/main.png": "/static/media/main.f28e829f2ffeb78effc0.png",
+    "static/media/main.png": "/static/media/main.bd0d388ef898139f335f.png",
     "static/media/bg.png": "/static/media/bg.55e8032b866489ff9172.png",
     "static/media/logo-1.png": "/static/media/logo-1.32b9c4c4a55a59b38013.png",
     "static/media/logo-2.png": "/static/media/logo-2.32b9c4c4a55a59b38013.png",
@@ -19,10 +19,10 @@
     "static/media/caption_logo.vtt": "/static/media/caption_logo.75175c236c60850b1874.vtt",
     "static/media/caption_logo_1.vtt": "/static/media/caption_logo_1.75175c236c60850b1874.vtt",
     "main.cd7c53af.css.map": "/static/css/main.cd7c53af.css.map",
-    "main.4b5bc2da.js.map": "/static/js/main.4b5bc2da.js.map"
+    "main.5e320a21.js.map": "/static/js/main.5e320a21.js.map"
   },
   "entrypoints": [
     "static/css/main.cd7c53af.css",
-    "static/js/main.4b5bc2da.js"
+    "static/js/main.5e320a21.js"
   ]
 }
