@@ -4368,3 +4368,9 @@ body::-webkit-scrollbar {
     animation: none !important;
   }
 }
+.timeline {
+  position: relative;
+  margin-left: 60px;
+  border-left: 4px solid #007bff;
+  padding-top: 58px;
+}
