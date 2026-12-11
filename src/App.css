@@ -4242,6 +4242,12 @@ body::-webkit-scrollbar {
     }
 }
 
+@media (max-width: 768px) {
+    .branding-sparkle-float {
+        animation-duration: calc(var(--float-duration, 4s) * 1.8);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .branding-sparkle-float,
     .branding-sparkle-dot,
