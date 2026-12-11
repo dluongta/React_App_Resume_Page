@@ -4137,3 +4137,115 @@ body::-webkit-scrollbar {
         animation: marquee-ltr 7s linear infinite !important;
     }
 }
+
+.branding {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.branding-sparkles-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.branding-sparkle-float {
+    position: absolute;
+    bottom: -16px;
+    animation: branding-float-up var(--float-duration, 4s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes branding-float-up {
+    0% {
+        bottom: -16px;
+    }
+
+    100% {
+        bottom: calc(100% + 20px);
+    }
+}
+
+.branding-sparkle-dot {
+    display: block;
+    width: var(--size, 6px);
+    height: var(--size, 6px);
+    border-radius: 50%;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+    animation: branding-twinkle-dot var(--duration, 1.5s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes branding-twinkle-dot {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.branding-sparkle-star {
+    position: relative;
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 1);
+    transform: translate(-50%, -50%) scale(0.7);
+    animation: branding-twinkle-star var(--duration, 1.8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.branding-sparkle-star::before,
+.branding-sparkle-star::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+}
+
+.branding-sparkle-star::before {
+    width: var(--size, 16px);
+    height: 2px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 1) 50%,
+            rgba(255, 255, 255, 0) 100%);
+}
+
+.branding-sparkle-star::after {
+    width: 2px;
+    height: var(--size, 16px);
+    background: linear-gradient(180deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 1) 50%,
+            rgba(255, 255, 255, 0) 100%);
+}
+
+@keyframes branding-twinkle-star {
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .branding-sparkle-float,
+    .branding-sparkle-dot,
+    .branding-sparkle-star {
+        animation: none !important;
+    }
+}

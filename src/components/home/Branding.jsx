@@ -16,6 +16,20 @@ import CurvedLoop from './CurvedLoop';
 import Globe3D from './Globe3D';
 import HorizontalLoop from './HorizontalLoop';
 
+const BRANDING_SPARKLES = [
+  { type: 'star', left: '6%',  size: 16, duration: 1.6, floatDuration: 4.2, delay: 0.1 },
+  { type: 'dot',  left: '14%', size: 5,  duration: 1.4, floatDuration: 3.6, delay: 0.5 },
+  { type: 'star', left: '24%', size: 14, duration: 1.9, floatDuration: 4.8, delay: 1.1 },
+  { type: 'dot',  left: '33%', size: 6,  duration: 1.7, floatDuration: 3.9, delay: 0.3 },
+  { type: 'star', left: '44%', size: 15, duration: 1.5, floatDuration: 4.5, delay: 1.4 },
+  { type: 'dot',  left: '53%', size: 4,  duration: 1.3, floatDuration: 3.5, delay: 0.8 },
+  { type: 'star', left: '62%', size: 16, duration: 1.8, floatDuration: 4.6, delay: 0.2 },
+  { type: 'dot',  left: '71%', size: 5,  duration: 1.6, floatDuration: 4.0, delay: 1.2 },
+  { type: 'star', left: '80%', size: 14, duration: 1.7, floatDuration: 4.4, delay: 0.6 },
+  { type: 'dot',  left: '88%', size: 6,  duration: 1.5, floatDuration: 3.8, delay: 1.5 },
+  { type: 'star', left: '94%', size: 15, duration: 1.9, floatDuration: 4.7, delay: 0.9 },
+];
+
 export const Branding = ({ className }) => {
   const data = [
     {
@@ -34,7 +48,6 @@ export const Branding = ({ className }) => {
       desc: "Outstanding skills will be the core to develop programs.",
     },
   ];
-
 
   const galaxyImages = [
     logo,
@@ -64,9 +77,34 @@ export const Branding = ({ className }) => {
         className={`branding ${className}`}
         style={{ marginTop: "100px" }}
       >
+        <div className="branding-sparkles-layer" aria-hidden="true">
+          {BRANDING_SPARKLES.map((item, idx) => (
+            <span
+              key={idx}
+              className="branding-sparkle-float"
+              style={{
+                left: item.left,
+                '--float-duration': `${item.floatDuration}s`,
+                '--delay': `${item.delay}s`,
+              }}
+            >
+              <span
+                className={item.type === 'star' ? 'branding-sparkle-star' : 'branding-sparkle-dot'}
+                style={{
+                  '--size': `${item.size}px`,
+                  '--duration': `${item.duration}s`,
+                  '--delay': `${item.delay}s`,
+                }}
+              />
+            </span>
+          ))}
+        </div>
+
         <div
           className="branding-container"
           style={{
+            position: "relative",
+            zIndex: 2,
             display: "grid",
             gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
             gap: "20px",
