@@ -113,7 +113,7 @@ export const WrapperOne = ({ className = "" }) => {
             speed: 0.35,
             maxDist: 150,
             lineWidth: 1,
-            maxLineAlpha: 1,
+            maxLineAlpha: 0.8,
         };
 
         let width = 0;
