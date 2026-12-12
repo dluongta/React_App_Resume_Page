@@ -1,25 +1,21 @@
+
 .horizontal-loop-jacket {
   position: relative;
   width: 100vw;
   max-width: none !important;
   margin-left: calc(50% - 50vw);
-
   height: 220px;
   min-height: 220px;
-
   display: flex;
   align-items: center;
   overflow: hidden;
-
   margin-top: 80px;
   margin-bottom: -100px;
   padding: 0;
   box-sizing: border-box;
-
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
-
   contain: layout style;
 }
 
@@ -27,8 +23,13 @@
   width: 100%;
   max-width: none !important;
   height: 102px;
-  background-color: #ff5a00;
-
+  background: linear-gradient(
+    90deg,
+    #ff6a00 0%,
+    #ff477e 35%,
+    #c026d3 70%,
+    #7138ff 100%
+  );
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -44,7 +45,6 @@
   overflow: visible !important;
   margin: 0;
   padding: 0;
-
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -56,7 +56,6 @@
   max-width: none !important;
   margin: 0;
   padding: 0;
-
   white-space: pre !important;
   color: #ffffff;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -67,7 +66,6 @@
   line-height: 1;
 }
 
-/* TABLET */
 @media (max-width: 1024px) {
   .horizontal-loop-jacket {
     height: 200px;
@@ -83,7 +81,6 @@
   }
 }
 
-/* MOBILE */
 @media (max-width: 768px) {
   .horizontal-loop-jacket {
     height: 160px;
@@ -101,7 +98,6 @@
   }
 }
 
-/* SMALL MOBILE */
 @media (max-width: 480px) {
   .horizontal-loop-jacket {
     height: 145px;

@@ -1,22 +1,18 @@
+
 .curved-loop-jacket {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-
   height: 220px;
   min-height: 220px;
-
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-
   margin-top: 169px;
   margin-bottom: 253px;
-
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
-
   contain: layout style;
   transform: translateZ(0);
   -webkit-transform: translateZ(0);
@@ -32,11 +28,9 @@
   font-weight: 900;
   text-transform: uppercase;
   line-height: 1;
-
   user-select: none;
   -webkit-user-select: none;
   pointer-events: none;
-
   text-rendering: geometricPrecision;
   shape-rendering: geometricPrecision;
   will-change: contents;
@@ -50,21 +44,18 @@
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   font-size: 4.5rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0;
   font-kerning: normal;
-
   white-space: pre;
   text-rendering: geometricPrecision;
 }
 
 .curved-loop-band {
   fill: none;
-  stroke: #ff5a00;
   stroke-width: 130;
   stroke-linecap: butt;
 }
@@ -77,16 +68,13 @@
   text-transform: uppercase;
   letter-spacing: 0;
   font-kerning: normal;
-
   white-space: pre;
   dominant-baseline: central;
   text-rendering: geometricPrecision;
-
   user-select: none;
   pointer-events: none;
 }
 
-/* TABLET */
 @media (max-width: 1024px) {
   .curved-loop-jacket {
     height: 200px;
@@ -104,7 +92,6 @@
   }
 }
 
-/* MOBILE */
 @media (max-width: 768px) {
   .curved-loop-jacket {
     height: 160px;
@@ -124,7 +111,6 @@
   }
 }
 
-/* SMALL MOBILE */
 @media (max-width: 480px) {
   .curved-loop-jacket {
     height: 145px;

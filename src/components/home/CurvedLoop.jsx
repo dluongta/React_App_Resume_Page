@@ -1,3 +1,4 @@
+
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import './CurvedLoop.css';
 
@@ -31,11 +32,13 @@ const CurvedLoop = ({
 
     const updateViewBox = () => {
       const rect = svg.getBoundingClientRect();
+
       if (rect.width > 0 && rect.height > 0) {
         const nextWidth = Math.max(
           600,
           Math.round((rect.width / rect.height) * VIEWBOX_HEIGHT)
         );
+
         setViewBoxWidth((prev) =>
           Math.abs(prev - nextWidth) > 2 ? nextWidth : prev
         );
@@ -45,10 +48,12 @@ const CurvedLoop = ({
     updateViewBox();
 
     let resizeObserver;
+
     if (typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(updateViewBox);
       resizeObserver.observe(svg);
     }
+
     window.addEventListener('resize', updateViewBox);
 
     return () => {
@@ -76,6 +81,7 @@ const CurvedLoop = ({
         if (!measureRef.current) return;
 
         const length = measureRef.current.getComputedTextLength();
+
         if (length > 0 && Number.isFinite(length)) {
           setSpacing((previous) =>
             Math.abs(previous - length) > 0.1 ? length : previous
@@ -94,6 +100,7 @@ const CurvedLoop = ({
       resizeObserver = new ResizeObserver(measureText);
       resizeObserver.observe(element);
     }
+
     window.addEventListener('resize', measureText);
 
     return () => {
@@ -105,7 +112,9 @@ const CurvedLoop = ({
 
   const repeatCount = useMemo(() => {
     if (!spacing) return 2;
+
     const estimatedPathLength = (viewBoxWidth + DISTANCE * 2) * 1.3;
+
     return Math.max(8, Math.ceil(estimatedPathLength / spacing) + 4);
   }, [spacing, viewBoxWidth]);
 
@@ -123,6 +132,7 @@ const CurvedLoop = ({
 
     let offset = -spacing;
     offsetRef.current = offset;
+
     textPath.setAttribute('startOffset', `${offset}px`);
 
     const animate = (time) => {
@@ -139,6 +149,7 @@ const CurvedLoop = ({
       const currentSpeed = isMobile ? mobileSpeed : speed;
 
       const movement = currentSpeed * (delta / (1000 / 60));
+
       offset = -spacing + ((offset + movement + spacing) % spacing);
 
       offsetRef.current = offset;
@@ -169,6 +180,19 @@ const CurvedLoop = ({
       >
         <defs>
           <path id={pathId} d={pathD} fill="none" />
+
+          <linearGradient
+            id={`gradient-${uid}`}
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#ff6a00" />
+            <stop offset="35%" stopColor="#ff477e" />
+            <stop offset="70%" stopColor="#c026d3" />
+            <stop offset="100%" stopColor="#7138ff" />
+          </linearGradient>
         </defs>
 
         <text
@@ -181,7 +205,11 @@ const CurvedLoop = ({
 
         {spacing > 0 && (
           <>
-            <use href={`#${pathId}`} className="curved-loop-band" />
+            <use
+              href={`#${pathId}`}
+              className="curved-loop-band"
+              stroke={`url(#gradient-${uid})`}
+            />
 
             <text className="curved-loop-text">
               <textPath

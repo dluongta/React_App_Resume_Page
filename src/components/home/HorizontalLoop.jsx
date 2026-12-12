@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useRef, useState } from 'react';
 import './HorizontalLoop.css';
 
@@ -26,18 +27,22 @@ const HorizontalLoop = ({
   useEffect(() => {
     const container = containerRef.current;
     const textEl = textRef.current;
+
     if (!container || !textEl || !cleanText.length) return;
 
     let frameId;
 
     const updateMetrics = () => {
       cancelAnimationFrame(frameId);
+
       frameId = requestAnimationFrame(() => {
         const currentContainer = containerRef.current;
         const currentTextEl = textRef.current;
+
         if (!currentContainer || !currentTextEl) return;
 
         const textNode = currentTextEl.firstChild;
+
         if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
         if (textNode.length < cleanText.length + 1) return;
 
@@ -51,15 +56,21 @@ const HorizontalLoop = ({
 
         const singleWidth =
           r2.getBoundingClientRect().left - r1.getBoundingClientRect().left;
-        const containerWidth = currentContainer.getBoundingClientRect().width;
+
+        const containerWidth =
+          currentContainer.getBoundingClientRect().width;
 
         if (singleWidth > 0 && Number.isFinite(singleWidth)) {
           setUnitWidth((prev) =>
             Math.abs(prev - singleWidth) > 0.5 ? singleWidth : prev
           );
 
-          const needed = Math.max(4, Math.ceil(containerWidth / singleWidth) + 2);
-          setRepeatCount((prev) => (prev !== needed ? needed : prev));
+          const needed = Math.max(
+            4,
+            Math.ceil(containerWidth / singleWidth) + 2
+          );
+
+          setRepeatCount((prev) => prev !== needed ? needed : prev);
         }
       });
     };
@@ -71,10 +82,12 @@ const HorizontalLoop = ({
     }
 
     let resizeObserver;
+
     if (typeof ResizeObserver !== 'undefined') {
       resizeObserver = new ResizeObserver(updateMetrics);
       resizeObserver.observe(container);
     }
+
     window.addEventListener('resize', updateMetrics);
 
     return () => {
@@ -86,6 +99,7 @@ const HorizontalLoop = ({
 
   useEffect(() => {
     const track = trackRef.current;
+
     if (!track || unitWidth <= 0) return;
 
     let rafId = 0;
@@ -114,6 +128,7 @@ const HorizontalLoop = ({
       }
 
       track.style.transform = `translate3d(${offset}px, 0, 0)`;
+
       rafId = requestAnimationFrame(animate);
     };
 
