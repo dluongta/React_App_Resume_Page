@@ -28,7 +28,6 @@ const CircularText = ({
           <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#ff5a00" />
             <stop offset="100%" stopColor="#ff1493" />
-            {/* <stop offset="100%" stopColor="#7b2cff" /> */}
           </linearGradient>
         </defs>
 
@@ -37,8 +36,8 @@ const CircularText = ({
           cy="200"
           r="180"
           fill="transparent"
-          stroke="url(#circleGradient)" 
           // stroke="#ff5a00"
+          stroke="url(#circleGradient)" 
           strokeWidth="38"
         />
 
