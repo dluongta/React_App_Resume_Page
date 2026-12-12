@@ -165,7 +165,7 @@ export const Branding = ({ className }) => {
         <CurvedLoop
           marqueeText="BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ "
           speed={3}
-          mobileSpeed={3}
+          mobileSpeed={2.8}
         />
       </div>
       <Globe3D />

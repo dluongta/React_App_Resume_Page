@@ -4,8 +4,8 @@ import './HorizontalLoop.css';
 
 const HorizontalLoop = ({
   marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
-  speed = 1.8,
-  mobileSpeed = 2.4,
+  speed = 2.5,
+  mobileSpeed = 1.5,
 }) => {
   const cleanText = useMemo(
     () => marqueeText.replace(/\s+$/, '') + '\u00A0',
