@@ -4361,16 +4361,9 @@ body::-webkit-scrollbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .branding-sparkle-float,
   .branding-sparkle-dot,
   .branding-sparkle-star {
     animation: none !important;
   }
-}
-.timeline {
-  position: relative;
-  margin-left: 60px;
-  border-left: 4px solid #007bff;
-  padding-top: 58px;
 }
