@@ -7,7 +7,7 @@ const DISTANCE = 180;
 
 const CurvedLoop = ({
   marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
-  speed = 3,
+  speed = 2.5,
   mobileSpeed = 2.8,
 }) => {
   const cleanText = useMemo(

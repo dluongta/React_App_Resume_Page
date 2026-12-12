@@ -2,7 +2,7 @@ import React from "react";
 import "./CircularText.css";
 
 const CircularText = ({
-  text = "REACT APP RESUME PAGE\u00A0✦\u00A0PORTFOLIO WEBSITE\u00A0✦\u00A0DLUONGTA TSCEND\u00A0✦\u00A0",
+  text = "REACT APP RESUME PAGE\u00A0✦\u00A0DINH LUONG TA\u00A0✦\u00A0DLUONGTA TSCEND\u00A0✦\u00A0",
 }) => {
   const radius = 180;
   const pathLength = 2 * Math.PI * radius;
