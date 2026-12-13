@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import './HorizontalLoop.css';
 
 const HorizontalLoop = ({
-  marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
+  marqueeText = 'SOFTWARE DEVELOPER ✦ SCIENCE ✦ ENGINEERING ✦ TECHNOLOGY✦ DLUONGTA ✦ TSCEND ✦ ',
   speed = 2.5,
   mobileSpeed = 1.5,
 }) => {

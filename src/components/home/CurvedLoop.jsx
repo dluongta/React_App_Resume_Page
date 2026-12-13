@@ -6,7 +6,7 @@ const VIEWBOX_HEIGHT = 280;
 const DISTANCE = 180;
 
 const CurvedLoop = ({
-  marqueeText = 'BE ✦ CREATIVE ✦ WITH ✦ DLUONGTA ✦ TSCEND ✦ ',
+  marqueeText = 'SOFTWARE DEVELOPER ✦ SCIENCE ✦ ENGINEERING ✦ TECHNOLOGY✦ DLUONGTA ✦ TSCEND ✦ ',
   speed = 3.2,
   mobileSpeed = 3.2,
 }) => {
