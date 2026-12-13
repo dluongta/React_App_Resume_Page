@@ -73,7 +73,6 @@ const SlashTrail = ({
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('touchend', handleTouchEnd);
 
-    // Hàm vẽ 1 nét chém thuôn nhọn 2 đầu
     const drawBlade = (strokePoints, now, widthScale, fillStyle, glowBlur) => {
       if (strokePoints.length < 2) return;
 
@@ -85,7 +84,6 @@ const SlashTrail = ({
         const age = now - p.time;
         const lifeRatio = Math.max(0, 1 - age / lifetime);
 
-        // Tính vector hướng để lấy pháp tuyến mở rộng độ dày vết chém
         const prev = strokePoints[Math.max(0, i - 1)];
         const next = strokePoints[Math.min(strokePoints.length - 1, i + 1)];
         const dx = next.x - prev.x;
@@ -123,7 +121,6 @@ const SlashTrail = ({
       ctx.restore();
     };
 
-    // Vòng lặp render 60fps
     const render = () => {
       const now = performance.now();
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
