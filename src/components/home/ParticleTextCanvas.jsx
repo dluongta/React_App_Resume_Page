@@ -17,7 +17,7 @@ export default function ParticleTextCanvas() {
   const seqIndexRef = useRef(0);
   const useAccentRef = useRef(false);
 
-  const [accentLabel, setAccentLabel] = useState("BẬT");
+  const [accentLabel, setAccentLabel] = useState("ON");
 
   useEffect(() => {
     const rootEl = rootRef.current;
@@ -35,10 +35,8 @@ export default function ParticleTextCanvas() {
       "3",
       "2",
       "1",
-      "CHUC",
-      "MUNG",
-      "SINH",
-      "NHAT",
+      "HAPPY",
+      "BIRTHDAY",
       "09/01/2003",
       "DINH LUONG TA",
       "DLUONGTA",
@@ -47,10 +45,8 @@ export default function ParticleTextCanvas() {
       "3",
       "2",
       "1",
-      "CHÚC",
-      "MỪNG",
-      "SINH",
-      "NHẬT",
+      "HAPPY",
+      "BIRTHDAY",
       "09/01/2003",
       "ĐÌNH LƯƠNG TẠ",
       "DLUONGTA",
@@ -579,7 +575,7 @@ export default function ParticleTextCanvas() {
 
   const handleToggleAccent = () => {
     useAccentRef.current = !useAccentRef.current;
-    setAccentLabel(useAccentRef.current ? "TẮT" : "BẬT");
+    setAccentLabel(useAccentRef.current ? "OFF" : "ON");
     handleRestart();
   };
 
@@ -589,14 +585,14 @@ export default function ParticleTextCanvas() {
         <div className={styles.overlayContent}>
           <div className={styles.title}>DLUONGTA PARTICLE TEXT</div>
           <div className={styles.small}>
-            3 → 2 → 1 → CHÚC MỪNG SINH NHẬT → 09/01/2003 → ĐÌNH LƯƠNG TẠ → DLUONGTA
+            3 → 2 → 1 → HAPPY BIRTHDAY → 09/01/2003 → DINH LUONG TA → DLUONGTA
           </div>
           <div className={styles.controls}>
             <button className={styles.button} onClick={handleRestart}>
-              Chạy lại
+              Restart
             </button>
             <button className={styles.button} onClick={handleToggleAccent}>
-              Chữ có dấu: {accentLabel}
+              Accented Text: {accentLabel}
             </button>
           </div>
         </div>
@@ -608,7 +604,7 @@ export default function ParticleTextCanvas() {
       </div>
 
       <div className={styles.hint}>
-        Website được tạo bởi DINH LUONG TA và sử dụng hiệu ứng Particle Text Canvas.
+        Website created by DINH LUONG TA using the Particle Text Canvas effect.
       </div>
     </div>
   );
