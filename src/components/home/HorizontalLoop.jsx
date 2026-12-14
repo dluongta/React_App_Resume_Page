@@ -5,7 +5,7 @@ import './HorizontalLoop.css';
 const HorizontalLoop = ({
   marqueeText = 'SOFTWARE DEVELOPER ✦ SCIENCE ✦ ENGINEERING ✦ TECHNOLOGY ✦ DLUONGTA ✦ TSCEND ✦ ',
   speed = 2.5,
-  mobileSpeed = 1.5,
+  mobileSpeed = 2.0,
 }) => {
   const cleanText = useMemo(
     () => marqueeText.replace(/\s+$/, '') + '\u00A0',
