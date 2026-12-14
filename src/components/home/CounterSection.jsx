@@ -224,7 +224,7 @@ export const CounterSection = ({ className = "" }) => {
                 {isVisible &&
                     counterData.map((val, index) => (
                         <div className={styles.box} key={index}>
-                            <CountUpNumber target={val.num} suffix={val.suffix} duration={2000} />
+                            <CountUpNumber target={val.num} suffix={val.suffix} duration={99 * 25} />
                             <p className={styles.label}>{val.text}</p>
                         </div>
                     ))}
