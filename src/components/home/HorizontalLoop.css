@@ -23,12 +23,7 @@
   width: 100%;
   max-width: none !important;
   height: 102px;
-  background: linear-gradient(
-    90deg,
-    #ff6a00 0%,
-    #ff477e 50%,
-    #a42cff 100%
-  );
+  background: linear-gradient(90deg, #ff6a00 0%, #ff477e 35%, #c026d3 70%, #9538ff 100% );
   display: flex;
   align-items: center;
   overflow: hidden;

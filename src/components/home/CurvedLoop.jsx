@@ -189,8 +189,9 @@ const CurvedLoop = ({
             y2="0%"
           >
             <stop offset="0%" stopColor="#ff6a00" />
-            <stop offset="50%" stopColor="#ff477e" />
-            <stop offset="100%" stopColor="#a42cff" />
+            <stop offset="35%" stopColor="#ff477e" />
+            <stop offset="70%" stopColor="#c026d3" />
+            <stop offset="100%" stopColor="#9538ff" />
           </linearGradient>
         </defs>
 
