@@ -581,7 +581,7 @@ export default function ParticleTextCanvas() {
 
   return (
     <div ref={rootRef} className={styles.root}>
-      <div className={styles.overlay}>
+      <div className={styles.overlay} style={{ top: 10, left: 10 }}>
         <div className={styles.overlayContent}>
           <div className={styles.title}>DLUONGTA PARTICLE TEXT</div>
           <div className={styles.small}>
@@ -603,7 +603,7 @@ export default function ParticleTextCanvas() {
         <canvas ref={canvasRef} className={styles.particleCanvas} />
       </div>
 
-      <div className={styles.hint}>
+      <div className={styles.hint} style={{ bottom: 10, left: 10 }}>
         Website created by DINH LUONG TA using the Particle Text Canvas effect.
       </div>
     </div>
