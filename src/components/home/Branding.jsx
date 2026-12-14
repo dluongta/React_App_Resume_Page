@@ -15,7 +15,7 @@ import bgIntroVideo from '../../assets/introVideo.mp4';
 import CurvedLoop from './CurvedLoop';
 import Globe3D from './Globe3D';
 import HorizontalLoop from './HorizontalLoop';
-import SpiralGalaxy from './SpiralGalaxy';
+// import SpiralGalaxy from './SpiralGalaxy';
 
 const BRANDING_SPARKLES = [
   { type: 'star', left: '6%', size: 16, duration: 1.6, floatDuration: 4.2, phase: 0.00 },
@@ -174,7 +174,7 @@ export const Branding = ({ className }) => {
         text="DINH LUONG TA"
         imageUrls={galaxyImages}
       />
-      <SpiralGalaxy />
+      {/* <SpiralGalaxy /> */}
       <ParticleTextCanvas />
       <CustomVideoPlayer src={bgIntroVideo} captionSrc={caption_logo_1} />
       <CustomVideoPlayer src={bgLogoVideo} captionSrc={caption_logo} />
