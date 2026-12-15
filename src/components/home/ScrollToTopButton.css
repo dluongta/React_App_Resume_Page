@@ -28,3 +28,10 @@
 .scroll-to-top:active {
   transform: translateY(0);
 }
+
+@media (max-width: 768px) {
+  .scroll-to-top {
+    right: 12px;
+    bottom: 22px;
+  }
+}
