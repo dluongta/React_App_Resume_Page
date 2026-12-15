@@ -1,6 +1,6 @@
 .scroll-to-top {
   position: fixed;
-  bottom: 30px;
+  bottom: 20px;
   right: 30px;
   background-color: #ac0000;
   color: white;
@@ -31,7 +31,7 @@
 
 @media (max-width: 768px) {
   .scroll-to-top {
-    right: 12px;
-    bottom: 22px;
+    right: 15px;
+    bottom: 28px;
   }
 }
