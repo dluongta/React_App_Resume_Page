@@ -1,107 +1,99 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 
-// ============================================================================
-// 1. CONTINENT POLYGONS & INLAND-CALIBRATED TECH HUBS DATA
-// ============================================================================
 const CONTINENT_POLYGONS = [
-  // Bắc Mỹ
-  [[-168, 65], [-140, 70], [-120, 74], [-85, 75], [-60, 65], [-53, 47], [-70, 42], [-81, 25], [-90, 20], [-84, 9], [-77, 8], [-92, 15], [-105, 20], [-117, 32], [-124, 48], [-140, 60], [-165, 60]],
-  // Greenland
-  [[-55, 60], [-44, 60], [-20, 70], [-18, 81], [-50, 82], [-68, 76]],
-  // Nam Mỹ
-  [[-80, 10], [-62, 10], [-50, 0], [-35, -6], [-38, -15], [-48, -28], [-58, -38], [-68, -54], [-75, -50], [-72, -35], [-70, -18], [-81, -5]],
-  // Châu Âu
-  [[-10, 36], [5, 36], [15, 38], [28, 36], [35, 45], [60, 55], [60, 70], [28, 71], [10, 63], [5, 50], [-5, 48], [-10, 43]],
-  // Vương quốc Anh
-  [[-10, 51], [2, 51], [0, 58], [-8, 58]],
-  // Châu Phi
-  [[-17, 15], [-6, 35], [11, 37], [33, 31], [43, 12], [51, 11], [40, -10], [35, -25], [20, -35], [14, -22], [9, -2], [5, 5], [-8, 4]],
-  // Madagascar
-  [[44, -13], [50, -13], [48, -25], [43, -25]],
-  // Châu Á
-  [[28, 41], [45, 40], [55, 22], [72, 20], [78, 8], [88, 22], [100, 13], [104, 1], [109, 15], [122, 23], [122, 38], [132, 42], [142, 52], [170, 66], [178, 68], [105, 76], [65, 72], [60, 55], [35, 45]],
-  // Nhật Bản
-  [[130, 31], [141, 35], [145, 44], [139, 41], [130, 34]],
-  // Đông Nam Á / Indonesia
-  [[95, 5], [106, -6], [120, -8], [140, -5], [135, 2], [120, 18], [115, 6]],
-  // Châu Úc
-  [[113, -22], [122, -14], [136, -12], [143, -11], [153, -25], [148, -38], [138, -35], [115, -34]],
-  // New Zealand
-  [[166, -46], [178, -37], [175, -41], [168, -46]]
+  [[-166, 60], [-165, 66], [-156, 71.3], [-140, 70], [-125, 70], [-110, 69], [-95, 68], [-90, 62], [-94, 59], [-82, 55], [-79, 51], [-78, 62], [-65, 60], [-55.5, 52], [-60, 46], [-67, 45], [-70, 42], [-74, 40.5], [-76, 35], [-81, 31], [-80, 25], [-82, 25], [-83, 29], [-89, 30], [-97, 26], [-97, 22], [-90, 21], [-87, 21], [-88, 16], [-83, 15], [-83, 10], [-78, 8.5], [-77.5, 7.5], [-80, 8.5], [-85, 10], [-92, 15], [-100, 17], [-105, 20], [-109, 25], [-114, 31.5], [-112, 28], [-110, 23], [-112, 24.5], [-115, 28], [-117, 32.5], [-122.5, 38], [-124.5, 42], [-124.5, 48.5], [-130, 54], [-138, 59], [-150, 61], [-162, 55]],
+  [[-85, 72], [-75, 72], [-64, 67], [-66, 63], [-75, 64], [-82, 69]],
+  [[-118, 73], [-102, 73], [-100, 69], [-115, 69]],
+  [[-52, 60], [-43, 60], [-36, 66], [-21, 71], [-18, 77], [-14, 81], [-35, 83], [-60, 81], [-70, 77], [-58, 74], [-54, 68]],
+  [[-24, 64], [-14, 64], [-14, 66.5], [-23, 66.5]],
+  [[-85, 22], [-80, 23], [-74, 20], [-77, 20], [-82, 22]],
+  [[-74, 18.5], [-68.5, 18.5], [-69, 20], [-73, 19.5]],
+  [[-78, 9], [-75, 11], [-71, 12], [-62, 10.5], [-52, 5], [-49, 0], [-41, -3], [-35, -6], [-35, -10], [-39, -15], [-41, -22], [-48, -26], [-53, -34], [-58, -38], [-65, -42], [-66, -47], [-68, -54], [-72, -55], [-75, -50], [-74, -42], [-72, -35], [-71, -24], [-70, -18], [-77, -12], [-81, -5], [-80, 1], [-77, 5]],
+  [[-9.5, 37], [-5.5, 36], [0, 39], [3, 42.5], [5, 43.5], [9, 44.5], [12.5, 41.5], [16, 38], [18.5, 40.5], [15, 42], [12.5, 45.5], [14, 45], [19.5, 41], [23, 37], [26, 41], [29, 41.5], [28, 45], [32, 46.5], [37, 47], [40, 44], [46, 46], [52, 47], [60, 50], [60, 70], [42, 68], [32, 69], [28, 71], [18, 69], [11, 64], [5, 61], [6, 58], [11, 59], [12, 56], [18, 59], [21, 64], [25, 65], [21, 60], [28, 60], [24, 59], [21, 55], [14, 54], [10, 55], [10.5, 57.5], [8, 55], [5, 53], [2, 51], [-4.5, 48.5], [-1.5, 46], [-2, 43.5], [-9, 43]],
+  [[-5.5, 50], [1.5, 51], [1.8, 52.8], [-1.5, 55.5], [-2, 57.8], [-5, 58.6], [-6, 56], [-3, 53.5], [-5, 51.5]],
+  [[-10, 51.5], [-6, 52.2], [-5.8, 55], [-8.5, 55.2], [-10, 53.5]],
+  [[-17.5, 15], [-16, 21], [-10, 30], [-6, 35.8], [3, 36.8], [11, 37], [11, 33], [20, 32.5], [25, 31.5], [32.5, 31.3], [34.5, 28], [37, 22], [43, 12.5], [51.3, 11.8], [49, 5], [41, -2], [39.5, -10], [40.5, -15], [35, -20], [35.5, -24], [32.5, -26], [28, -33], [20, -34.8], [18, -33], [15, -26], [12, -16], [13.5, -9], [9, -2], [9.5, 4], [5, 4.5], [0, 5.5], [-8, 4.5], [-13, 9], [-16, 12]],
+  [[44, -25], [47, -25], [50.3, -15.5], [49.3, -12], [47.5, -14], [44.5, -18], [43.5, -22]],
+  [[26, 40], [36, 36.5], [35.5, 32], [35, 29.5], [40, 21], [43.5, 12.6], [52, 16], [59.8, 22.5], [56, 26], [51.5, 25], [48, 30], [56, 27], [62, 25], [68, 24], [72.5, 21], [74, 15], [77.5, 8], [80.3, 13], [85, 19.5], [89, 22], [92, 21], [95, 16], [98, 16], [100, 13.5], [99, 8], [103.8, 1.3], [104.2, 2.5], [102, 6], [100.5, 13.5], [103, 11.5], [105, 8.6], [109.2, 12.5], [109, 16], [106, 18], [106.5, 20.8], [108.5, 21.5], [114, 22.3], [119, 25], [121.8, 31], [120, 35], [122.5, 37.5], [118, 39], [122, 40.5], [124.5, 39.8], [126.5, 37.5], [126.5, 34.5], [129.3, 35.2], [129, 38.5], [127.5, 39.5], [130.5, 42.5], [135, 44], [141, 51], [138, 55], [143, 59], [156, 61], [161, 60], [157, 51], [163, 56], [168, 60], [178, 65], [179, 67], [170, 69], [145, 71], [125, 73], [105, 77], [85, 73], [72, 72], [60, 70], [58, 50], [52, 46], [49, 40], [41, 41.5], [35, 42], [29, 41.2]],
+  [[79.8, 9.5], [81.8, 7.5], [80.5, 6], [79.8, 7]],
+  [[120.2, 22.5], [121.5, 22.5], [122, 25.1], [120.8, 25], [120.1, 23.5]],
+  [[130, 31.3], [131.5, 32], [135.5, 33.5], [140.5, 35.5], [141.5, 39.5], [140.8, 41.2], [139.5, 39.5], [136.8, 37], [132, 35], [130, 33.5]],
+  [[140, 41.8], [145.5, 43.2], [144.5, 44.5], [141.5, 45.4], [140, 43]],
+  [[120, 14], [122.5, 14], [122.5, 18.4], [120.5, 18.4], [119.8, 16]],
+  [[122, 6.8], [126.3, 6.8], [126.3, 9.8], [123, 9.5]],
+  [[95.3, 5.5], [99, 3.5], [104.5, -1.5], [105.8, -5.8], [103.5, -5], [99, -1], [95.5, 3.5]],
+  [[105.5, -6.5], [114.4, -7.8], [114.3, -8.7], [106, -7.2]],
+  [[109, 1.5], [115, 5], [118.5, 6.5], [119, 1], [116, -4], [111, -3.5], [109, -1]],
+  [[119, -5.5], [122.5, -4.5], [125, 1.5], [121, 1], [119, -1]],
+  [[131, -1.5], [136, -2], [141, -2.5], [147, -6], [150.5, -10.3], [147, -9.5], [142, -9], [136, -5], [132.5, -3]],
+  [[114, -22], [122, -18], [129, -14.5], [131, -12], [136.5, -12], [136, -15], [141, -16], [142.5, -10.8], [146, -18], [150, -22], [153.5, -28], [150, -37.5], [145, -38.5], [140, -38], [135, -34.5], [131, -31.5], [124, -33.5], [115, -34.5], [114, -28]],
+  [[144.8, -40.8], [148.2, -40.8], [147.8, -43.4], [145.5, -43.4]],
+  [[173, -34.5], [178.5, -37.7], [175.3, -41.5], [174, -39.2], [174.5, -36.8]],
+  [[172.7, -40.8], [174, -41.8], [170.5, -46], [166.5, -46], [168, -44], [171, -42.5]]
 ];
 
-// Tọa độ các Hub đã được tinh chỉnh nằm sâu bên trong đa giác lục địa
 const RAW_TECH_HUBS = [
-  // Bắc Mỹ
-  { lat: 39.5, lng: -116.0 },
-  { lat: 41.5, lng: -77.5 },
-  { lat: 47.5, lng: -119.0 },
-  { lat: 33.0, lng: -98.0 },
-  { lat: 45.0, lng: -79.5 },
-  { lat: 23.5, lng: -101.0 },
-  { lat: 54.0, lng: -110.0 },
-  // Nam Mỹ
-  { lat: -21.0, lng: -49.0 },
-  { lat: -33.5, lng: -61.5 },
-  { lat: -32.0, lng: -68.0 },
-  { lat: 4.7, lng: -73.0 },
-  { lat: -10.0, lng: -55.0 },
-  { lat: -14.0, lng: -72.0 },
-  // Châu Âu
-  { lat: 53.5, lng: -2.5 },
-  { lat: 47.5, lng: 2.5 },
-  { lat: 51.5, lng: 11.5 },
-  { lat: 52.0, lng: 6.5 },
-  { lat: 60.5, lng: 16.0 },
-  { lat: 47.0, lng: 8.5 },
-  { lat: 40.5, lng: -3.7 },
-  { lat: 52.0, lng: 20.0 },
-  { lat: 50.5, lng: 30.5 },
-  { lat: 56.5, lng: 38.0 },
-  // Trung Đông & Châu Phi
-  { lat: 39.5, lng: 34.0 },
-  { lat: 33.5, lng: 42.0 },
-  { lat: 26.0, lng: 45.0 },
-  { lat: 9.5, lng: 8.0 },
-  { lat: -1.3, lng: 35.5 },
-  { lat: 28.0, lng: 29.5 },
-  { lat: -25.0, lng: 25.0 },
-  { lat: 16.0, lng: 2.0 },
-  // Châu Á
-  { lat: 15.5, lng: 77.5 },
-  { lat: 21.0, lng: 76.0 },
-  { lat: 28.0, lng: 78.0 },
-  { lat: 3.5, lng: 102.5 },
-  { lat: 21.5, lng: 104.5 },
-  { lat: 15.5, lng: 101.0 },
-  { lat: -2.0, lng: 112.0 },
-  { lat: 12.0, lng: 120.0 },
-  { lat: 36.5, lng: 138.0 },
-  { lat: 39.9, lng: 115.5 },
-  { lat: 31.5, lng: 117.5 },
-  { lat: 25.0, lng: 113.5 },
-  { lat: 48.0, lng: 106.0 },
-  // Châu Đại Dương
-  { lat: -31.0, lng: 147.0 },
-  { lat: -34.0, lng: 142.0 },
-  { lat: -25.0, lng: 128.0 },
-  { lat: -42.5, lng: 172.5 }
+  { lat: 37.77, lng: -122.42, name: "San Francisco", location: "California, United States" },
+  { lat: 34.05, lng: -118.24, name: "Los Angeles", location: "California, United States" },
+  { lat: 32.78, lng: -96.80, name: "Dallas", location: "Texas, United States" },
+  { lat: 41.88, lng: -87.63, name: "Chicago", location: "Illinois, United States" },
+  { lat: 40.71, lng: -74.01, name: "New York", location: "New York, United States" },
+  { lat: 43.65, lng: -79.38, name: "Toronto", location: "Ontario, Canada" },
+  { lat: 49.28, lng: -123.12, name: "Vancouver", location: "British Columbia, Canada" },
+  { lat: 19.43, lng: -99.13, name: "Mexico City", location: "Mexico" },
+  { lat: 4.71, lng: -74.07, name: "Bogota", location: "Colombia" },
+  { lat: -12.05, lng: -77.04, name: "Lima", location: "Peru" },
+  { lat: -23.55, lng: -46.63, name: "Sao Paulo", location: "Brazil" },
+  { lat: -33.45, lng: -70.67, name: "Santiago", location: "Chile" },
+  { lat: 51.51, lng: -0.13, name: "London", location: "United Kingdom" },
+  { lat: 48.86, lng: 2.35, name: "Paris", location: "France" },
+  { lat: 41.39, lng: 2.17, name: "Barcelona", location: "Spain" },
+  { lat: 52.37, lng: 4.90, name: "Amsterdam", location: "Netherlands" },
+  { lat: 52.52, lng: 13.40, name: "Berlin", location: "Germany" },
+  { lat: 47.37, lng: 8.54, name: "Zurich", location: "Switzerland" },
+  { lat: 41.90, lng: 12.50, name: "Rome", location: "Italy" },
+  { lat: 59.33, lng: 18.07, name: "Stockholm", location: "Sweden" },
+  { lat: 52.23, lng: 21.01, name: "Warsaw", location: "Poland" },
+  { lat: 50.45, lng: 30.52, name: "Kyiv", location: "Ukraine" },
+  { lat: 55.76, lng: 37.62, name: "Moscow", location: "Russia" },
+  { lat: 25.20, lng: 55.27, name: "Dubai", location: "United Arab Emirates" },
+  { lat: 24.71, lng: 46.68, name: "Riyadh", location: "Saudi Arabia" },
+  { lat: 39.93, lng: 32.86, name: "Ankara", location: "Turkey" },
+  { lat: 30.04, lng: 31.24, name: "Cairo", location: "Egypt" },
+  { lat: -1.29, lng: 36.82, name: "Nairobi", location: "Kenya" },
+  { lat: -25.75, lng: 28.19, name: "Pretoria", location: "South Africa" },
+  { lat: 6.52, lng: 3.38, name: "Lagos", location: "Nigeria" },
+  { lat: 28.61, lng: 77.21, name: "New Delhi", location: "India" },
+  { lat: 13.76, lng: 100.50, name: "Bangkok", location: "Thailand" },
+  { lat: 21.03, lng: 105.85, name: "Hanoi", location: "Vietnam" },
+  { lat: 16.05, lng: 108.20, name: "Da Nang", location: "Vietnam" },
+  { lat: 10.82, lng: 106.63, name: "Ho Chi Minh City", location: "Vietnam" },
+  { lat: 1.35, lng: 103.82, name: "Singapore", location: "Singapore" },
+  { lat: -6.21, lng: 106.85, name: "Jakarta", location: "Indonesia" },
+  { lat: 14.60, lng: 120.98, name: "Manila", location: "Philippines" },
+  { lat: 39.90, lng: 116.41, name: "Beijing", location: "China" },
+  { lat: 31.23, lng: 121.47, name: "Shanghai", location: "China" },
+  { lat: 22.54, lng: 114.06, name: "Shenzhen", location: "Guangdong, China" },
+  { lat: 25.03, lng: 121.57, name: "Taipei", location: "Taiwan" },
+  { lat: 37.57, lng: 126.98, name: "Seoul", location: "South Korea" },
+  { lat: 35.68, lng: 139.65, name: "Tokyo", location: "Japan" },
+  { lat: -31.95, lng: 115.86, name: "Perth", location: "Western Australia, Australia" },
+  { lat: -33.87, lng: 151.21, name: "Sydney", location: "New South Wales, Australia" },
+  { lat: -37.81, lng: 144.96, name: "Melbourne", location: "Victoria, Australia" },
+  { lat: -41.29, lng: 174.78, name: "Wellington", location: "New Zealand" }
 ];
 
 const ARC_COLORS = [
-  { r: 255, g: 138, b: 0 },    // Cam (Neon Orange)
-  { r: 255, g: 51, b: 102 },   // Đỏ (Neon Red)
-  { r: 168, g: 85, b: 247 },   // Tím (Purple)
-  { r: 56, g: 189, b: 248 }    // Xanh dương (Sky Blue)
+  { r: 255, g: 138, b: 0 },
+  { r: 255, g: 51, b: 102 },
+  { r: 168, g: 85, b: 247 },
+  { r: 56, g: 189, b: 248 }
 ];
 
 const DENSITY_NAMES = ["Low", "Moderate", "Normal", "High", "Extreme"];
 const GLOBE_RADIUS = 100;
 const FOV_RAD = (45 * Math.PI) / 180;
 
-// ============================================================================
-// 2. PURE 3D MATH, LAND VERIFICATION & PROJECTION HELPERS
-// ============================================================================
 function isPointInPolygon(lng, lat, polygon) {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
@@ -120,48 +112,6 @@ function isLand(lng, lat) {
   }
   return false;
 }
-
-// Kiểm tra điểm và 4 hướng xung quanh để đảm bảo Hub nằm trọn trên đất liền
-function isSafeInland(lng, lat) {
-  if (!isLand(lng, lat)) return false;
-  const margin = 1.2;
-  return (
-    isLand(lng + margin, lat) &&
-    isLand(lng - margin, lat) &&
-    isLand(lng, lat + margin) &&
-    isLand(lng, lat - margin)
-  );
-}
-
-// Tự động dời bất kỳ điểm nào bị lệch ra biển vào vùng đất liền gần nhất
-function snapToGuaranteedLand(lat, lng) {
-  if (isSafeInland(lng, lat)) return { lat, lng };
-  if (isLand(lng, lat)) return { lat, lng };
-
-  for (let r = 0.5; r <= 30; r += 0.5) {
-    for (let deg = 0; deg < 360; deg += 15) {
-      const rad = (deg * Math.PI) / 180;
-      const testLat = Math.max(-85, Math.min(85, lat + Math.sin(rad) * r));
-      const testLng = ((lng + Math.cos(rad) * r + 540) % 360) - 180;
-      if (isSafeInland(testLng, testLat)) {
-        return { lat: testLat, lng: testLng };
-      }
-    }
-  }
-  for (let r = 0.5; r <= 30; r += 0.5) {
-    for (let deg = 0; deg < 360; deg += 15) {
-      const rad = (deg * Math.PI) / 180;
-      const testLat = Math.max(-85, Math.min(85, lat + Math.sin(rad) * r));
-      const testLng = ((lng + Math.cos(rad) * r + 540) % 360) - 180;
-      if (isLand(testLng, testLat)) {
-        return { lat: testLat, lng: testLng };
-      }
-    }
-  }
-  return { lat: 21.5, lng: 104.5 };
-}
-
-const VERIFIED_LAND_HUBS = RAW_TECH_HUBS.map((hub) => snapToGuaranteedLand(hub.lat, hub.lng));
 
 function latLngToVec3(lat, lng, radius) {
   const phi = (90 - lat) * (Math.PI / 180);
@@ -234,6 +184,12 @@ function createSurfaceRingPoints(lat, lng, radius, ringRadius, segments) {
   return { center, pts, t1: { x: t1x, y: t1y, z: t1z }, t2: { x: t2x, y: t2y, z: t2z } };
 }
 
+function formatCoords(lat, lng) {
+  const latDir = lat >= 0 ? 'N' : 'S';
+  const lngDir = lng >= 0 ? 'E' : 'W';
+  return `${Math.abs(lat).toFixed(1)}°${latDir}, ${Math.abs(lng).toFixed(1)}°${lngDir}`;
+}
+
 function getResponsiveView(w, h) {
   const aspect = w / Math.max(h, 1);
 
@@ -242,39 +198,39 @@ function getResponsiveView(w, h) {
     return {
       zoom: mobileZoom,
       offsetY: -28,
-      autoRotateSpeed: 0.0086 // Xoay nhanh hơn trên Mobile
+      autoRotateSpeed: 0.0086
     };
   } else if (w < 1024) {
     return {
       zoom: 430,
       offsetY: -10,
-      autoRotateSpeed: 0.0086 // Xoay nhanh trên Tablet
+      autoRotateSpeed: 0.0086
     };
   } else {
     return {
       zoom: 390,
       offsetY: -6,
-      autoRotateSpeed: 0.0086 // Xoay nhanh trên PC
+      autoRotateSpeed: 0.0086
     };
   }
 }
 
-// ============================================================================
-// 3. MAIN REACT COMPONENT
-// ============================================================================
 export default function Globe3D() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
 
-  // States cho màn hình Loading
+  const tooltipRef = useRef(null);
+  const tooltipCardRef = useRef(null);
+  const tooltipDotRef = useRef(null);
+  const tooltipNameRef = useRef(null);
+  const tooltipLocationRef = useRef(null);
+  const tooltipCoordsRef = useRef(null);
+
   const [isLoaded, setIsLoaded] = useState(false);
   const [loadProgress, setLoadProgress] = useState(0);
-
-  // States cho bảng điều khiển góc trên bên phải
   const [autoRotate, setAutoRotate] = useState(true);
   const [spawnDensity, setSpawnDensity] = useState(4);
 
-  // Refs đồng bộ state vào vòng lặp requestAnimationFrame
   const autoRotateRef = useRef(autoRotate);
   const spawnDensityRef = useRef(spawnDensity);
   const engineRef = useRef(null);
@@ -287,7 +243,6 @@ export default function Globe3D() {
     spawnDensityRef.current = spawnDensity;
   }, [spawnDensity]);
 
-  // Nút Release Surge
   const handleBurst = useCallback(() => {
     if (engineRef.current) {
       for (let i = 0; i < 12; i++) {
@@ -296,7 +251,6 @@ export default function Globe3D() {
     }
   }, []);
 
-  // Nút Reset View
   const handleReset = useCallback(() => {
     if (engineRef.current) {
       engineRef.current.resetView();
@@ -326,6 +280,11 @@ export default function Globe3D() {
     let currentOffsetY = viewConfig.offsetY;
     let targetOffsetY = viewConfig.offsetY;
 
+    let hoveredHub = null;
+    let selectedHub = null;
+    let lastTooltipHub = null;
+    let lastTooltipPinned = false;
+
     const stars = [];
     const landDots = [];
     const graticuleLines = [];
@@ -353,11 +312,158 @@ export default function Globe3D() {
       };
     }
 
-    // Khởi tạo dữ liệu bất đồng bộ theo từng chunk
+    function findHubAt(localX, localY, hitRadius) {
+      let bestHub = null;
+      let bestDist = hitRadius;
+
+      for (let i = 0; i < cityHubs.length; i++) {
+        const hub = cityHubs[i];
+        if (!hub.visible) continue;
+        const dist = Math.hypot(hub.screenX - localX, hub.screenY - localY);
+        if (dist <= bestDist) {
+          bestDist = dist;
+          bestHub = hub;
+        }
+      }
+      return bestHub;
+    }
+
+    function drawLocationPin(sx, sy, scale, timeMs) {
+      const bounce = Math.sin(timeMs * 0.0055) * 2.5;
+      const pulse = (timeMs % 1500) / 1500;
+
+      ctx.save();
+
+      const pulseRadius = Math.max(3, (2.2 + pulse * 8.5) * Math.min(1.4, Math.max(0.8, scale * 0.55)));
+      ctx.beginPath();
+      ctx.arc(sx, sy, pulseRadius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 51, 102, ${((1 - pulse) * 0.75).toFixed(2)})`;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(sx, sy + 1, 5.5, 2.2, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 51, 102, 0.42)';
+      ctx.fill();
+
+      const tipX = sx;
+      const tipY = sy - 3 - bounce;
+      const r = 8.2;
+      const headY = tipY - 15.5;
+
+      ctx.shadowColor = 'rgba(255, 51, 102, 0.75)';
+      ctx.shadowBlur = 12;
+
+      const pinGrad = ctx.createLinearGradient(tipX, headY - r, tipX, tipY);
+      pinGrad.addColorStop(0, '#ff6b8b');
+      pinGrad.addColorStop(0.55, '#ff3366');
+      pinGrad.addColorStop(1, '#be123c');
+
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.bezierCurveTo(tipX - 2.2, tipY - 6.5, tipX - r, tipY - 10, tipX - r, headY);
+      ctx.arc(tipX, headY, r, Math.PI, 0, false);
+      ctx.bezierCurveTo(tipX + r, tipY - 10, tipX + 2.2, tipY - 6.5, tipX, tipY);
+      ctx.closePath();
+
+      ctx.fillStyle = pinGrad;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(tipX, headY, 3.1, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function updateTooltipUI() {
+      const tooltipEl = tooltipRef.current;
+      if (!tooltipEl) return;
+
+      let activeHub = null;
+      let isPinned = false;
+
+      if (hoveredHub && hoveredHub.visible) {
+        activeHub = hoveredHub;
+        isPinned = hoveredHub === selectedHub;
+      } else if (selectedHub && selectedHub.visible) {
+        activeHub = selectedHub;
+        isPinned = true;
+      }
+
+      if (!activeHub) {
+        tooltipEl.classList.remove('is-visible');
+        return;
+      }
+
+      if (activeHub !== lastTooltipHub || isPinned !== lastTooltipPinned) {
+        lastTooltipHub = activeHub;
+        lastTooltipPinned = isPinned;
+
+        if (tooltipNameRef.current) tooltipNameRef.current.textContent = activeHub.name;
+        if (tooltipLocationRef.current) tooltipLocationRef.current.textContent = activeHub.location;
+        if (tooltipCoordsRef.current) tooltipCoordsRef.current.textContent = formatCoords(activeHub.lat, activeHub.lng);
+        if (tooltipDotRef.current) {
+          tooltipDotRef.current.style.background = isPinned ? '#ff3366' : activeHub.color;
+          tooltipDotRef.current.style.color = isPinned ? '#ff3366' : activeHub.color;
+        }
+        if (tooltipCardRef.current) {
+          tooltipCardRef.current.classList.toggle('is-pinned', isPinned);
+        }
+      }
+
+      const yOffset = isPinned ? 36 : 16;
+      const clampedX = Math.max(90, Math.min(screenW - 90, activeHub.screenX));
+      const clampedY = Math.max(76, Math.min(screenH - 16, activeHub.screenY - yOffset));
+
+      tooltipEl.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0)`;
+      tooltipEl.classList.add('is-visible');
+    }
+
+    function handleMouseMove(e) {
+      if (e.target.closest('.globe-glass-panel')) {
+        hoveredHub = null;
+        container.classList.remove('is-hovering-hub');
+        return;
+      }
+      const rect = container.getBoundingClientRect();
+      const localX = e.clientX - rect.left;
+      const localY = e.clientY - rect.top;
+
+      hoveredHub = findHubAt(localX, localY, 16);
+      container.classList.toggle('is-hovering-hub', Boolean(hoveredHub));
+    }
+
+    function handleMouseLeave() {
+      hoveredHub = null;
+      container.classList.remove('is-hovering-hub');
+    }
+
+    function handleClick(e) {
+      if (e.target.closest('.globe-glass-panel')) return;
+      const rect = container.getBoundingClientRect();
+      const localX = e.clientX - rect.left;
+      const localY = e.clientY - rect.top;
+      const hitRadius = window.innerWidth < 768 ? 26 : 18;
+
+      const found = findHubAt(localX, localY, hitRadius);
+      if (found) {
+        selectedHub = found;
+        spawnSurfaceRipple(found.lat, found.lng, { r: 255, g: 51, b: 102 });
+      } else {
+        selectedHub = null;
+      }
+    }
+
     async function buildSceneDataAsync() {
       const yieldFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
 
-      // Bước 1: Khởi tạo Sao & Lưới kinh/vĩ tuyến (15%)
       for (let i = 0; i < 380; i++) {
         const tint = Math.random();
         let color = 'rgba(195, 220, 255, ';
@@ -397,9 +503,8 @@ export default function Globe3D() {
       setLoadProgress(15);
       await yieldFrame();
 
-      // Bước 2: Chia nhỏ tính toán 18,000 điểm lục địa thành 6 đợt (15% -> 90%)
-      const totalSamples = 18000;
-      const chunkSize = 3000;
+      const totalSamples = 24000;
+      const chunkSize = 4000;
       const goldenRatio = (1 + Math.sqrt(5)) / 2;
 
       for (let start = 0; start < totalSamples; start += chunkSize) {
@@ -436,33 +541,23 @@ export default function Globe3D() {
 
       if (isCancelled) return;
 
-      // Bước 3: Khởi tạo Tech Hubs gắn chặt vào đúng các hạt đất liền (landDots) (90% -> 100%)
-      VERIFIED_LAND_HUBS.forEach((hub, index) => {
-        const targetVec = latLngToVec3(hub.lat, hub.lng, GLOBE_RADIUS);
-        let closestDot = null;
-        let minDist = Infinity;
-
-        // Khóa cứng từng Hub vào đúng hạt đất liền gần nhất để không bao giờ nằm ở đại dương
-        for (let j = 0; j < landDots.length; j++) {
-          const d = vecDist(targetVec, landDots[j]);
-          if (d < minDist) {
-            minDist = d;
-            closestDot = landDots[j];
-          }
-        }
-
-        const finalLat = closestDot ? closestDot.lat : hub.lat;
-        const finalLng = closestDot ? closestDot.lng : hub.lng;
-
-        const isMajor = index % 3 === 0;
-        const surfaceData = createSurfaceRingPoints(finalLat, finalLng, GLOBE_RADIUS * 1.004, 1.9, 16);
+      RAW_TECH_HUBS.forEach((hub, index) => {
+        const isMajor = index % 3 === 0 || hub.location === "Vietnam";
+        const surfaceData = createSurfaceRingPoints(hub.lat, hub.lng, GLOBE_RADIUS * 1.004, 1.9, 16);
         cityHubs.push({
-          lat: finalLat,
-          lng: finalLng,
+          lat: hub.lat,
+          lng: hub.lng,
+          name: hub.name,
+          location: hub.location,
           center: surfaceData.center,
           ringPts: surfaceData.pts,
           color: isMajor ? '#38bdf8' : '#a855f7',
-          rgb: isMajor ? '56, 189, 248' : '168, 85, 247'
+          rgb: isMajor ? '56, 189, 248' : '168, 85, 247',
+          screenX: 0,
+          screenY: 0,
+          screenZ: -999,
+          screenScale: 1,
+          visible: false
         });
       });
 
@@ -502,7 +597,6 @@ export default function Globe3D() {
         endIdx = Math.floor(Math.random() * cityHubs.length);
       }
 
-      // Điểm phát và điểm đến luôn lấy từ cityHubs đã khóa trên đất liền
       const startHub = cityHubs[startIdx];
       const endHub = cityHubs[endIdx];
       const colorObj = ARC_COLORS[Math.floor(Math.random() * ARC_COLORS.length)];
@@ -559,6 +653,11 @@ export default function Globe3D() {
       targetRotation = { x: 0.25, y: -1.8 };
       targetZoom = viewConfig.zoom;
       targetOffsetY = viewConfig.offsetY;
+
+      selectedHub = null;
+      hoveredHub = null;
+      container.classList.remove('is-hovering-hub');
+
       setAutoRotate(true);
       setSpawnDensity(4);
     }
@@ -601,7 +700,8 @@ export default function Globe3D() {
       if (isCancelled) return;
       animationFrameId = requestAnimationFrame(animate);
 
-      // 1. Update Camera & Globe Rotation (Tốc độ tự xoay nhanh trên cả Mobile & PC)
+      const now = performance.now();
+
       if (autoRotateRef.current) {
         targetRotation.y += viewConfig.autoRotateSpeed;
       }
@@ -621,7 +721,6 @@ export default function Globe3D() {
 
       ctx.clearRect(0, 0, screenW, screenH);
 
-      // 2. Render Background Starfield
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.phase += s.twinkleSpeed;
@@ -633,7 +732,6 @@ export default function Globe3D() {
         ctx.fillRect(sx, sy, s.size, s.size);
       }
 
-      // 3. Outer Atmosphere Halo Glow
       const outerGrad = ctx.createRadialGradient(
         globeCenterX, globeCenterY, apparentRadius * 0.82,
         globeCenterX, globeCenterY, apparentRadius * 1.26
@@ -647,7 +745,6 @@ export default function Globe3D() {
       ctx.arc(globeCenterX, globeCenterY, apparentRadius * 1.26, 0, Math.PI * 2);
       ctx.fill();
 
-      // 4. Render 3D Shaded Earth Core Sphere
       const coreGrad = ctx.createRadialGradient(
         globeCenterX - apparentRadius * 0.32,
         globeCenterY - apparentRadius * 0.32,
@@ -665,7 +762,6 @@ export default function Globe3D() {
       ctx.arc(globeCenterX, globeCenterY, apparentRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Rim Fresnel Edge Highlight
       const rimGrad = ctx.createRadialGradient(
         globeCenterX, globeCenterY, apparentRadius * 0.86,
         globeCenterX, globeCenterY, apparentRadius
@@ -679,7 +775,6 @@ export default function Globe3D() {
       ctx.arc(globeCenterX, globeCenterY, apparentRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      // 5. Render Graticule Lines
       const horizonZ = (GLOBE_RADIUS * GLOBE_RADIUS) / cameraZoom;
 
       ctx.save();
@@ -712,8 +807,7 @@ export default function Globe3D() {
       }
       ctx.restore();
 
-      // 6. Render Continent Dot Matrix
-      const baseDotSize = Math.max(1.0, (1.35 * focalLength) / cameraZoom);
+      const baseDotSize = Math.max(0.95, (1.18 * focalLength) / cameraZoom);
 
       ctx.fillStyle = 'rgba(96, 165, 250, 0.42)';
       for (let i = 0; i < landDots.length; i++) {
@@ -731,13 +825,25 @@ export default function Globe3D() {
         }
       }
 
-      // 7. Render Tech Hub Nodes & Surface Rings (100% trên đất liền)
       for (let i = 0; i < cityHubs.length; i++) {
         const hub = cityHubs[i];
         const centerProj = project3D(hub.center, sinX, cosX, sinY, cosY);
-        if (!centerProj || centerProj.z < 5) continue;
+
+        if (!centerProj || centerProj.z < 5) {
+          hub.visible = false;
+          hub.screenZ = -999;
+          continue;
+        }
+
+        hub.visible = true;
+        hub.screenX = centerProj.sx;
+        hub.screenY = centerProj.sy;
+        hub.screenZ = centerProj.z;
+        hub.screenScale = centerProj.scale;
 
         const fade = Math.min(1, centerProj.z / 35);
+        const isHovered = hub === hoveredHub;
+        const isSelected = hub === selectedHub;
 
         ctx.beginPath();
         for (let j = 0; j < hub.ringPts.length; j++) {
@@ -747,17 +853,29 @@ export default function Globe3D() {
           else ctx.lineTo(rp.sx, rp.sy);
         }
 
-        ctx.strokeStyle = `rgba(${hub.rgb}, ${(0.55 * fade).toFixed(2)})`;
-        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = isSelected
+          ? `rgba(255, 51, 102, ${(0.95 * fade).toFixed(2)})`
+          : isHovered
+            ? `rgba(255, 255, 255, ${(0.85 * fade).toFixed(2)})`
+            : `rgba(${hub.rgb}, ${(0.55 * fade).toFixed(2)})`;
+        ctx.lineWidth = (isHovered || isSelected) ? 1.8 : 1.1;
         ctx.stroke();
 
+        const dotRadius = Math.max(1.4, (isHovered || isSelected ? 1.75 : 1.15) * centerProj.scale);
         ctx.beginPath();
-        ctx.arc(centerProj.sx, centerProj.sy, Math.max(1.4, 1.15 * centerProj.scale), 0, Math.PI * 2);
-        ctx.fillStyle = hub.color;
+        ctx.arc(centerProj.sx, centerProj.sy, dotRadius, 0, Math.PI * 2);
+        ctx.fillStyle = isSelected ? '#ff3366' : (isHovered ? '#ffffff' : hub.color);
         ctx.fill();
+
+        if (isHovered && !isSelected) {
+          ctx.beginPath();
+          ctx.arc(centerProj.sx, centerProj.sy, dotRadius + 4, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${hub.rgb}, 0.7)`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
       }
 
-      // 8. Update & Render Expanding Surface Ripples
       for (let i = activeRipples.length - 1; i >= 0; i--) {
         const ripple = activeRipples[i];
         ripple.progress += ripple.speed;
@@ -794,7 +912,6 @@ export default function Globe3D() {
         ctx.stroke();
       }
 
-      // 9. Spawn & Render 3D Cubic Bezier Arcs
       const density = spawnDensityRef.current;
       const maxConcurrentArcs = density * 6;
       if (activeArcs.length < maxConcurrentArcs && Math.random() < density * 0.03) {
@@ -824,7 +941,6 @@ export default function Globe3D() {
           projPts[j] = project3D(arc.points[j], sinX, cosX, sinY, cosY);
         }
 
-        // A. Đường quỹ đạo mờ
         let bgAlpha = 0.16;
         if (arc.progress > 1.0) {
           bgAlpha = Math.max(0, (1.0 - (arc.progress - 1.0) / arc.tailLength) * 0.16);
@@ -833,7 +949,6 @@ export default function Globe3D() {
         ctx.lineWidth = 1.2;
         drawArcSegmentPath(projPts, 0, arc.segments, true, globeCenterX, globeCenterY, apparentRadius);
 
-        // B. Tia năng lượng di chuyển
         const headT = Math.min(arc.progress, 1.0);
         const tailT = Math.max(arc.progress - arc.tailLength, 0.0);
         const startSeg = Math.floor(tailT * arc.segments);
@@ -849,7 +964,6 @@ export default function Globe3D() {
           drawArcSegmentPath(projPts, startSeg, endSeg, true, globeCenterX, globeCenterY, apparentRadius);
         }
 
-        // C. Hạt cầu sáng ở đầu tia
         if (arc.progress <= 1.0) {
           const headPt = projPts[endSeg];
           if (headPt) {
@@ -874,6 +988,12 @@ export default function Globe3D() {
       }
 
       ctx.restore();
+
+      if (selectedHub && selectedHub.visible) {
+        drawLocationPin(selectedHub.screenX, selectedHub.screenY, selectedHub.screenScale, now);
+      }
+
+      updateTooltipUI();
     }
 
     updateCanvasSize();
@@ -881,10 +1001,16 @@ export default function Globe3D() {
     buildSceneDataAsync();
 
     window.addEventListener('resize', updateCanvasSize);
+    container.addEventListener('mousemove', handleMouseMove);
+    container.addEventListener('mouseleave', handleMouseLeave);
+    container.addEventListener('click', handleClick);
 
     return () => {
       isCancelled = true;
       window.removeEventListener('resize', updateCanvasSize);
+      container.removeEventListener('mousemove', handleMouseMove);
+      container.removeEventListener('mouseleave', handleMouseLeave);
+      container.removeEventListener('click', handleClick);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, []);
@@ -906,12 +1032,16 @@ export default function Globe3D() {
           touch-action: pan-y pan-x;
         }
 
+        .globe-root.is-hovering-hub {
+          cursor: pointer;
+        }
+
         @media (max-width: 768px) {
           .globe-root {
-            height: 68vh!important;
+            height: 68vh !important;
           }
         }
-          
+
         .globe-root * {
           box-sizing: border-box;
         }
@@ -919,7 +1049,6 @@ export default function Globe3D() {
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
         }
 
-        /* Màn hình Loading Overlay */
         .globe-loader-overlay {
           position: absolute;
           inset: 0;
@@ -980,10 +1109,10 @@ export default function Globe3D() {
           height: 100%;
           z-index: 1;
           background: radial-gradient(circle at 50% 55%, #0d162d 0%, #060913 55%, #020409 100%);
-          pointer-events: none;
           opacity: 0;
           transform: scale(0.96);
           transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+          touch-action: pan-y pan-x;
         }
         .globe-canvas-container.is-ready {
           opacity: 1;
@@ -993,10 +1122,79 @@ export default function Globe3D() {
           display: block;
           width: 100%;
           height: 100%;
-          pointer-events: none;
+          touch-action: pan-y pan-x;
         }
 
-        /* Bảng điều khiển ở góc trên bên phải (nơi duy nhất nhận tương tác) */
+        .globe-hub-tooltip {
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: 20;
+          pointer-events: none;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 0.18s ease, visibility 0.18s ease;
+          will-change: transform, opacity;
+        }
+        .globe-hub-tooltip.is-visible {
+          opacity: 1;
+          visibility: visible;
+        }
+        .globe-hub-tooltip-card {
+          transform: translate(-50%, -100%);
+          background: rgba(10, 15, 28, 0.86);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid rgba(56, 189, 248, 0.38);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 189, 248, 0.16);
+          border-radius: 10px;
+          padding: 8px 11px;
+          min-width: 144px;
+          max-width: 220px;
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+        .globe-hub-tooltip-card.is-pinned {
+          border-color: rgba(255, 51, 102, 0.55);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 51, 102, 0.22);
+        }
+        .globe-hub-tooltip-top {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        }
+        .globe-hub-tooltip-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          flex-shrink: 0;
+          background: #38bdf8;
+          box-shadow: 0 0 8px currentColor;
+        }
+        .globe-hub-tooltip-name {
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #f8fafc;
+          line-height: 1.25;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .globe-hub-tooltip-location {
+          font-size: 11px;
+          color: #94a3b8;
+          padding-left: 13px;
+          line-height: 1.3;
+        }
+        .globe-hub-tooltip-coords {
+          font-size: 9.5px;
+          color: #38bdf8;
+          padding-left: 13px;
+          margin-top: 2px;
+          opacity: 0.9;
+        }
+
         .globe-controls-wrapper {
           position: absolute;
           top: 12px;
@@ -1171,22 +1369,20 @@ export default function Globe3D() {
           text-underline-offset: 3px;
         }
 
-        /* --- Tech Spinner Animation Thêm Mới --- */
         @keyframes globe-spin {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
         }
-        
         .globe-tech-spinner {
           width: 44px;
           height: 44px;
           margin-bottom: 12px;
           border-radius: 50%;
           background: conic-gradient(
-            from 0deg, 
-            #38bdf8 0deg, 
-            #38bdf8 90deg, 
-            #334155 90deg, 
+            from 0deg,
+            #38bdf8 0deg,
+            #38bdf8 90deg,
+            #334155 90deg,
             #334155 360deg
           );
           -webkit-mask: radial-gradient(farthest-side, transparent 82%, #000 84%);
@@ -1194,16 +1390,11 @@ export default function Globe3D() {
           animation: globe-spin 1s linear infinite;
           filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.4));
         }
-        /* --------------------------------------- */
       `}</style>
 
-      {/* 1. Màn hình Preloader có thêm Vòng Tròn Spinner */}
       <div className={`globe-loader-overlay ${isLoaded ? 'is-hidden' : ''}`}>
         <div className="globe-loader-info">
-
-          {/* ---> VÒNG TRÒN LOADING THÊM MỚI Ở ĐÂY <--- */}
           <div className="globe-tech-spinner"></div>
-
           <div className="globe-loader-text-row">
             <span>Initializing Globe</span>
             <span className="globe-mono globe-loader-percent">{loadProgress}%</span>
@@ -1217,12 +1408,21 @@ export default function Globe3D() {
         </div>
       </div>
 
-      {/* 2. Vùng chứa Canvas 3D (Hoàn toàn không bắt sự kiện chuột/chạm để lướt mượt) */}
       <div className={`globe-canvas-container ${isLoaded ? 'is-ready' : ''}`}>
         <canvas ref={canvasRef} />
       </div>
 
-      {/* 3. Bảng điều khiển góc trên bên phải (Nơi duy nhất nhận tương tác) */}
+      <div ref={tooltipRef} className="globe-hub-tooltip" aria-live="polite">
+        <div ref={tooltipCardRef} className="globe-hub-tooltip-card">
+          <div className="globe-hub-tooltip-top">
+            <span ref={tooltipDotRef} className="globe-hub-tooltip-dot" />
+            <span ref={tooltipNameRef} className="globe-hub-tooltip-name" />
+          </div>
+          <div ref={tooltipLocationRef} className="globe-hub-tooltip-location" />
+          <div ref={tooltipCoordsRef} className="globe-hub-tooltip-coords globe-mono" />
+        </div>
+      </div>
+
       <div className={`globe-controls-wrapper ${isLoaded ? 'is-ready' : ''}`}>
         <div className="globe-glass-panel">
           <div className="globe-controls-header">
