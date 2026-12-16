@@ -542,7 +542,12 @@ export default function Globe3D() {
       if (isCancelled) return;
 
       RAW_TECH_HUBS.forEach((hub, index) => {
-        const isMajor = index % 3 === 0 || hub.location === "Vietnam";
+        let isMajor = index % 3 === 0;
+
+        if (hub.location === "Vietnam") {
+          isMajor = hub.name === "Da Nang";
+        }
+
         const surfaceData = createSurfaceRingPoints(hub.lat, hub.lng, GLOBE_RADIUS * 1.004, 1.9, 16);
         cityHubs.push({
           lat: hub.lat,
