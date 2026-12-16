@@ -337,13 +337,13 @@ export default function Globe3D() {
       const pulseRadius = Math.max(3, (2.2 + pulse * 8.5) * Math.min(1.4, Math.max(0.8, scale * 0.55)));
       ctx.beginPath();
       ctx.arc(sx, sy, pulseRadius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 138, 0, ${((1 - pulse) * 0.75).toFixed(2)})`;
+      ctx.strokeStyle = `rgba(255, 51, 102, ${((1 - pulse) * 0.75).toFixed(2)})`;
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.ellipse(sx, sy + 1, 5.5, 2.2, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 138, 0, 0.42)';
+      ctx.fillStyle = 'rgba(255, 51, 102, 0.42)';
       ctx.fill();
 
       const tipX = sx;
@@ -351,13 +351,13 @@ export default function Globe3D() {
       const r = 8.2;
       const headY = tipY - 15.5;
 
-      ctx.shadowColor = 'rgba(255, 138, 0, 0.75)';
+      ctx.shadowColor = 'rgba(255, 51, 102, 0.75)';
       ctx.shadowBlur = 12;
 
       const pinGrad = ctx.createLinearGradient(tipX, headY - r, tipX, tipY);
-      pinGrad.addColorStop(0, '#ffb347');
-      pinGrad.addColorStop(0.55, '#ff8a00');
-      pinGrad.addColorStop(1, '#c2410c');
+      pinGrad.addColorStop(0, '#ff6b8b');
+      pinGrad.addColorStop(0.55, '#ff3366');
+      pinGrad.addColorStop(1, '#be123c');
 
       ctx.beginPath();
       ctx.moveTo(tipX, tipY);
@@ -856,7 +856,7 @@ export default function Globe3D() {
         ctx.strokeStyle = isSelected
           ? `rgba(255, 138, 0, ${(0.95 * fade).toFixed(2)})`
           : isHovered
-            ? `rgba(255, 255, 255, ${(0.85 * fade).toFixed(2)})`
+            ? `rgba(255, 138, 0, ${(0.88 * fade).toFixed(2)})`
             : `rgba(${hub.rgb}, ${(0.55 * fade).toFixed(2)})`;
         ctx.lineWidth = (isHovered || isSelected) ? 1.8 : 1.1;
         ctx.stroke();
@@ -864,13 +864,13 @@ export default function Globe3D() {
         const dotRadius = Math.max(1.4, (isHovered || isSelected ? 1.75 : 1.15) * centerProj.scale);
         ctx.beginPath();
         ctx.arc(centerProj.sx, centerProj.sy, dotRadius, 0, Math.PI * 2);
-        ctx.fillStyle = isSelected ? '#ff8a00' : (isHovered ? '#ffffff' : hub.color);
+        ctx.fillStyle = (isSelected || isHovered) ? '#ff8a00' : hub.color;
         ctx.fill();
 
         if (isHovered && !isSelected) {
           ctx.beginPath();
           ctx.arc(centerProj.sx, centerProj.sy, dotRadius + 4, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${hub.rgb}, 0.7)`;
+          ctx.strokeStyle = 'rgba(255, 138, 0, 0.75)';
           ctx.lineWidth = 1.4;
           ctx.stroke();
         }
