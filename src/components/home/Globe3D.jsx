@@ -337,13 +337,13 @@ export default function Globe3D() {
       const pulseRadius = Math.max(3, (2.2 + pulse * 8.5) * Math.min(1.4, Math.max(0.8, scale * 0.55)));
       ctx.beginPath();
       ctx.arc(sx, sy, pulseRadius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(255, 51, 102, ${((1 - pulse) * 0.75).toFixed(2)})`;
+      ctx.strokeStyle = `rgba(255, 138, 0, ${((1 - pulse) * 0.75).toFixed(2)})`;
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.ellipse(sx, sy + 1, 5.5, 2.2, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 51, 102, 0.42)';
+      ctx.fillStyle = 'rgba(255, 138, 0, 0.42)';
       ctx.fill();
 
       const tipX = sx;
@@ -351,13 +351,13 @@ export default function Globe3D() {
       const r = 8.2;
       const headY = tipY - 15.5;
 
-      ctx.shadowColor = 'rgba(255, 51, 102, 0.75)';
+      ctx.shadowColor = 'rgba(255, 138, 0, 0.75)';
       ctx.shadowBlur = 12;
 
       const pinGrad = ctx.createLinearGradient(tipX, headY - r, tipX, tipY);
-      pinGrad.addColorStop(0, '#ff6b8b');
-      pinGrad.addColorStop(0.55, '#ff3366');
-      pinGrad.addColorStop(1, '#be123c');
+      pinGrad.addColorStop(0, '#ffb347');
+      pinGrad.addColorStop(0.55, '#ff8a00');
+      pinGrad.addColorStop(1, '#c2410c');
 
       ctx.beginPath();
       ctx.moveTo(tipX, tipY);
@@ -410,8 +410,8 @@ export default function Globe3D() {
         if (tooltipLocationRef.current) tooltipLocationRef.current.textContent = activeHub.location;
         if (tooltipCoordsRef.current) tooltipCoordsRef.current.textContent = formatCoords(activeHub.lat, activeHub.lng);
         if (tooltipDotRef.current) {
-          tooltipDotRef.current.style.background = isPinned ? '#ff3366' : activeHub.color;
-          tooltipDotRef.current.style.color = isPinned ? '#ff3366' : activeHub.color;
+          tooltipDotRef.current.style.background = isPinned ? '#ff8a00' : activeHub.color;
+          tooltipDotRef.current.style.color = isPinned ? '#ff8a00' : activeHub.color;
         }
         if (tooltipCardRef.current) {
           tooltipCardRef.current.classList.toggle('is-pinned', isPinned);
@@ -455,7 +455,7 @@ export default function Globe3D() {
       const found = findHubAt(localX, localY, hitRadius);
       if (found) {
         selectedHub = found;
-        spawnSurfaceRipple(found.lat, found.lng, { r: 255, g: 51, b: 102 });
+        spawnSurfaceRipple(found.lat, found.lng, { r: 255, g: 138, b: 0 });
       } else {
         selectedHub = null;
       }
@@ -854,7 +854,7 @@ export default function Globe3D() {
         }
 
         ctx.strokeStyle = isSelected
-          ? `rgba(255, 51, 102, ${(0.95 * fade).toFixed(2)})`
+          ? `rgba(255, 138, 0, ${(0.95 * fade).toFixed(2)})`
           : isHovered
             ? `rgba(255, 255, 255, ${(0.85 * fade).toFixed(2)})`
             : `rgba(${hub.rgb}, ${(0.55 * fade).toFixed(2)})`;
@@ -864,7 +864,7 @@ export default function Globe3D() {
         const dotRadius = Math.max(1.4, (isHovered || isSelected ? 1.75 : 1.15) * centerProj.scale);
         ctx.beginPath();
         ctx.arc(centerProj.sx, centerProj.sy, dotRadius, 0, Math.PI * 2);
-        ctx.fillStyle = isSelected ? '#ff3366' : (isHovered ? '#ffffff' : hub.color);
+        ctx.fillStyle = isSelected ? '#ff8a00' : (isHovered ? '#ffffff' : hub.color);
         ctx.fill();
 
         if (isHovered && !isSelected) {
@@ -1156,8 +1156,8 @@ export default function Globe3D() {
           gap: 2px;
         }
         .globe-hub-tooltip-card.is-pinned {
-          border-color: rgba(255, 51, 102, 0.55);
-          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 51, 102, 0.22);
+          border-color: rgba(255, 138, 0, 0.55);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 138, 0, 0.22);
         }
         .globe-hub-tooltip-top {
           display: flex;
