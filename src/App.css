@@ -4376,3 +4376,16 @@ body::-webkit-scrollbar {
 .about .lef .primary-btn {
   margin-top: 20px;
 }
+
+@media screen and (max-width: 768px) {
+  .primary-btn {
+    margin-top: 20px !important;
+  }
+  .about .lef p {
+    margin-top: 20px!important;
+    margin-bottom: 20px!important;
+  }
+  .about .lef .primary-btn {
+    margin-top: 35px!important;
+  }
+}
