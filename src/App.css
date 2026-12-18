@@ -4367,3 +4367,12 @@ body::-webkit-scrollbar {
     animation: none !important;
   }
 }
+
+.about .lef p {
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.about .lef .primary-btn {
+  margin-top: 20px;
+}
