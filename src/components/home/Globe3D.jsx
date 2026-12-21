@@ -1306,7 +1306,7 @@ export default function Globe3D() {
           white-space: nowrap;
         }
         .globe-btn-burst:hover {
-          filter: brightness(1.1);
+          filter: brightness(1.12);
         }
         .globe-btn-burst:active {
           transform: scale(0.95);
