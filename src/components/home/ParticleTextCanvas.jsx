@@ -54,7 +54,7 @@ export default function ParticleTextCanvas() {
 
     const rainFontSize = 18;
     const rainString = "DINHLUONGTA ";
-    const rainColors = ["#9370db", "#ff69b4", "#ffa600", "#00aeef"];
+    const rainColors = ["#9370db", "#ff69b4", "#ff9100", "#00aeef"];
     const rainUpdateInterval = 60;
     const dropsPerColumn = 2;
 

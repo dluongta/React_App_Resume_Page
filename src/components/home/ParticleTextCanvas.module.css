@@ -74,7 +74,7 @@
 }
 
 .button {
-  background: #ff6944;
+  background: linear-gradient(135deg, #ff7b00 0%, #f85959 50%, #e91e63 100%);
   border: none;
   padding: 8px 12px;
   border-radius: 8px;
@@ -84,6 +84,10 @@
   margin-right: 8px;
   font-family: inherit;
   color: #e0dbdb;
+}
+
+.button:hover {
+  filter: brightness(1.2);
 }
 
 .hint {
