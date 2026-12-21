@@ -36,8 +36,8 @@ const CircularText = ({
           cy="200"
           r="180"
           fill="transparent"
-          // stroke="#ff5a00"
-          stroke="url(#circleGradient)"
+          // stroke="url(#circleGradient)"
+          stroke="#ff5a00"
           strokeWidth="38"
         />
 
