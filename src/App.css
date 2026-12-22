@@ -702,7 +702,7 @@ footer ul li Link {
 
   .about .right {
     margin-top: 60px;
-    margin-bottom: -30px;
+    margin-bottom: -65px;
   }
 
   .pages .card,
@@ -4388,4 +4388,9 @@ body::-webkit-scrollbar {
   .about .lef .primary-btn {
     margin-top: 32px!important;
   }
+}
+
+.about .right {
+  margin-top: 60px !important;
+  margin-bottom: -65px !important;
 }
