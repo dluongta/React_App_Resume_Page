@@ -41,7 +41,6 @@ export const About = ({ className = "" }) => {
                 </button>
               </div>
               <div className="right">
-                
               </div>
             </React.Fragment>
           ))}
