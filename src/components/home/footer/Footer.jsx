@@ -70,7 +70,7 @@ export const Footer = () => {
           <h2 className='margin-2'>Get In Touch</h2>
           <p className="brand-title-2">"DLUONGTA TSCEND"</p>
           <div className="icon"><i className="fa fa-map-marker-alt" style={{marginRight:'1px'}}></i><span className='locationText'>Location: Hanoi, Vietnam</span></div>
-          <div className="icon"><i className="fa fa-phone" style={{marginRight:'1px'}}></i><a href="tel:+84383402036">Phone: +84 383402036</a></div>
+          <div className="icon"><i className="fa fa-phone" style={{marginRight:'1px'}}></i><a href="tel:+84383402036">Telephone: +84 383402036</a></div>
           <div className="icon"><i className="fa fa-envelope" style={{marginRight:'1px'}}></i><a href="mailto:dluongta@gmail.com">Email: dluongta@gmail.com</a></div>
         </div>
       </div>
