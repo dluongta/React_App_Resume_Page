@@ -40,8 +40,7 @@ export const About = ({ className = "" }) => {
                   <span className="line2"></span>
                 </button>
               </div>
-              <div className="right">
-              </div>
+              <div className="right"></div>
             </React.Fragment>
           ))}
         </div>
