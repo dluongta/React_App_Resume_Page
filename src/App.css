@@ -701,8 +701,8 @@ footer ul li Link {
   }
 
   .about .right {
-    margin-top: 60px;
-    margin-bottom: -65px;
+    margin-top: 60px !important;
+    margin-bottom: -55px !important;
   }
 
   .pages .card,
@@ -3025,6 +3025,13 @@ body.sub-root,
     margin-top: 10px !important;
     padding-bottom: 105px !important;
   }
+  .about .right {
+    display: flex;
+    justify-content: center;
+    align-items: center;    
+    margin-top: 60px !important;
+    margin-bottom: -55px !important;
+  }
 }
 
 @keyframes scanWideLight {
@@ -4109,7 +4116,9 @@ body::-webkit-scrollbar {
 .about .right {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: center;    
+  margin-top: 60px !important;
+  margin-bottom: -55px !important;
 }
 
 .skill {
@@ -4392,5 +4401,5 @@ body::-webkit-scrollbar {
 
 .about .right {
   margin-top: 60px !important;
-  margin-bottom: -65px !important;
+  margin-bottom: -55px !important;
 }
