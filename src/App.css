@@ -702,7 +702,7 @@ footer ul li Link {
 
   .about .right {
     margin-top: 60px !important;
-    margin-bottom: -55px !important;
+    margin-bottom: -60px !important;
   }
 
   .pages .card,
@@ -3030,7 +3030,7 @@ body.sub-root,
     justify-content: center;
     align-items: center;    
     margin-top: 60px !important;
-    margin-bottom: -55px !important;
+    margin-bottom: -60px !important;
   }
 }
 
@@ -4118,7 +4118,7 @@ body::-webkit-scrollbar {
   justify-content: center;
   align-items: center;    
   margin-top: 60px !important;
-  margin-bottom: -55px !important;
+  margin-bottom: -60px !important;
 }
 
 .skill {
@@ -4401,5 +4401,5 @@ body::-webkit-scrollbar {
 
 .about .right {
   margin-top: 60px !important;
-  margin-bottom: -55px !important;
+  margin-bottom: -60px !important;
 }
