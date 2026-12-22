@@ -873,8 +873,6 @@ iframe {
     text-align: center;
   }
 
-
-
   .grid1 {
     display: flex;
     flex-direction: column;
@@ -916,9 +914,6 @@ iframe {
 }
 
 @media (max-width: 768px) {
-  .right {
-    margin-bottom: -100px;
-  }
 
   .home {
     margin-top: 98px !important;
@@ -3423,18 +3418,8 @@ body::-webkit-scrollbar {
   pointer-events: none;
 }
 
-.skill {
-  margin-top: -50px !important;
-}
-
 .timeline-section {
   margin-top: -20px;
-}
-
-@media (max-width: 768px) {
-  .skill {
-    margin-top: -120px !important;
-  }
 }
 
 .globe-btn-burst {
@@ -4121,11 +4106,6 @@ body::-webkit-scrollbar {
   margin-bottom: -60px !important;
 }
 
-.skill {
-  margin-top: -60px !important;
-  margin-bottom: 12px !important;
-}
-
 @media screen and (max-width: 768px) {
   .skill {
     margin-top: -140px !important;
@@ -4402,4 +4382,58 @@ body::-webkit-scrollbar {
 .about .right {
   margin-top: 60px !important;
   margin-bottom: -60px !important;
+}
+
+.about {
+  position: relative;
+  z-index: 5;
+}
+
+.skill {
+  position: relative;
+  z-index: 1;
+}
+
+.about .right:empty {
+  pointer-events: none;
+}
+
+.about .lef .primary-btn {
+  position: relative;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-led span {
+  pointer-events: none;
+}
+
+.primary-btn:hover,
+.primary-btn:active,
+.primary-btn:focus-visible {
+  background-color: rgb(255, 0, 225);
+  box-shadow:
+    0 0 15px plum,
+    0 0 30px plum,
+    0 0 45px plum;
+}
+
+@media screen and (min-width: 769px) {
+  .about.bottomMargin {
+    margin-bottom: 80px !important;
+  }
+
+  .skill {
+    margin-top: 0px !important;
+    padding-top: 32px;
+  }
+
+  .skill .bottomMargin-1:empty {
+    margin-bottom: 0px !important;
+  }
+
+  .skill .timeline-section {
+    margin-top: 0px;
+    padding-top: 0px;
+  }
 }
