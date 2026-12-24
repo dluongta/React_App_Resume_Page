@@ -4379,7 +4379,7 @@ body::-webkit-scrollbar {
   }
 
   .skill {
-    margin-bottom: 0px !important;
+    margin-bottom: -24px !important;
   }
 }
 

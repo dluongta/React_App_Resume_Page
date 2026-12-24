@@ -31,14 +31,14 @@ export const HomePage = () => {
 
   return (
     <>
-      <Home className="reveal" />
-      <Branding className="reveal" />
-      <About className="reveal" />
-      <Skill className="reveal" />
-      <Service className="reveal" />
-      <CounterSection className="reveal" />
-      <WrapperOne className="reveal" />
-      <SplitFlapLog className="reveal" />
+      <Home/>
+      <Branding/>
+      <About/>
+      <Skill/>
+      <Service/>
+      <CounterSection/>
+      <WrapperOne/>
+      <SplitFlapLog/>
     </>
   );
 };
