@@ -4379,7 +4379,7 @@ body::-webkit-scrollbar {
   }
 
   .skill {
-    margin-bottom: -22px !important;
+    margin-bottom: -24px !important;
   }
 }
 
@@ -4430,7 +4430,7 @@ body::-webkit-scrollbar {
   .skill {
     margin-top: 0px !important;
     padding-top: 10px;
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }
 
   .skill .bottomMargin-1:empty {
