@@ -4108,7 +4108,7 @@ body::-webkit-scrollbar {
 
 @media screen and (max-width: 768px) {
   .skill {
-    margin-top: -136px !important;
+    margin-top: -130px !important;
     margin-bottom: -40px !important;
   }
 }
@@ -4429,8 +4429,8 @@ body::-webkit-scrollbar {
 
   .skill {
     margin-top: 0px !important;
-    padding-top: 24px;
-    margin-bottom: 26px;
+    padding-top: 20px;
+    margin-bottom: 22px;
   }
 
   .skill .bottomMargin-1:empty {
