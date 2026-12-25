@@ -31,7 +31,7 @@ export const HomePage = () => {
 
   return (
     <>
-      <Home className="reveal" />
+      <Home />
       <Branding className="reveal" />
       <About className="reveal" />
       <Skill className="reveal" />

@@ -46,13 +46,13 @@ export const Home = ({ className }) => {
   return (
     <section className={`home-left ${className}`}>
       <div className="container flex">
-        <div className="left">
+        <div className="left reveal reveal-left">
           <div className="img">
-            <img src={mainImage} />
+            <img src={mainImage} alt="Dinh Luong Ta" />
           </div>
         </div>
 
-        <div className="home-right">
+        <div className="home-right reveal reveal-right">
           <div className="content-inner">
 
             <div style={{ width: '100%', textAlign: 'center', marginBottom: '5px' }}>
@@ -68,7 +68,7 @@ export const Home = ({ className }) => {
                   lineHeight: '0.8',
                   display: 'inline-block',
                   marginBottom: isMobile ? '13px' : '0px',
-                  marginTop : isMobile ? '-25px' : '0px'
+                  marginTop: isMobile ? '-25px' : '0px'
                 }}
               >
                 I AM A

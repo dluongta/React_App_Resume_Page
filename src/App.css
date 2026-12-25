@@ -4437,3 +4437,26 @@ body::-webkit-scrollbar {
     padding-top: 0px;
   }
 }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+@media (min-width: 769px) {
+  .reveal.reveal-left {
+    transform: translateX(-80px);
+  }
+
+  .reveal.reveal-right {
+    transform: translateX(80px);
+  }
+}
+
+.reveal.visible,
+.reveal.reveal-left.visible,
+.reveal.reveal-right.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
