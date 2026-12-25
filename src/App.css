@@ -4441,16 +4441,16 @@ body::-webkit-scrollbar {
 .reveal {
   opacity: 0;
   transform: translateY(50px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 @media (min-width: 769px) {
   .reveal.reveal-left {
-    transform: translateX(-80px);
+    transform: translateX(-60px);
   }
 
   .reveal.reveal-right {
-    transform: translateX(80px);
+    transform: translateX(60px);
   }
 }
 
