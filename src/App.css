@@ -4446,11 +4446,11 @@ body::-webkit-scrollbar {
 
 @media (min-width: 769px) {
   .reveal.reveal-left {
-    transform: translateX(-60px);
+    transform: translateX(-80px);
   }
 
   .reveal.reveal-right {
-    transform: translateX(60px);
+    transform: translateX(80px);
   }
 }
 
