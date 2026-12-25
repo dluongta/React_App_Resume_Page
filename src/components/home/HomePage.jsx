@@ -15,7 +15,7 @@ export const HomePage = () => {
     const handleScroll = () => {
       revealElements.forEach((element) => {
         const { top } = element.getBoundingClientRect();
-        if (top < window.innerHeight - 100) {
+        if (top < window.innerHeight - 80) {
           element.classList.add('visible');
         }
       });
