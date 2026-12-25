@@ -4106,13 +4106,6 @@ body::-webkit-scrollbar {
   margin-bottom: -84px !important;
 }
 
-@media screen and (max-width: 768px) {
-  .skill {
-    margin-top: -130px !important;
-    margin-bottom: -40px !important;
-  }
-}
-
 .nav-links li {
   padding: 0;
   list-style: none;
@@ -4379,8 +4372,10 @@ body::-webkit-scrollbar {
   }
 
   .skill {
-    margin-bottom: -24px !important;
+    margin-top: -132px !important;
+    margin-bottom: -26px !important;
   }
+
 }
 
 .about .right {
@@ -4429,8 +4424,8 @@ body::-webkit-scrollbar {
 
   .skill {
     margin-top: 0px !important;
-    padding-top: 18px;
-    margin-bottom: 22px;
+    padding-top: 16px;
+    margin-bottom: 20px;
   }
 
   .skill .bottomMargin-1:empty {
