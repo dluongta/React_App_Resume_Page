@@ -2342,7 +2342,7 @@ footer ul {
   left: 0;
   width: 100%;
   z-index: 9999;
-  background: linear-gradient(90deg,#ff6a00 0%,#ff477e 50%,#a42cff 100%);
+  background: linear-gradient(90deg, #ff6a00 0%, #ff477e 50%, #a42cff 100%);
   color: white;
   overflow: hidden;
   height: 40px;
@@ -2629,7 +2629,7 @@ body.sub-root,
 
   .top-marquee {
     height: 48px;
-    background: linear-gradient(90deg,#ff6a00 0%,#ff477e 50%,#a42cff  100%);  
+    background: linear-gradient(90deg, #ff6a00 0%, #ff477e 50%, #a42cff 100%);
   }
 
   .header .container.flex {
@@ -3020,10 +3020,11 @@ body.sub-root,
     margin-top: 10px !important;
     padding-bottom: 100px !important;
   }
+
   .about .right {
     display: flex;
     justify-content: center;
-    align-items: center;    
+    align-items: center;
     margin-top: 60px !important;
     margin-bottom: -84px !important;
   }
@@ -3087,7 +3088,6 @@ body.sub-root,
     padding-bottom: 32px;
   }
 }
-
 
 @media (max-width: 768px) {
 
@@ -4101,7 +4101,7 @@ body::-webkit-scrollbar {
 .about .right {
   display: flex;
   justify-content: center;
-  align-items: center;    
+  align-items: center;
   margin-top: 60px !important;
   margin-bottom: -84px !important;
 }
@@ -4343,6 +4343,7 @@ body::-webkit-scrollbar {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .branding-sparkle-float,
   .branding-sparkle-dot,
   .branding-sparkle-star {
@@ -4363,10 +4364,12 @@ body::-webkit-scrollbar {
   .primary-btn {
     margin-top: 20px !important;
   }
+
   .about .lef p {
     margin-top: 20px !important;
     margin-bottom: 20px !important;
   }
+
   .about .lef .primary-btn {
     margin-top: 32px !important;
   }
@@ -4439,6 +4442,7 @@ body::-webkit-scrollbar {
 }
 
 @media (min-width: 769px) {
+
   html,
   body {
     overflow-anchor: none;
