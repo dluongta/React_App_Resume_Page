@@ -10,6 +10,11 @@ import { CounterSection } from './CounterSection';
 
 export const HomePage = () => {
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     const revealElements = document.querySelectorAll('.reveal');
 
     const handleScroll = () => {
@@ -24,14 +29,21 @@ export const HomePage = () => {
     window.addEventListener('scroll', handleScroll);
     handleScroll();
 
+    const rafId = requestAnimationFrame(() => {
+      if (window.innerWidth > 768) {
+        window.scrollTo(0, 0);
+      }
+    });
+
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
   return (
     <>
-      <Home />
+      <Home className="reveal" />
       <Branding className="reveal" />
       <About className="reveal" />
       <Skill className="reveal" />
