@@ -2993,7 +2993,6 @@ body.sub-root,
     width: 50%;
     filter: blur(60px);
     mix-blend-mode: normal;
-
     background: linear-gradient(90deg,
         transparent 0%,
         rgba(255, 0, 255, 0.38) 20%,
