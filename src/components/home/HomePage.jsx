@@ -7,6 +7,7 @@ import { WrapperOne } from '../home/WrapperOne';
 import { Service } from '../home/Service';
 import SplitFlapLog from './SplitFlapLog';
 import { CounterSection } from './CounterSection';
+import FallingLeaves from './FallingLeaves';
 
 export const HomePage = () => {
   useEffect(() => {
@@ -43,6 +44,7 @@ export const HomePage = () => {
 
   return (
     <>
+      <FallingLeaves count={20} speed={1} wind={0.5} />
       <Home className="reveal" />
       <Branding className="reveal" />
       <About className="reveal" />

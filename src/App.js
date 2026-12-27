@@ -17,7 +17,6 @@ import { Android } from './components/pages/Android';
 import ScrollToTopButton from './components/home/ScrollToTopButton';
 import CustomScrollbar from './components/home/CustomScrollbar';
 import SlashTrail from './components/home/SlashTrail';
-import FallingLeaves from './components/home/FallingLeaves';
 
 const AppContent = () => {
   const location = useLocation();
@@ -44,7 +43,6 @@ const AppContent = () => {
 
   return (
     <>
-      <FallingLeaves count={40} speed={1} wind={0.5} />
       <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
       <Header />

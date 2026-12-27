@@ -27,7 +27,7 @@ const MAPLE_RIGHT_POINTS = [
   [0.12, 0.46],
 ];
 
-const FallingLeaves = ({ count = 40, speed = 1, wind = 0.5 }) => {
+const FallingLeaves = ({ count = 20, speed = 1, wind = 0.5 }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ const FallingLeaves = ({ count = 40, speed = 1, wind = 0.5 }) => {
 
     // const leafCount = width <= 768 ? Math.floor(count * 0.55) : count;
     // const leafCount = count;
-    const leafCount = width <= 768 ? 40 : count;
+    const leafCount = width <= 768 ? 20 : count;
     const createLeaf = (randomY = false) => {
     const type = Math.random() < 0.5 ? 'maple' : 'regular';
     //   const size =
