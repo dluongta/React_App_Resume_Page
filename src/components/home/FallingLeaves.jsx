@@ -27,7 +27,7 @@ const MAPLE_RIGHT_POINTS = [
   [0.12, 0.46],
 ];
 
-const FallingLeaves = ({ count = 20, speed = 1, wind = 0.5 }) => {
+const FallingLeaves = ({ count = 30, speed = 1, wind = 0.5 }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
