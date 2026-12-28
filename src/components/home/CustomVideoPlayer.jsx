@@ -1,51 +1,137 @@
 import React, { useEffect, useRef, useState } from 'react';
-import './CustomMusicPlayer.css';
+import './CustomVideoPlayer.css';
+import FullscreenIcon from '@mui/icons-material/Fullscreen';
+import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
+import VolumeOffIcon from '@mui/icons-material/VolumeOff';
+import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import PauseIcon from '@mui/icons-material/Pause';
-import VolumeUpIcon from '@mui/icons-material/VolumeUp';
-import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import SettingsIcon from '@mui/icons-material/Settings';
 import RepeatIcon from '@mui/icons-material/Repeat';
-import hexagonImg from '../../assets/hexagon-main.png';
 
 const formatTime = (seconds) => {
   if (isNaN(seconds)) return '00:00:00';
-
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const secs = Math.floor(seconds % 60);
-
   return `${hours.toString().padStart(2, '0')}:${minutes
     .toString()
     .padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
 };
 
-const END_OFFSET = 0.05;
-
-const clampTime = (time, duration) => {
-  if (!Number.isFinite(time) || !Number.isFinite(duration)) {
-    return 0;
-  }
-  return Math.min(Math.max(time, 0), duration);
-};
-
-const CustomMusicPlayer = ({ src, title, artist, useImage = false, cover }) => {
-  const audioRef = useRef(null);
+const CustomVideoPlayer = ({ src, captionSrc }) => {
+  const videoRef = useRef(null);
   const settingsRef = useRef(null);
-  const lastVolumeRef = useRef(1);
-  const durationRef = useRef(0);
+  const controlsTimeoutRef = useRef(null);
 
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const [volume, setVolume] = useState(0);
+  const [isLooping, setIsLooping] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isCaptionsOn, setIsCaptionsOn] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [showSettings, setShowSettings] = useState(false);
-  const [isLooping, setIsLooping] = useState(false);
+  const [showControls, setShowControls] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
 
-  const defaultCover = hexagonImg;
+  useEffect(() => {
+    setHasStarted(false);
+  }, [src]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const onWaiting = () => {
+      if (hasStarted && video.readyState < 3) {
+        setLoading(true);
+      }
+    };
+    const onCanPlay = () => {
+      if (hasStarted) setLoading(false);
+    };
+    const onSeeking = () => {
+      if (hasStarted) setLoading(true);
+    };
+    const onSeeked = () => {
+      if (hasStarted) setLoading(false);
+    };
+    const onPlaying = () => {
+      setLoading(false);
+      setHasStarted(true);
+    };
+
+    video.addEventListener('waiting', onWaiting);
+    video.addEventListener('canplay', onCanPlay);
+    video.addEventListener('seeking', onSeeking);
+    video.addEventListener('seeked', onSeeked);
+    video.addEventListener('playing', onPlaying);
+
+    return () => {
+      video.removeEventListener('waiting', onWaiting);
+      video.removeEventListener('canplay', onCanPlay);
+      video.removeEventListener('seeking', onSeeking);
+      video.removeEventListener('seeked', onSeeked);
+      video.removeEventListener('playing', onPlaying);
+    };
+  }, [src, hasStarted]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.volume = 0;
+    video.muted = true;
+
+    setVolume(0);
+    setIsMuted(true);
+
+    const onLoadedMetadata = () => {
+      setDuration(video.duration);
+      setIsPlaying(!video.paused);
+    };
+
+    const onTimeUpdate = () => {
+      setCurrentTime(video.currentTime);
+    };
+
+    const onPlaying = () => {
+      setIsPlaying(true);
+    };
+
+    const onPause = () => {
+      setIsPlaying(false);
+    };
+
+    video.addEventListener('loadedmetadata', onLoadedMetadata);
+    video.addEventListener('timeupdate', onTimeUpdate);
+    video.addEventListener('playing', onPlaying);
+    video.addEventListener('pause', onPause);
+
+    handleInteraction();
+
+    return () => {
+      video.removeEventListener('loadedmetadata', onLoadedMetadata);
+      video.removeEventListener('timeupdate', onTimeUpdate);
+      video.removeEventListener('playing', onPlaying);
+      video.removeEventListener('pause', onPause);
+
+      if (controlsTimeoutRef.current) {
+        clearTimeout(controlsTimeoutRef.current);
+      }
+    };
+  }, [src]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.loop = isLooping;
+  }, [isLooping]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -53,329 +139,234 @@ const CustomMusicPlayer = ({ src, title, artist, useImage = false, cover }) => {
         setShowSettings(false);
       }
     };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
   }, []);
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const handleInteraction = () => {
+    setShowControls(true);
+    if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
 
-    audio.volume = volume;
-    audio.muted = isMuted;
+    controlsTimeoutRef.current = setTimeout(() => {
+      setShowControls(false);
+      setShowSettings(false);
+    }, 6000);
+  };
 
-    const onLoadedMetadata = () => {
-      const realDuration = audio.duration;
-      if (Number.isFinite(realDuration) && realDuration > 0) {
-        durationRef.current = realDuration;
-        setDuration(realDuration);
-      }
-      audio.currentTime = 0;
-      setCurrentTime(0);
-    };
-
-    const onDurationChange = () => {
-      const realDuration = audio.duration;
-      if (Number.isFinite(realDuration) && realDuration > 0) {
-        durationRef.current = realDuration;
-        setDuration(realDuration);
-      }
-    };
-
-    const onTimeUpdate = () => {
-      const limit = durationRef.current;
-
-      if (!Number.isFinite(limit) || limit <= 0) return;
-
-      const current = audio.currentTime;
-
-      // Hard stop ở cuối bài
-      if (!isLooping && current >= limit - END_OFFSET) {
-        audio.pause();
-        audio.currentTime = limit;
-        setCurrentTime(limit);
-        setIsPlaying(false);
-        return;
-      }
-
-      const safeCurrent = clampTime(current, limit);
-      setCurrentTime(safeCurrent);
-
-      if (!audio.paused) {
-        setIsPlaying(true);
-      }
-    };
-
-    const onEnded = () => {
-      setIsPlaying(false);
-
-      if (!isLooping) {
-        audio.pause();
-        // Giữ thanh tiến trình ở cuối bài thay vì nhảy về 0
-        audio.currentTime = durationRef.current;
-        setCurrentTime(durationRef.current);
-      }
-    };
-
-    const onSeeked = () => {
-      const limit = durationRef.current;
-
-      if (!Number.isFinite(limit) || limit <= 0) return;
-
-      // Nới lỏng kiểm tra khi tua sát viền cuối
-      if (!isLooping && audio.duration - audio.currentTime <= END_OFFSET + 0.1) {
-        audio.pause();
-        audio.currentTime = limit;
-        setCurrentTime(limit);
-        setIsPlaying(false);
-      }
-    };
-
-    const onWaiting = () => {
-      setLoading(true);
-    };
-
-    const onPlaying = () => {
-      setLoading(false);
-    };
-
-    audio.addEventListener('loadedmetadata', onLoadedMetadata);
-    audio.addEventListener('durationchange', onDurationChange);
-    audio.addEventListener('timeupdate', onTimeUpdate);
-    audio.addEventListener('ended', onEnded);
-    audio.addEventListener('seeked', onSeeked);
-    audio.addEventListener('waiting', onWaiting);
-    audio.addEventListener('playing', onPlaying);
-
-    return () => {
-      audio.removeEventListener('loadedmetadata', onLoadedMetadata);
-      audio.removeEventListener('durationchange', onDurationChange);
-      audio.removeEventListener('timeupdate', onTimeUpdate);
-      audio.removeEventListener('ended', onEnded);
-      audio.removeEventListener('seeked', onSeeked);
-      audio.removeEventListener('waiting', onWaiting);
-      audio.removeEventListener('playing', onPlaying);
-    };
-  }, [src, volume, isMuted, isLooping]);
-
-  const togglePlay = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const limit = durationRef.current;
-
-    if (audio.paused) {
-      if (
-        Number.isFinite(limit) &&
-        limit > 0 &&
-        audio.currentTime >= limit - END_OFFSET
-      ) {
-        audio.currentTime = 0;
-        setCurrentTime(0);
-      }
-
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch (err) {
-        console.error(err);
-      }
+  const handleVideoClick = (e) => {
+    if (!showControls) {
+      handleInteraction();
     } else {
-      audio.pause();
-      setIsPlaying(false);
+      const video = videoRef.current;
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+      handleInteraction();
     }
   };
 
-  const handleVolumeChange = (e) => {
-    const vol = parseFloat(e.target.value);
-    const audio = audioRef.current;
-    if (!audio) return;
+  const toggleMute = (e) => {
+    e.stopPropagation();
+    const video = videoRef.current;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
 
-    audio.volume = vol;
-    audio.muted = vol === 0;
+    const newVolume = video.muted ? 0 : (volume === 0 ? 1 : volume);
+    setVolume(newVolume);
+    video.volume = newVolume;
 
-    setVolume(vol);
-    setIsMuted(vol === 0);
-
-    if (vol > 0) {
-      lastVolumeRef.current = vol;
-    }
+    handleInteraction();
   };
 
-  const toggleMute = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (!audio.muted) {
-      lastVolumeRef.current = volume;
-      audio.muted = true;
-      setIsMuted(true);
-      setVolume(0);
-    } else {
-      const restoreVolume = lastVolumeRef.current || 1;
-      audio.muted = false;
-      audio.volume = restoreVolume;
-      setVolume(restoreVolume);
-      setIsMuted(false);
-    }
+  const toggleLoop = (e) => {
+    e.stopPropagation();
+    setIsLooping((prev) => !prev);
+    handleInteraction();
   };
 
-  const toggleLoop = () => {
-    setIsLooping(!isLooping);
-  };
-
-  const handleSeek = (e) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    const limit = durationRef.current;
-
-    if (!Number.isFinite(limit) || limit <= 0) return;
-
-    let value = parseFloat(e.target.value);
-
-    value = clampTime(value, limit);
-
-    audio.currentTime = value;
-    setCurrentTime(value);
-
-    if (!isLooping && value >= limit - END_OFFSET) {
-      audio.pause();
-      audio.currentTime = limit;
-
-      setCurrentTime(limit);
-      setIsPlaying(false);
-    }
+  const toggleFullscreen = (e) => {
+    e.stopPropagation();
+    const container = videoRef.current.parentElement;
+    if (!document.fullscreenElement) container.requestFullscreen();
+    else document.exitFullscreen();
+    handleInteraction();
   };
 
   const changePlaybackRate = (rate) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.playbackRate = rate;
+    videoRef.current.playbackRate = rate;
     setPlaybackRate(rate);
     setShowSettings(false);
+    handleInteraction();
   };
 
-  const progressPercent =
-    duration > 0
-      ? Math.min((currentTime / duration) * 100, 100)
-      : 0;
+  const displayTime = duration - currentTime < 0.1 ? duration : currentTime;
+  let progressPercent = (displayTime / duration) * 100 || 0;
+  if (progressPercent > 99.6) progressPercent = 100;
 
-  const volumePercent = isMuted ? 0 : volume * 100;
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
 
   return (
-    <div className="music-player-container">
-      <audio ref={audioRef} src={src} preload="metadata" loop={isLooping} />
+    <div className="video-player-container">
+      <div className="video-container" onClick={handleVideoClick} onMouseMove={handleInteraction}>
+        <video
+          ref={videoRef}
+          className="video"
+          playsInline
+          autoPlay
+          muted={isMuted}
+          src={src}
+          preload="auto"
+        >
+          {captionSrc && (
+            <track
+              src={captionSrc}
+              kind="subtitles"
+              srcLang="en"
+              label="English"
+            />
+          )}
+        </video>
 
-      <div className={`vinyl-record ${isPlaying ? 'playing' : ''}`}>
-        {useImage ? (
-          <img
-            src={cover || defaultCover}
-            className="vinyl-label-img"
-          />
-        ) : (
-          <div className="vinyl-label-text">
-            <span>{artist || 'Unknown Artist'}</span>
+        {loading && (
+          <div className="loading-spinner">
+            <svg className="circular-loader" viewBox="25 25 50 50">
+              <circle
+                className="loader-track"
+                cx="50"
+                cy="50"
+                r="20"
+                fill="none"
+                strokeWidth="4"
+              ></circle>
+              <circle
+                className="loader-path"
+                cx="50"
+                cy="50"
+                r="20"
+                fill="none"
+                strokeWidth="4"
+                strokeMiterlimit="10"
+              ></circle>
+            </svg>
           </div>
         )}
-      </div>
-
-      <div className="player-content">
-        <div className="player-top">
-          <div className="track-info">
-            <span className="track-title">{title || 'Unknown Title'}</span>
-            {artist && <span className="track-artist"><span style={{ fontSize: '13px', fontWeight: 500 }}> - </span>{artist}</span>}
+        <div className={`controls ${showControls ? 'visible' : ''}`} onClick={(e) => e.stopPropagation()}>
+          <div className="progress-wrapper">
+            <input
+              type="range"
+              className="progress-slider"
+              min="0"
+              max={duration || 0}
+              step="0.01"
+              value={displayTime}
+              onChange={(e) => {
+                const time = parseFloat(e.target.value);
+                videoRef.current.currentTime = time;
+                setCurrentTime(time);
+              }}
+              style={{
+                background: `linear-gradient(to right, 
+                  #ff6a00 0%, 
+                  #ff007f ${progressPercent * 0.5}%, 
+                  #9d00ff ${progressPercent}%, 
+                  rgba(255, 255, 255, 0.3) ${progressPercent}%)`
+              }}
+            />
           </div>
 
-          <div className="progress-container">
-            <span className="time-text">{formatTime(Math.min(currentTime, duration))}</span>
-
-            <div className="progress-wrapper">
-              <input
-                type="range"
-                className="progress-slider"
-                min="0"
-                max={duration || 0} // <--- Sửa max ở đây
-                step="0.1"
-                value={Math.min(currentTime, duration)}
-                onChange={handleSeek}
-                style={{
-                  background: `linear-gradient(to right,  
-                    #ff6a00 0%,  
-                    #ff007f ${progressPercent * 0.5}%,  
-                    #9d00ff ${progressPercent}%,  
-                    rgba(255, 255, 255, 0.1) ${progressPercent}%)`
-                }}
-              />
-            </div>
-
-            <span className="time-text time-duration">{formatTime(duration)}</span>
-          </div>
-        </div>
-
-        <div className="player-bottom">
-          <div className="controls-left">
-            <button className="play-pause-btn" onClick={togglePlay}>
-              {loading ? (
-                <div className="loading-spinner-small"></div>
-              ) : isPlaying ? (
-                <PauseIcon />
-              ) : (
-                <PlayArrowIcon />
-              )}
-            </button>
-
-            <button
-              className={`control-btn repeat-btn ${isLooping ? 'active' : ''}`}
-              onClick={toggleLoop}
-            >
-              <RepeatIcon fontSize="small" />
-            </button>
-          </div>
-
-          <div className="controls-right">
-            <div className="volume-control">
-              <button className="control-btn" onClick={toggleMute}>
-                {isMuted || volume === 0 ? <VolumeOffIcon fontSize="small" /> : <VolumeUpIcon fontSize="small" />}
+          <div className="buttons-container">
+            <div className="left-controls">
+              <button className="control-btn" onClick={handleVideoClick}>
+                {isPlaying ? <PauseIcon fontSize="small" /> : <PlayArrowIcon fontSize="small" />}
               </button>
-              <input
-                type="range"
-                className="volume-slider"
-                min="0"
-                max="1"
-                step="0.01"
-                value={isMuted ? 0 : volume}
-                onChange={handleVolumeChange}
-                style={{
-                  background: `linear-gradient(to right,  
-                    #ff6a00 0%,  
-                    #ff007f ${volumePercent * 0.5}%,  
-                    #9d00ff ${volumePercent}%,  
-                    rgba(255, 255, 255, 0.2) ${volumePercent}%)`
-                }}
-              />
-            </div>
 
-            <div className="settings-menu" ref={settingsRef}>
               <button
-                className={`control-btn ${showSettings ? 'active' : ''}`}
-                onClick={() => setShowSettings(!showSettings)}
+                className={`control-btn repeat-btn-video ${isLooping ? 'active' : ''}`}
+                onClick={toggleLoop}
+                style={{ color: isLooping ? 'var(--primary-color)' : 'inherit' }}
               >
-                <SettingsIcon fontSize="small" />
+                <RepeatIcon fontSize="small" />
               </button>
-              {showSettings && (
-                <div className="settings-content">
-                  {[0.125, 0.25, 0.5, 1, 1.5, 2, 4].map((speed) => (
-                    <div
-                      key={speed}
-                      className={`settings-item ${playbackRate === speed ? 'active' : ''}`}
-                      onClick={() => changePlaybackRate(speed)}
-                    >
-                      {speed === 1 ? 'Normal' : `${speed}x`}
-                    </div>
-                  ))}
-                </div>
-              )}
+
+              <div className="volume-container">
+                <button className="control-btn" onClick={toggleMute}>
+                  {isMuted || volume === 0 ? <VolumeOffIcon fontSize="small" /> : <VolumeUpIcon fontSize="small" />}
+                </button>
+                <input
+                  type="range"
+                  className="volume-slider"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  value={isMuted ? 0 : volume}
+                  onChange={(e) => {
+                    const vol = parseFloat(e.target.value);
+                    videoRef.current.volume = vol;
+                    setVolume(vol);
+                    setIsMuted(vol === 0);
+                    videoRef.current.muted = vol === 0;
+                  }}
+                  style={{
+                    background: `linear-gradient(to right, 
+                      #ff6a00 0%, 
+                      #ff007f ${(isMuted ? 0 : volume) * 50}%, 
+                      #9d00ff ${(isMuted ? 0 : volume) * 100}%, 
+                      rgba(255, 255, 255, 0.3) ${(isMuted ? 0 : volume) * 100}%)`
+                  }}
+                />
+              </div>
+              <span className="time-display">{formatTime(currentTime)} / {formatTime(duration)}</span>
+            </div>
+
+            <div className="right-controls">
+              <button className={`control-btn cc-btn ${isCaptionsOn ? 'active' : ''}`} onClick={(e) => {
+                const tracks = videoRef.current.textTracks;
+                if (tracks && tracks.length > 0) {
+                  const track = tracks[0];
+                  const isShowing = track.mode === 'showing';
+
+                  track.mode = isShowing ? 'hidden' : 'showing';
+                  setIsCaptionsOn(!isShowing);
+                }
+              }}>CC</button>
+              <div className="settings-menu" ref={settingsRef}>
+                <button
+                  className={`control-btn ${showSettings ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowSettings(!showSettings);
+                  }}
+                >
+                  <SettingsIcon fontSize="small" />
+                </button>
+                {showSettings && (
+                  <div className="settings-content">
+                    {[0.125, 0.25, 0.5, 1, 1.5, 2, 4].map((speed) => (
+                      <div key={speed} className={`settings-item ${playbackRate === speed ? 'active' : ''}`} onClick={() => changePlaybackRate(speed)}>
+                        {speed === 1 ? 'Normal' : `${speed}x`}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <button className="control-btn" onClick={toggleFullscreen}>
+                {isFullscreen ? <FullscreenExitIcon /> : <FullscreenIcon />}
+              </button>
             </div>
           </div>
         </div>
@@ -384,4 +375,4 @@ const CustomMusicPlayer = ({ src, title, artist, useImage = false, cover }) => {
   );
 };
 
-export default CustomMusicPlayer;
+export default CustomVideoPlayer;
