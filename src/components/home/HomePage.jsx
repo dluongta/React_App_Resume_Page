@@ -44,7 +44,7 @@ export const HomePage = () => {
 
   return (
     <>
-      <FallingLeaves count={30} speed={1} wind={0.5} />
+      <FallingLeaves count={30} speed={3} wind={0.5} />
       <Home className="reveal" />
       <Branding className="reveal" />
       <About className="reveal" />
