@@ -43,18 +43,6 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
   }, [src]);
 
   useEffect(() => {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'video';
-    link.href = src;
-    document.head.appendChild(link);
-
-    return () => {
-      document.head.removeChild(link);
-    };
-  }, [src]);
-
-  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
@@ -92,12 +80,10 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
     };
   }, [src, hasStarted]);
 
-  // Khởi tạo video khi src thay đổi
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Chỉ reset âm thanh khi load video mới
     video.volume = 0;
     video.muted = true;
 
@@ -140,8 +126,6 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
     };
   }, [src]);
 
-
-  // Chỉ cập nhật trạng thái Loop
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -261,7 +245,6 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
         {loading && (
           <div className="loading-spinner">
             <svg className="circular-loader" viewBox="25 25 50 50">
-              {/* 1. Vòng tròn xám tĩnh làm đường ray ở dưới */}
               <circle
                 className="loader-track"
                 cx="50"
@@ -270,8 +253,6 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
                 fill="none"
                 strokeWidth="4"
               ></circle>
-
-              {/* 2. Vòng tròn cam chạy animation ở trên */}
               <circle
                 className="loader-path"
                 cx="50"
