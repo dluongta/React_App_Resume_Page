@@ -271,7 +271,6 @@ const CustomMusicPlayer = ({ src, title, artist, useImage = false, cover }) => {
         {useImage ? (
           <img
             src={cover || defaultCover}
-            alt="vinyl label"
             className="vinyl-label-img"
           />
         ) : (
