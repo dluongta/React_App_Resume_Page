@@ -156,7 +156,7 @@ const FallingLeaves = ({ count = 30, speed = 3, wind = 0.5 }) => {
       ctx.save();
       ctx.translate(leaf.x, leaf.y);
       ctx.rotate(leaf.rotation);
-      ctx.scale(1, Math.cos(leaf.flipAngle) * 0.65 + 0.35);
+      // ctx.scale(1, Math.cos(leaf.flipAngle) * 0.65 + 0.35);
 
       if (leaf.type === 'maple') {
         drawMapleLeaf(leaf);
@@ -174,8 +174,8 @@ const FallingLeaves = ({ count = 30, speed = 3, wind = 0.5 }) => {
         const l = leaves[i];
 
         l.swingAngle += l.swingSpeed;
-        l.rotation += l.rotationSpeed;
-        l.flipAngle += l.flipSpeed;
+        l.rotation += l.rotationSpeed * 3;
+        // l.flipAngle += l.flipSpeed;
 
         l.y += l.vy;
         l.x += l.vx + Math.sin(l.swingAngle) * l.swingRange;
