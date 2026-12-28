@@ -2991,7 +2991,7 @@ body.sub-root,
 @media (min-width: 769px) {
   .branding::after {
     width: 50%;
-    filter: blur(40px);
+    filter: blur(50px);
     mix-blend-mode: normal;
     background: linear-gradient(90deg,
         transparent 0%,

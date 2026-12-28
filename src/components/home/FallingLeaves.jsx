@@ -4,10 +4,10 @@ import { createPortal } from 'react-dom';
 const LEAF_COLORS = [
   '#fa7238',
   '#fd7c3c',
-  '#ed7230',
-  '#fb7c3c',
+  '#f3712c',
+  '#fe722b',
   '#f87e46',
-  '#ff832b',
+  '#ff722b',
   '#f1792e',
 ];
 
