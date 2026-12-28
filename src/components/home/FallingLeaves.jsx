@@ -2,13 +2,13 @@ import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 const LEAF_COLORS = [
-  '#ff6b00',
-  '#f98316',
+  '#fa8938',
+  '#fd8d3c',
   '#ed8230',
   '#fb923c',
-  '#f46831',
-  '#f5800b',
-  '#f1762e',
+  '#f88846',
+  '#ff8c2b',
+  '#f1862e',
 ];
 
 const MAPLE_RIGHT_POINTS = [
