@@ -5,8 +5,8 @@ import { Home } from '../home/Home';
 import { Skill } from '../home/Skill';
 import { WrapperOne } from '../home/WrapperOne';
 import { Service } from '../home/Service';
-import SplitFlapLog from './SplitFlapLog';
 import { CounterSection } from './CounterSection';
+import SplitFlapLog from './SplitFlapLog';
 import FallingLeaves from './FallingLeaves';
 
 export const HomePage = () => {
