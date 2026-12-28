@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, startTransition } from 'react';
 import './CustomVideoPlayer.css';
 import FullscreenIcon from '@mui/icons-material/Fullscreen';
 import FullscreenExitIcon from '@mui/icons-material/FullscreenExit';
@@ -147,13 +147,28 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
   }, []);
 
   const handleInteraction = () => {
-    setShowControls(true);
-    if (controlsTimeoutRef.current) clearTimeout(controlsTimeoutRef.current);
+    setShowControls((prev) => (prev ? prev : true));
+
+    if (controlsTimeoutRef.current) {
+      clearTimeout(controlsTimeoutRef.current);
+    }
 
     controlsTimeoutRef.current = setTimeout(() => {
-      setShowControls(false);
-      setShowSettings(false);
+      startTransition(() => {
+        setShowControls(false);
+        setShowSettings(false);
+      });
     }, 6000);
+  };
+
+  const lastMoveRef = useRef(0);
+
+  const handleMouseMove = () => {
+    const now = Date.now();
+    if (now - lastMoveRef.current > 200) {
+      lastMoveRef.current = now;
+      handleInteraction();
+    }
   };
 
   const handleVideoClick = (e) => {
@@ -222,25 +237,24 @@ const CustomVideoPlayer = ({ src, captionSrc }) => {
 
   return (
     <div className="video-player-container">
-      <div className="video-container" onClick={handleVideoClick} onMouseMove={handleInteraction}>
-        <video
-          ref={videoRef}
-          className="video"
-          playsInline
-          autoPlay
-          muted={isMuted}
-          src={src}
-          preload="auto"
-        >
-          {captionSrc && (
-            <track
-              src={captionSrc}
-              kind="subtitles"
-              srcLang="en"
-              label="English"
-            />
-          )}
-        </video>
+      <div className="video-container" onClick={handleVideoClick} onMouseMove={handleMouseMove}>        <video
+        ref={videoRef}
+        className="video"
+        playsInline
+        autoPlay
+        muted={isMuted}
+        src={src}
+        preload="auto"
+      >
+        {captionSrc && (
+          <track
+            src={captionSrc}
+            kind="subtitles"
+            srcLang="en"
+            label="English"
+          />
+        )}
+      </video>
 
         {loading && (
           <div className="loading-spinner">
