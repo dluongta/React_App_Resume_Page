@@ -15,8 +15,8 @@ import { Web } from './components/pages/Web';
 import { AppComponent } from './components/pages/AppComponent';
 import { Android } from './components/pages/Android';
 import CustomScrollbar from './components/home/CustomScrollbar';
-import SlashTrail from './components/home/SlashTrail';
 import ScrollToTopButton from './components/home/ScrollToTopButton';
+import SlashTrail from './components/home/SlashTrail';
 
 const AppContent = () => {
   const location = useLocation();
