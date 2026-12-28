@@ -53,7 +53,7 @@ export const Service = ({ className = "" }) => {
           {servicesData.map(({ id, title, desc, cover }) => (
             <div className="box" key={id}>
               <div className="img">
-                <img src={cover} alt={title} />
+                <img src={cover} />
               </div>
 
               <div className="text">

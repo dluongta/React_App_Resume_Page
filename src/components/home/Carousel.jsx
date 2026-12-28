@@ -117,7 +117,6 @@ const Carousel = () => {
           >
             <img
               src={img}
-              alt={`slide-${index}`}
               draggable={false}
               onDragStart={(e) => e.preventDefault()}
             />          

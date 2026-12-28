@@ -48,12 +48,12 @@ const Hero = ({
 
   const row1Images = useMemo(
     () => [
-      { src: image1Src, alt: image1Alt },
-      { src: image2Src, alt: image2Alt },
-      { src: image3Src, alt: image3Alt },
-      { src: image4Src, alt: image4Alt },
-      { src: image5Src, alt: image5Alt },
-      { src: image6Src, alt: image6Alt },
+      { src: image1Src },
+      { src: image2Src },
+      { src: image3Src },
+      { src: image4Src },
+      { src: image5Src },
+      { src: image6Src },
     ],
     [
       image1Src,
@@ -73,12 +73,12 @@ const Hero = ({
 
   const row2Images = useMemo(
     () => [
-      { src: image7Src, alt: image7Alt },
-      { src: image8Src, alt: image8Alt },
-      { src: image9Src, alt: image9Alt },
-      { src: image10Src, alt: image10Alt },
-      { src: image11Src, alt: image11Alt },
-      { src: image12Src, alt: image12Alt },
+      { src: image7Src },
+      { src: image8Src },
+      { src: image9Src },
+      { src: image10Src },
+      { src: image11Src },
+      { src: image12Src },
     ],
     [
       image7Src,
@@ -235,7 +235,6 @@ const Hero = ({
                 style={itemStyle}
               >
                 <img
-                  alt={img.alt}
                   src={img.src}
                   className="hero-marquee-image"
                   draggable="false"
@@ -266,7 +265,6 @@ const Hero = ({
                 style={itemStyle}
               >
                 <img
-                  alt={img.alt}
                   src={img.src}
                   className="hero-marquee-image"
                   draggable="false"
