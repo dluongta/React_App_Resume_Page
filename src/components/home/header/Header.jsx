@@ -37,7 +37,7 @@ export const Header = () => {
                 <div className="container flex">
                     <div className="logo">
                         <Link to="/">
-                            <img width="95" height="60" src={logo} alt="logo" />
+                            <img width="95" height="60" src={logo} />
                         </Link>
                     </div>
 

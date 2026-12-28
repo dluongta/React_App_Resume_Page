@@ -14,9 +14,9 @@ import { Footer } from './components/home/footer/Footer';
 import { Web } from './components/pages/Web';
 import { AppComponent } from './components/pages/AppComponent';
 import { Android } from './components/pages/Android';
-import ScrollToTopButton from './components/home/ScrollToTopButton';
 import CustomScrollbar from './components/home/CustomScrollbar';
 import SlashTrail from './components/home/SlashTrail';
+import ScrollToTopButton from './components/home/ScrollToTopButton';
 
 const AppContent = () => {
   const location = useLocation();
