@@ -45,7 +45,7 @@ const AppContent = () => {
 
   return (
     <>
-      <ConfettiRain count={80} fallSpeed={1} minSize={6} maxSize={11} />
+      <ConfettiRain count={80} fallSpeed={1} minSize={6} maxSize={12} />
       <Fireworks autoLaunch={true} launchInterval={1200} clickToLaunch={true} />
       <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
