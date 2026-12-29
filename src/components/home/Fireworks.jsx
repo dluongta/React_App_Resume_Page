@@ -75,7 +75,7 @@ const Fireworks = ({
     };
 
     const launchRocket = (targetX, targetY) => {
-      const startX = random(width * 0.2, width * 0.8);
+      const startX = width / 2;
       const startY = height;
       const dx = targetX - startX;
       const dy = targetY - startY;
