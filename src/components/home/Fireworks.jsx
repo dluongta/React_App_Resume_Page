@@ -79,7 +79,7 @@ const Fireworks = ({
       const startY = height;
       const dx = targetX - startX;
       const dy = targetY - startY;
-      const distance = Math.hypot(dx, dy);
+      const distance = Math.hypot(dx, dy) || 1;
       const speed = random(9, 12);
       const palette = pickPalette();
 
