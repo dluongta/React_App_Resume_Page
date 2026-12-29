@@ -1,5 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 
+const COLOR_PALETTES = [
+  { minHue: -6, maxHue: 8, minLight: 48, maxLight: 56 },
+  { minHue: 16, maxHue: 28, minLight: 46, maxLight: 54 },
+  { minHue: 190, maxHue: 208, minLight: 45, maxLight: 54 },
+  { minHue: 265, maxHue: 295, minLight: 50, maxLight: 62 },
+  { minHue: 315, maxHue: 342, minLight: 50, maxLight: 60 },
+];
+
 const Fireworks = ({
   autoLaunch = true,
   launchInterval = 1000,
@@ -36,20 +44,27 @@ const Fireworks = ({
     window.addEventListener('resize', resize);
 
     const random = (min, max) => Math.random() * (max - min) + min;
+    const normalizeHue = (h) => ((h % 360) + 360) % 360;
 
-    const createExplosion = (x, y, hue) => {
+    const pickPalette = () =>
+      COLOR_PALETTES[Math.floor(Math.random() * COLOR_PALETTES.length)];
+
+    const createExplosion = (x, y, palette) => {
       const count = Math.floor(random(55, 85));
+
       for (let i = 0; i < count; i++) {
         const angle = random(0, Math.PI * 2);
         const speed = random(1.5, 6.5);
+        const particleHue = normalizeHue(random(palette.minHue, palette.maxHue));
+
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           trail: [{ x, y }],
-          hue: hue + random(-25, 25),
-          brightness: random(55, 75),
+          hue: particleHue,
+          brightness: random(palette.minLight, palette.maxLight),
           alpha: 1,
           decay: random(0.012, 0.024),
           gravity: 0.06,
@@ -66,6 +81,7 @@ const Fireworks = ({
       const dy = targetY - startY;
       const distance = Math.hypot(dx, dy);
       const speed = random(9, 12);
+      const palette = pickPalette();
 
       rockets.push({
         x: startX,
@@ -75,7 +91,9 @@ const Fireworks = ({
         vx: (dx / distance) * speed,
         vy: (dy / distance) * speed,
         trail: [{ x: startX, y: startY }],
-        hue: random(0, 360),
+        palette,
+        hue: normalizeHue(random(palette.minHue, palette.maxHue)),
+        lightness: (palette.minLight + palette.maxLight) / 2,
       });
     };
 
@@ -125,13 +143,13 @@ const Fireworks = ({
         for (let j = 1; j < r.trail.length; j++) {
           ctx.lineTo(r.trail[j].x, r.trail[j].y);
         }
-        ctx.strokeStyle = `hsl(${r.hue}, 100%, 70%)`;
+        ctx.strokeStyle = `hsl(${r.hue}, 100%, ${r.lightness}%)`;
         ctx.lineWidth = 2;
         ctx.stroke();
 
         const distToTarget = Math.hypot(r.targetX - r.x, r.targetY - r.y);
         if (distToTarget < 15 || r.y <= r.targetY) {
-          createExplosion(r.x, r.y, r.hue);
+          createExplosion(r.x, r.y, r.palette);
           rockets.splice(i, 1);
         }
       }
