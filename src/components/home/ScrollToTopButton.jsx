@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import './ScrollToTopButton.css';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import CelebrationIcon from '@mui/icons-material/Celebration';
 
 const ScrollToTopButton = () => {
   const [visible, setVisible] = useState(true);
@@ -15,21 +16,42 @@ const ScrollToTopButton = () => {
     return () => window.removeEventListener('scroll', toggleVisible);
   }, []);
 
-  const scrollToTop = () => {
+  const scrollToTop = (e) => {
+    e.stopPropagation();
     window.scrollTo({
       top: 0,
       behavior: 'smooth',
     });
   };
 
+  const launchFireworks = (e) => {
+    e.stopPropagation();
+    window.dispatchEvent(
+      new CustomEvent('launch-fireworks-burst', { detail: { count: 10 } })
+    );
+  };
+
   return (
-    <button
-      className="scroll-to-top"
-      onClick={scrollToTop}
+    <div
+      className="floating-buttons"
       style={{ display: visible ? 'flex' : 'none' }}
     >
-      <ArrowUpwardIcon style={{ fontSize: '32px' }} />
-    </button>
+      <button
+        className="scroll-to-top"
+        onClick={launchFireworks}
+        aria-label="Bắn pháo hoa"
+      >
+        <CelebrationIcon style={{ fontSize: '30px' }} />
+      </button>
+
+      <button
+        className="scroll-to-top"
+        onClick={scrollToTop}
+        aria-label="Lên đầu trang"
+      >
+        <ArrowUpwardIcon style={{ fontSize: '32px' }} />
+      </button>
+    </div>
   );
 };
 

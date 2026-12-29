@@ -84,9 +84,20 @@ const Fireworks = ({
       launchRocket(e.clientX, e.clientY);
     };
 
+    const handleBurst = (e) => {
+      const count = e.detail?.count || 10;
+      for (let i = 0; i < count; i++) {
+        launchRocket(
+          random(width * 0.1, width * 0.9),
+          random(height * 0.12, height * 0.45)
+        );
+      }
+    };
+
     if (clickToLaunch) {
       window.addEventListener('click', handleClick);
     }
+    window.addEventListener('launch-fireworks-burst', handleBurst);
 
     const animate = (timestamp) => {
       animationId = requestAnimationFrame(animate);
@@ -159,6 +170,7 @@ const Fireworks = ({
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('launch-fireworks-burst', handleBurst);
       if (clickToLaunch) {
         window.removeEventListener('click', handleClick);
       }
