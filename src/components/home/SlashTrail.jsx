@@ -174,7 +174,7 @@ const SlashTrail = ({
         width: '100vw',
         height: '100vh',
         pointerEvents: 'none',
-        zIndex: 9999,
+        zIndex: 9999999,
       }}
     />
   );
