@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 const COLOR_PALETTES = [
   { minHue: -6, maxHue: 8, minLight: 48, maxLight: 56 },
   { minHue: 16, maxHue: 28, minLight: 46, maxLight: 54 },
+  { minHue: 166, maxHue: 178, minLight: 45, maxLight: 54 },
   { minHue: 190, maxHue: 208, minLight: 45, maxLight: 54 },
   { minHue: 265, maxHue: 295, minLight: 50, maxLight: 62 },
   { minHue: 315, maxHue: 342, minLight: 50, maxLight: 60 },

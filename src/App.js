@@ -18,6 +18,7 @@ import CustomScrollbar from './components/home/CustomScrollbar';
 import ScrollToTopButton from './components/home/ScrollToTopButton';
 import SlashTrail from './components/home/SlashTrail';
 import Fireworks from './components/home/Fireworks';
+import ConfettiRain from './components/home/ConfettiRain';
 
 const AppContent = () => {
   const location = useLocation();
@@ -44,6 +45,7 @@ const AppContent = () => {
 
   return (
     <>
+      <ConfettiRain count={80} fallSpeed={1} minSize={6} maxSize={11} />
       <Fireworks autoLaunch={true} launchInterval={1200} clickToLaunch={true} />
       <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
