@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import './App.css';
 
 import {
@@ -17,6 +17,7 @@ import { Android } from './components/pages/Android';
 import CustomScrollbar from './components/home/CustomScrollbar';
 import ScrollToTopButton from './components/home/ScrollToTopButton';
 import SlashTrail from './components/home/SlashTrail';
+import Fireworks from './components/home/Fireworks';
 
 const AppContent = () => {
   const location = useLocation();
@@ -43,6 +44,7 @@ const AppContent = () => {
 
   return (
     <>
+      <Fireworks autoLaunch={true} launchInterval={1200} clickToLaunch={true} />
       <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
       <Header />
