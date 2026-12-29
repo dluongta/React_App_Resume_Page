@@ -17,7 +17,6 @@ import { Android } from './components/pages/Android';
 import CustomScrollbar from './components/home/CustomScrollbar';
 import ScrollToTopButton from './components/home/ScrollToTopButton';
 import SlashTrail from './components/home/SlashTrail';
-import FallingLeaves from './components/home/FallingLeaves';
 import Fireworks from './components/home/Fireworks';
 
 const AppContent = () => {
@@ -46,7 +45,6 @@ const AppContent = () => {
   return (
     <>
       <Fireworks autoLaunch={true} launchInterval={1200} clickToLaunch={true} />
-      <FallingLeaves count={30} speed={3} wind={0.5} />
       <SlashTrail color="#ff083a" maxWidth={20} lifetime={240} />
       <CustomScrollbar />
       <Header />
