@@ -15,7 +15,7 @@ const ConfettiRain = ({
   minSize = 6,
   maxSize = 12,
   fallSpeed = 1,
-  zIndex = 9998,
+  zIndex = 999999,
 }) => {
   const canvasRef = useRef(null);
 
