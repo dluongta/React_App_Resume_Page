@@ -11,9 +11,9 @@ const COLOR_PALETTES = [
 
 const Fireworks = ({
   autoLaunch = true,
-  launchInterval = 1000,
+  launchInterval = 2000000,
   clickToLaunch = true,
-  zIndex = 99999,
+  zIndex = 1999999,
 }) => {
   const canvasRef = useRef(null);
 
