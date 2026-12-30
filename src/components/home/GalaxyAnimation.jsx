@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const GalaxyAnimation = ({
-  imageUrls = ["logo-3.png", "hexagon-main.png", "logo-1.png"]
-}) => {
+const DEFAULT_IMAGES = ["logo-3.png", "hexagon-main.png", "logo-1.png"];
+
+const GalaxyAnimation = ({ imageUrls = DEFAULT_IMAGES }) => {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
 
@@ -26,14 +26,16 @@ const GalaxyAnimation = ({
     ctx.imageSmoothingQuality = "high";
 
     let requestId;
+    let timeoutId;
+    let fadeTimeoutId;
+    let isCancelled = false;
 
     const STAR_COUNT = 200;
     const PARTICLE_COUNT = 1200;
-    const IMAGE_SHOW_SCALE = 0.8;
     const PERSPECTIVE = 2000;
     const PLANET_RADIUS = 300;
 
-    let w, h, cx, cy;
+    let w = 0, h = 0, cx = 0, cy = 0;
     let images = [], bgStars = [], particles = [];
     const rand = (a, b) => Math.random() * (b - a) + a;
 
@@ -47,7 +49,8 @@ const GalaxyAnimation = ({
 
     const createCacheCanvas = (size, renderFunc) => {
       const c = document.createElement('canvas');
-      c.width = size; c.height = size;
+      c.width = size;
+      c.height = size;
       renderFunc(c.getContext('2d'), size / 2);
       return c;
     };
@@ -95,7 +98,9 @@ const GalaxyAnimation = ({
         g.addColorStop(0.8, `rgba(${colorRGB}, 0.15)`);
         g.addColorStop(1, `rgba(${colorRGB}, 0)`);
         ctxCache.fillStyle = g;
-        ctxCache.beginPath(); ctxCache.arc(center, center, center, 0, Math.PI * 2); ctxCache.fill();
+        ctxCache.beginPath();
+        ctxCache.arc(center, center, center, 0, Math.PI * 2);
+        ctxCache.fill();
       });
 
       caches.auraOrange = buildAura("255, 140, 0");
@@ -108,9 +113,13 @@ const GalaxyAnimation = ({
           if (!caches.text[key]) {
             caches.text[key] = createCacheCanvas(80, (ctxCache, center) => {
               ctxCache.font = "bold 35px Impact, Arial";
-              ctxCache.textAlign = "center"; ctxCache.textBaseline = "middle";
-              ctxCache.shadowColor = ring.color; ctxCache.shadowBlur = 12;
-              ctxCache.strokeStyle = ring.color; ctxCache.lineWidth = 3; ctxCache.lineJoin = "round";
+              ctxCache.textAlign = "center";
+              ctxCache.textBaseline = "middle";
+              ctxCache.shadowColor = ring.color;
+              ctxCache.shadowBlur = 12;
+              ctxCache.strokeStyle = ring.color;
+              ctxCache.lineWidth = 3;
+              ctxCache.lineJoin = "round";
               ctxCache.strokeText(char, center, center);
               ctxCache.shadowBlur = 0;
               ctxCache.fillStyle = "#ffffff";
@@ -124,28 +133,35 @@ const GalaxyAnimation = ({
     let isAppStarted = false;
 
     const startUniverse = () => {
-      if (isAppStarted) return;
+      if (isAppStarted || isCancelled) return;
       isAppStarted = true;
 
       initCaches();
 
       bgStars = Array.from({ length: STAR_COUNT }, () => ({
-        x: rand(-1200, 1200), y: rand(-1200, 1200), z: rand(-1200, 1200),
-        size: rand(3, 4), color: "#ffffff"
+        x: rand(-1200, 1200),
+        y: rand(-1200, 1200),
+        z: rand(-1200, 1200),
+        size: rand(3, 4),
+        color: "#ffffff"
       }));
 
       particles = Array.from({ length: PARTICLE_COUNT }, () => ({
-        radius: rand(500, 900), angle: Math.random() * Math.PI * 2,
-        speed: rand(0.00005, 0.0002), yOffset: rand(-50, 50),
+        radius: rand(500, 900),
+        angle: Math.random() * Math.PI * 2,
+        speed: rand(0.00005, 0.0002),
+        yOffset: rand(-50, 50),
         size: rand(4, 6),
         imgIndex: Math.floor(Math.random() * imageUrls.length)
       }));
 
       resize();
-      requestAnimationFrame(animate);
+      requestId = requestAnimationFrame(animate);
 
       setFadeLoading(true);
-      setTimeout(() => setIsLoading(false), 500);
+      fadeTimeoutId = setTimeout(() => {
+        if (!isCancelled) setIsLoading(false);
+      }, 500);
     };
 
     const preloadImages = () => {
@@ -172,11 +188,12 @@ const GalaxyAnimation = ({
       });
 
       Promise.all(promises).then(loadedImages => {
+        if (isCancelled) return;
         images = loadedImages.filter(img => img !== null);
         startUniverse();
       });
 
-      setTimeout(() => startUniverse(), 3000);
+      timeoutId = setTimeout(() => startUniverse(), 3000);
     };
 
     const resize = () => {
@@ -207,33 +224,51 @@ const GalaxyAnimation = ({
     const cPTX = Math.cos(PTX), sPTX = Math.sin(PTX), cPTZ = Math.cos(PTZ), sPTZ = Math.sin(PTZ);
 
     const animate = () => {
+      if (isCancelled) return;
+
+      if (w <= 0 || h <= 0) {
+        requestId = requestAnimationFrame(animate);
+        return;
+      }
+
       let time = performance.now() * 0.0004;
-      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, w, h);
 
       const st = state.current;
-
-      // st.rotY += 0.0008; 
-
       const ss = st.shootingStar;
+
       if (!ss.active && Math.random() < 0.01) {
-        ss.active = true; ss.x = -400; ss.y = rand(50, h * 0.7);
-        ss.len = rand(250, 400); ss.speed = rand(25, 40); ss.opacity = 1;
+        ss.active = true;
+        ss.x = -400;
+        ss.y = rand(50, h * 0.7);
+        ss.len = rand(250, 400);
+        ss.speed = rand(25, 40);
+        ss.opacity = 1;
       } else if (ss.active) {
-        ss.x += ss.speed; ss.opacity -= 0.003;
+        ss.x += ss.speed;
+        ss.opacity -= 0.003;
         if (ss.x > w + 400 || ss.opacity <= 0) ss.active = false;
 
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.len, ss.y);
-        grad.addColorStop(0, `rgba(255, 255, 255, ${ss.opacity})`);
-        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        if (
+          Number.isFinite(ss.x) &&
+          Number.isFinite(ss.y) &&
+          Number.isFinite(ss.len)
+        ) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.len, ss.y);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${Math.max(0, ss.opacity)})`);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
 
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(ss.x, ss.y); ctx.lineTo(ss.x - ss.len, ss.y);
-        ctx.stroke();
-        ctx.restore();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ss.x, ss.y);
+          ctx.lineTo(ss.x - ss.len, ss.y);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
       let cosRX = Math.cos(st.rotX), sinRX = Math.sin(st.rotX);
@@ -247,12 +282,19 @@ const GalaxyAnimation = ({
       for (let a of auraData) {
         let y1 = a.ty * cosRX - a.tz * sinRX, z1 = a.ty * sinRX + a.tz * cosRX;
         let r = renderPool[rCount++];
-        r.type = 5; r.x = a.tx * cosRY + z1 * sinRY; r.y = y1; r.z = -a.tx * sinRY + z1 * cosRY;
-        r.cache = a.cache; r.size = a.radius;
+        r.type = 5;
+        r.x = a.tx * cosRY + z1 * sinRY;
+        r.y = y1;
+        r.z = -a.tx * sinRY + z1 * cosRY;
+        r.cache = a.cache;
+        r.size = a.radius;
       }
 
       let rp = renderPool[rCount++];
-      rp.type = 3; rp.x = 0; rp.y = 0; rp.z = 0;
+      rp.type = 3;
+      rp.x = 0;
+      rp.y = 0;
+      rp.z = 0;
 
       for (let i = 0; i < RINGS.length; i++) {
         let ring = RINGS[i];
@@ -266,7 +308,10 @@ const GalaxyAnimation = ({
 
           let y1 = ty * cosRX - tz * sinRX, z1 = ty * sinRX + tz * cosRX;
           let r = renderPool[rCount++];
-          r.type = 4; r.x = tx * cosRY + z1 * sinRY; r.y = y1; r.z = -tx * sinRY + z1 * cosRY;
+          r.type = 4;
+          r.x = tx * cosRY + z1 * sinRY;
+          r.y = y1;
+          r.z = -tx * sinRY + z1 * cosRY;
           r.charKey = fullText[j] + ring.color;
         }
       }
@@ -281,15 +326,22 @@ const GalaxyAnimation = ({
         let y1 = ty * cosRX - pz1 * sinRX, z1 = ty * sinRX + pz1 * cosRX;
 
         let r = renderPool[rCount++];
-        r.type = 2; r.x = tx * cosRY + z1 * sinRY; r.y = y1; r.z = -tx * sinRY + z1 * cosRY;
-        r.size = p.size; r.imgIdx = p.imgIndex;
+        r.type = 2;
+        r.x = tx * cosRY + z1 * sinRY;
+        r.y = y1;
+        r.z = -tx * sinRY + z1 * cosRY;
+        r.size = p.size;
+        r.imgIdx = p.imgIndex;
       }
 
       for (let i = 0; i < bgStars.length; i++) {
         let s = bgStars[i];
         let y1 = s.y * cosRX - s.z * sinRX, z1 = s.y * sinRX + s.z * cosRX;
         let r = renderPool[rCount++];
-        r.type = 1; r.x = s.x * cosRY + z1 * sinRY; r.y = y1; r.z = -s.x * sinRY + z1 * cosRY;
+        r.type = 1;
+        r.x = s.x * cosRY + z1 * sinRY;
+        r.y = y1;
+        r.z = -s.x * sinRY + z1 * cosRY;
         r.size = s.size;
       }
 
@@ -305,45 +357,47 @@ const GalaxyAnimation = ({
         let py = cy + item.y * scale;
 
         if (item.type === 1) {
-          if (currentBlend !== "source-over") { ctx.globalCompositeOperation = "source-over"; currentBlend = "source-over"; }
+          if (currentBlend !== "source-over") {
+            ctx.globalCompositeOperation = "source-over";
+            currentBlend = "source-over";
+          }
           let sSize = item.size * scale;
           ctx.fillStyle = "#ffffff";
           ctx.globalAlpha = Math.min(1, Math.max(0.1, (item.z + 3000) / 5000));
           ctx.fillRect(px - sSize / 2, py - sSize / 2, sSize, sSize);
-        }
-        else if (item.type === 2) {
-          if (currentBlend !== "source-over") { ctx.globalCompositeOperation = "source-over"; currentBlend = "source-over"; }
-          // if (scale > IMAGE_SHOW_SCALE) {
-          //   let img = images[item.imgIdx];
-          //   if (img && img.width > 0) {
-          //     let isize = item.size * scale * 5;
-          //     isize = Math.min(isize, 1200);
-          //     ctx.globalAlpha = 1;
-          //     ctx.drawImage(img, px - isize / 2, py - isize / 2, isize, isize);
-          //   }
-          // } else {
-            let sq = item.size * scale;
-            ctx.fillStyle = "#FF3366";
-            ctx.globalAlpha = Math.min(1, (item.z + 2000) / 3000);
-            ctx.fillRect(px - sq / 2, py - sq / 2, sq, sq);
-        }
-        else if (item.type === 3 && caches.planet) {
-          if (currentBlend !== "lighter") { ctx.globalCompositeOperation = "lighter"; currentBlend = "lighter"; }
+        } else if (item.type === 2) {
+          if (currentBlend !== "source-over") {
+            ctx.globalCompositeOperation = "source-over";
+            currentBlend = "source-over";
+          }
+          let sq = item.size * scale;
+          ctx.fillStyle = "#FF3366";
+          ctx.globalAlpha = Math.min(1, (item.z + 2000) / 3000);
+          ctx.fillRect(px - sq / 2, py - sq / 2, sq, sq);
+        } else if (item.type === 3 && caches.planet) {
+          if (currentBlend !== "lighter") {
+            ctx.globalCompositeOperation = "lighter";
+            currentBlend = "lighter";
+          }
           ctx.globalAlpha = 1;
           let pr = PLANET_RADIUS * scale * 6;
           ctx.drawImage(caches.planet, px - pr, py - pr, pr * 2, pr * 2);
-        }
-        else if (item.type === 4) {
-          if (currentBlend !== "source-over") { ctx.globalCompositeOperation = "source-over"; currentBlend = "source-over"; }
+        } else if (item.type === 4) {
+          if (currentBlend !== "source-over") {
+            ctx.globalCompositeOperation = "source-over";
+            currentBlend = "source-over";
+          }
           ctx.globalAlpha = 1;
           let txtImg = caches.text[item.charKey];
           if (txtImg) {
             let ts = 30 * scale;
             ctx.drawImage(txtImg, px - ts, py - ts, ts * 2, ts * 2);
           }
-        }
-        else if (item.type === 5 && item.cache) {
-          if (currentBlend !== "lighter") { ctx.globalCompositeOperation = "lighter"; currentBlend = "lighter"; }
+        } else if (item.type === 5 && item.cache) {
+          if (currentBlend !== "lighter") {
+            ctx.globalCompositeOperation = "lighter";
+            currentBlend = "lighter";
+          }
           ctx.globalAlpha = 1;
           let gradRadius = item.size * scale;
           if (gradRadius > 10) {
@@ -359,7 +413,10 @@ const GalaxyAnimation = ({
     preloadImages();
 
     return () => {
+      isCancelled = true;
       cancelAnimationFrame(requestId);
+      clearTimeout(timeoutId);
+      clearTimeout(fadeTimeoutId);
       window.removeEventListener("resize", resize);
     };
   }, [imageUrls]);
@@ -412,8 +469,6 @@ const GalaxyAnimation = ({
           @media (max-width: 768px) {
             .galaxy-container {
               height: 68vh!important;
-            }
-            .galaxy-container {
               padding-bottom: 0px;
             }
           }

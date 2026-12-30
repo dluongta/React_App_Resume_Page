@@ -13,7 +13,7 @@ const Fireworks = ({
   autoLaunch = true,
   launchInterval = 1000,
   clickToLaunch = true,
-  zIndex = 2000000,
+  zIndex = 9999,
 }) => {
   const canvasRef = useRef(null);
 
