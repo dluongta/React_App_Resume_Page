@@ -89,7 +89,7 @@ const ConfettiRain = ({
         ctx.scale(1, flipScale);
 
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = flipScale >= 0 ? 0.95 : 0.65;
+        ctx.globalAlpha = 1;
         ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
         ctx.restore();
       }
