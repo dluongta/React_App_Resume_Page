@@ -217,7 +217,7 @@ const FallingLeaves = ({ count = 30, speed = 3, wind = 0.5 }) => {
         width: '100vw',
         height: '100vh',
         pointerEvents: 'none',
-        zIndex: 999999,
+        zIndex: 1000000,
       }}
     />,
     document.body
