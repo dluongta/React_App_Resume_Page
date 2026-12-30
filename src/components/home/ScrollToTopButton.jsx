@@ -39,7 +39,7 @@ const ScrollToTopButton = () => {
       <button
         className="scroll-to-top"
         onClick={launchFireworks}
-        aria-label="Launch fireworks"
+        aria-label="Launch Fireworks"
       >
         <CelebrationIcon style={{ fontSize: '32px' }} />
       </button>
@@ -47,7 +47,7 @@ const ScrollToTopButton = () => {
       <button
         className="scroll-to-top"
         onClick={scrollToTop}
-        aria-label="Go to the top"
+        aria-label="Scroll To Top"
       >
         <ArrowUpwardIcon style={{ fontSize: '32px' }} />
       </button>
