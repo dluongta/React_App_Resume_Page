@@ -103,7 +103,7 @@ const FallingLeaves = ({ count = 30, speed = 3, wind = 0.5 }) => {
 
       ctx.beginPath();
       ctx.moveTo(0, -s);
-      ctx.lineTo(0, s * 1.38);
+      ctx.lineTo(0, s * 1.45);
       ctx.strokeStyle = 'rgba(124, 45, 18, 0.45)';
       ctx.lineWidth = 1;
       ctx.stroke();
