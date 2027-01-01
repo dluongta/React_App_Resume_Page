@@ -544,7 +544,7 @@ export default function Globe3D() {
       if (isCancelled) return;
 
       RAW_TECH_HUBS.forEach((hub, index) => {
-        let isMajor = index % 3 === 0;
+        let isMajor = index % 2 === 0;
 
         if (hub.location === "Vietnam") {
           isMajor = false;
