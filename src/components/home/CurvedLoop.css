@@ -68,34 +68,34 @@
 
 @media (max-width: 768px) {
   .curved-loop-jacket {
-    height: 160px;
-    min-height: 160px;
+    height: 168px;
+    min-height: 168px;
     margin-top: 82px;
     margin-bottom: 120px;
   }
 
   .curved-loop-band {
-    stroke-width: 105;
+    stroke-width: 113.33;
   }
 
   .curved-loop-text,
   .curved-loop-measure {
-    font-size: 4rem;
+    font-size: 4.1rem;
   }
 }
 
 @media (max-width: 480px) {
   .curved-loop-jacket {
-    height: 145px;
-    min-height: 145px;
+    height: 152px;
+    min-height: 152px;
   }
 
   .curved-loop-band {
-    stroke-width: 94.62;
+    stroke-width: 103.16;
   }
 
   .curved-loop-text,
   .curved-loop-measure {
-    font-size: 3.2rem;
+    font-size: 3.35rem;
   }
 }
