@@ -52,15 +52,9 @@ const FallingLeaves = ({ count = 30, speed = 3, wind = 0.5 }) => {
 
     setCanvasSize();
 
-    // const leafCount = width <= 768 ? Math.floor(count * 0.55) : count;
-    // const leafCount = count;
     const leafCount = width <= 768 ? 20 : count;
     const createLeaf = (randomY = false) => {
     const type = Math.random() < 0.5 ? 'maple' : 'regular';
-    //   const size =
-    //     type === 'maple'
-    //       ? Math.random() * 8 + 10
-    //       : Math.random() * 8 + 10;
     
     const size = type === 'maple' ? 13 : 13;
 
