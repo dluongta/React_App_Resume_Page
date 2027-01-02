@@ -4361,7 +4361,7 @@ body::-webkit-scrollbar {
 
 @media screen and (max-width: 768px) {
   .primary-btn {
-    margin-top: 14px !important;
+    margin-top: 13px !important;
     margin-bottom: -4px !important;
   }
 
@@ -4371,7 +4371,7 @@ body::-webkit-scrollbar {
   }
 
   .about .lef .primary-btn {
-    margin-top: 31.5px !important;
+    margin-top: 31px !important;
   }
 
   .skill {
