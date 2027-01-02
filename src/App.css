@@ -4362,7 +4362,7 @@ body::-webkit-scrollbar {
 @media screen and (max-width: 768px) {
   .primary-btn {
     margin-top: 14px !important;
-    margin-bottom: -5px !important;
+    margin-bottom: -4px !important;
   }
 
   .about .lef p {
